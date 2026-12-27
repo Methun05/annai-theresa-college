@@ -2,11 +2,11 @@
 Last updated: 27 December 2026
 
 ## Where we are
-**Stage: brand. No site code yet.** Font and colours are locked. The logo is next.
+**Stage: content and sections. No site code yet.** Font and colours are locked. The logo is parked for later.
 Do not start building the site until Methun says so.
 
 ## The project
-A website for a small nursing-course college for girls in Kallakurichi, Tamil Nadu. Methun's uncle and aunt run it and teach most subjects; doctors visit to give training.
+A website for a small healthcare-course college for girls in Kallakurichi, Tamil Nadu. Methun's uncle and aunt run it and teach most subjects; doctors visit to give training.
 - **Place:** rented 2nd and 3rd floor rooms, 73 Raja Nagar, opposite SBI Bank, Kallakurichi 606202. Google Maps: 4.9 stars, opens 9:30 AM Monday, closed Sunday, no website linked
 - **Students:** mostly girls from nearby villages and government schools. About 98% of visits will be on mobile
 - **Strength:** one or two small batches, taught and followed up personally. Internship, then a hospital job for those selected
@@ -27,20 +27,21 @@ Full rules: `brand/BRAND.md`. Values for code: `brand/tokens.css`.
 
 ## Still open
 1. **Opening screen:** A (blue) or B (white, photo first). Claude recommends B if there is a good photo. See `brand/india-research.html`
-2. **Logo:** Methun wants Annai Theresa's face. Claude advises a simple mark instead: a face is hard to read when small, other institutions use it, and permission may be needed. Never use the blue-striped sari border (trademark)
+2. **Logo:** the college already has a badge: two hands holding a heart with a heartbeat line. Claude recommends redrawing that simply in our colours. Methun first wanted Annai Theresa's face, but a face is hard to read when small, other institutions use it, and permission may be needed. Never use the blue-striped sari border (trademark)
 3. **Tamil first?** Claude recommends it because many parents may not read English
-4. **Certificate:** which one do students get, and who issues it? The state council registers ANM, GNM and BSc Nursing graduates. Until we see the document, do not write "registered nurse", "recognised" or "government approved"
+4. **Certificate and wording:** the flyer lists 5 two-year courses (patient care, lab, operation theatre, general duty, X-ray), approved by VCVRT, a private council. None is a nursing course the state council registers, so "nursing college" and the headline need rethinking. Need the certificate and a current approval letter. The state council registers ANM, GNM and BSc Nursing graduates. Until we see the document, do not write "registered nurse", "recognised" or "government approved"
 5. **Bharathidasan University tie-up:** not confirmed. The board next door advertises a Bharathidasan study centre under another name. We need the letter. Keep it off the site until then
 
 ## Next steps
-1. Logo
-2. Collect content and photos: `content/NEEDED.md`
-3. Page structure and wording
-4. Mobile page designs, then desktop
-5. Tamil font and text
-6. Build (planned: Astro, static), test, domain, launch, add the site to Google Maps
+1. Methun agrees the sections: `content/SECTIONS.md`
+2. Collect missing facts and photos: `content/NEEDED.md`
+3. Write the homepage words
+4. Mobile homepage design, then the other pages, then desktop
+5. Logo rework
+6. Tamil font and text
+7. Build (planned: Astro, static), test, domain, launch, add the site to Google Maps
 
-**Planned pages:** Home, Courses (one page each), Our students, About, Admissions, Life here, Contact.
+**Pages for version 1 (proposed):** Home, Courses, About, Admissions and contact.
 
 ## Research so far
 - **Similar name:** Annai Theresa College in Madurai also teaches nursing, so always show "Kallakurichi"
@@ -62,6 +63,9 @@ Full rules: `brand/BRAND.md`. Values for code: `brand/tokens.css`.
 | `brand/brand-guide.html` | The same rules, shown visually |
 | `brand/india-research.html` | Saved research on Indian hospitals, with openings A and B |
 | `brand/colours.html` | Every colour tried |
+| `content/COLLEGE.md` | Translated flyer, facts by page, and claims we must not publish yet |
+| `content/SECTIONS.md` | Homepage sections and page plan |
+| `content/source/` | Flyer and current logo. Shows students, keep private |
 | `content/NEEDED.md` | What to collect from the college |
 | `design/explorations/` | Old trials. Do not copy values from here |
 | `design/references/` | Screenshots of other sites. Reference only, never publish |

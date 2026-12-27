@@ -1,11 +1,15 @@
 # Needed from uncle and aunt
 - [ ] Photo of a student certificate and the college's approval letter
 - [ ] Year started, and why
-- [ ] Each course: length, subjects, class timing, fee, who can join
+- [ ] Which of the 5 flyer courses run now, and for each: length, subjects, class timing, fee, seats
+- [ ] Current VCVRT approval letter, and proof of any government recognition
+- [ ] Does D-XRAY meet the AERB rules for X-ray operators?
+- [ ] Stipend: who pays, how much, who gets it
+- [ ] Training hospitals: names and length
 - [ ] Number of students graduated, seats per batch
 - [ ] Placed students: name, hospital, role, year, permission
 - [ ] Teachers and visiting doctors: name, qualification, photo
 - [ ] Photos: students in uniform, classroom, practicals, events
 - [ ] Student reviews, with permission
 - [ ] Bharathidasan University letter naming this centre
-- [ ] The current logo, and a clear photo of the signboard
+- [ ] The original logo file (we have it only from the flyer), and a clear photo of the signboard
