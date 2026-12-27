@@ -1,4 +1,4 @@
-# Sections, v1 (proposed, waiting for Methun)
+# Sections, v1 (approved by Methun, 27 Dec 2026; About page optional)
 Status: **Ready** = can write now. **Part** = some facts missing. **Waiting** = cannot publish yet.
 
 ## Homepage, in order

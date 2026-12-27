@@ -2,7 +2,7 @@
 Last updated: 27 December 2026
 
 ## Where we are
-**Stage: content and sections. No site code yet.** Font and colours are locked. The logo is parked for later.
+**Stage: tech stack. No site code yet.** Methun approved the homepage sections and the pages (About is optional but likely). Font and colours are locked. The logo is parked for later.
 Do not start building the site until Methun says so.
 
 ## The project
@@ -29,11 +29,11 @@ Full rules: `brand/BRAND.md`. Values for code: `brand/tokens.css`.
 1. **Opening screen:** A (blue) or B (white, photo first). Claude recommends B if there is a good photo. See `brand/india-research.html`
 2. **Logo:** the college already has a badge: two hands holding a heart with a heartbeat line. Claude recommends redrawing that simply in our colours. Methun first wanted Annai Theresa's face, but a face is hard to read when small, other institutions use it, and permission may be needed. Never use the blue-striped sari border (trademark)
 3. **Tamil first?** Claude recommends it because many parents may not read English
-4. **Certificate and wording:** the flyer lists 5 two-year courses (patient care, lab, operation theatre, general duty, X-ray), approved by VCVRT, a private council. None is a nursing course the state council registers, so "nursing college" and the headline need rethinking. Need the certificate and a current approval letter. The state council registers ANM, GNM and BSc Nursing graduates. Until we see the document, do not write "registered nurse", "recognised" or "government approved"
+4. **Certificate and wording:** the flyer lists 5 two-year courses (patient care, lab, operation theatre, general duty, X-ray), approved by VCVRT, a private council. None is a nursing course the state council registers, so "nursing college" and the headline need rethinking. Methun says he has all the approval letters (27 Dec); Claude has not seen them yet. Match the site wording to what they say. The state council registers ANM, GNM and BSc Nursing graduates. Until we see the document, do not write "registered nurse", "recognised" or "government approved"
 5. **Bharathidasan University tie-up:** not confirmed. The board next door advertises a Bharathidasan study centre under another name. We need the letter. Keep it off the site until then
 
 ## Next steps
-1. Methun agrees the sections: `content/SECTIONS.md`
+1. Methun shares more tech references and agrees `TECH-STACK.md`
 2. Collect missing facts and photos: `content/NEEDED.md`
 3. Write the homepage words
 4. Mobile homepage design, then the other pages, then desktop
@@ -64,6 +64,7 @@ Full rules: `brand/BRAND.md`. Values for code: `brand/tokens.css`.
 | `brand/india-research.html` | Saved research on Indian hospitals, with openings A and B |
 | `brand/colours.html` | Every colour tried |
 | `content/COLLEGE.md` | Translated flyer, facts by page, and claims we must not publish yet |
+| `TECH-STACK.md` | Proposed stack, useful references, rules against AI slop |
 | `content/SECTIONS.md` | Homepage sections and page plan |
 | `content/source/` | Flyer and current logo. Shows students, keep private |
 | `content/NEEDED.md` | What to collect from the college |
