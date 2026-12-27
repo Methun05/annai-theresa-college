@@ -2,8 +2,8 @@
 Last updated: 27 December 2026
 
 ## Where we are
-**Stage: tech stack. No site code yet.** Methun approved the homepage sections and the pages (About is optional but likely). Font and colours are locked. The logo is parked for later.
-Do not start building the site until Methun says so.
+**Stage: tech stack.** The Astro project is set up with a motion test page only; no real pages yet. Methun approved the homepage sections and the pages (About is optional but likely). Font and colours are locked. The logo is parked for later.
+Methun will give a reference for each section before it is designed. Do not design or build a section without it.
 
 ## The project
 A website for a small healthcare-course college for girls in Kallakurichi, Tamil Nadu. Methun's uncle and aunt run it and teach most subjects; doctors visit to give training.
@@ -33,7 +33,7 @@ Full rules: `brand/BRAND.md`. Values for code: `brand/tokens.css`.
 5. **Bharathidasan University tie-up:** not confirmed. The board next door advertises a Bharathidasan study centre under another name. We need the letter. Keep it off the site until then
 
 ## Next steps
-1. Methun shares more tech references and agrees `TECH-STACK.md`
+1. Methun shares a reference for each section, one step at a time
 2. Collect missing facts and photos: `content/NEEDED.md`
 3. Write the homepage words
 4. Mobile homepage design, then the other pages, then desktop
@@ -64,7 +64,8 @@ Full rules: `brand/BRAND.md`. Values for code: `brand/tokens.css`.
 | `brand/india-research.html` | Saved research on Indian hospitals, with openings A and B |
 | `brand/colours.html` | Every colour tried |
 | `content/COLLEGE.md` | Translated flyer, facts by page, and claims we must not publish yet |
-| `TECH-STACK.md` | Proposed stack, useful references, rules against AI slop |
+| `src/` | Site code. Only the motion test so far |
+| `TECH-STACK.md` | Stack, chosen motion, useful references, rules against AI slop |
 | `content/SECTIONS.md` | Homepage sections and page plan |
 | `content/source/` | Flyer and current logo. Shows students, keep private |
 | `content/NEEDED.md` | What to collect from the college |
@@ -72,6 +73,9 @@ Full rules: `brand/BRAND.md`. Values for code: `brand/tokens.css`.
 | `design/references/` | Screenshots of other sites. Reference only, never publish |
 
 ## View on localhost
+Site code: `npm install`, then `npm run dev`, then http://localhost:5196/motion (stop with `npx astro dev stop`)
+
+Brand pages:
 ```
 cd ~/annai-theresa-college
 python3 -m http.server 5195 --bind 127.0.0.1

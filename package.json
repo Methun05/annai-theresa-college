@@ -1,0 +1,15 @@
+{
+  "name": "annai-theresa-college",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 5196",
+    "build": "astro build",
+    "preview": "astro preview --port 5196"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "astro": "^7.5.3",
+    "torph": "^0.2.0"
+  }
+}

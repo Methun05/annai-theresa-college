@@ -1,0 +1,18 @@
+---
+// "Short slide right" for page headlines, once on load. CSS port of SmoothUI's
+// component (MIT, Eduardo Calvo, smoothui.dev): same distance, timing and easing, no React.
+interface Props { lines: string[] }
+const { lines } = Astro.props;
+let n = 0;
+---
+<span class="slide">{lines.map((line) => (
+  <span class="line">{line.split(" ").map((word) => <><span class="word" style={`--i:${n++}`}>{word}</span>{" "}</>)}</span>
+))}</span>
+<style>
+  .slide { display: block; animation: slide .52s cubic-bezier(.2, .8, .2, 1) backwards }
+  .line { display: block }
+  .word { animation: word .21s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 92ms) backwards }
+  @keyframes slide { from { transform: translateX(-24px); filter: blur(1.2px) } }
+  @keyframes word { from { opacity: 0 } }
+  @media (prefers-reduced-motion: reduce) { .slide, .word { animation: none } }
+</style>

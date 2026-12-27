@@ -1,0 +1,60 @@
+---
+import "@fontsource-variable/inter/opsz.css";
+import "../../brand/tokens.css";
+import SlideIn from "../components/SlideIn.astro";
+const courses = ["Patient care", "Lab technician", "Operation theatre", "General duty", "X-ray"];
+const link = (c: string) => `https://wa.me/919787582482?text=${encodeURIComponent(`Hi, I want to know about the ${c} course.`)}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" /><title>Motion test</title>
+  </head>
+  <body>
+    <main>
+      <p class="small">Motion test only. This is not the page design.</p>
+      <section>
+        <h1 class="display" id="headline"><SlideIn lines={["Learn to care.", "Start your career."]} /></h1>
+        <button class="button replay" id="replay">Play again</button>
+      </section>
+      <section>
+        <h2 class="title" id="pick">Pick a course. The button changes with it.</h2>
+        <div class="courses" role="group" aria-labelledby="pick">
+          {courses.map((c, i) => <button class="button" data-course={c} data-link={link(c)} aria-pressed={i === 0 ? "true" : "false"}>{c}</button>)}
+        </div>
+        <a class="button whatsapp" id="ask" href={link(courses[0])}><span id="label">Ask about {courses[0]}</span></a>
+      </section>
+    </main>
+    <script>
+      import { TextMorph } from "torph";
+      const ask = document.querySelector<HTMLAnchorElement>("#ask")!;
+      const morph = new TextMorph({ element: document.querySelector<HTMLElement>("#label")! });
+      const options = document.querySelectorAll<HTMLButtonElement>("[data-course]");
+      morph.update(`Ask about ${options[0].dataset.course}`);
+      options.forEach((option) => option.addEventListener("click", () => {
+        options.forEach((o) => o.setAttribute("aria-pressed", String(o === option)));
+        ask.href = option.dataset.link!;
+        morph.update(`Ask about ${option.dataset.course}`);
+      }));
+      document.querySelector("#replay")!.addEventListener("click", () => {
+        const headline = document.querySelector("#headline")!;
+        headline.innerHTML = headline.innerHTML; // fresh nodes restart the CSS animation
+      });
+    </script>
+  </body>
+</html>
+<style is:global>
+  :root { --font: "Inter Variable", Arial, sans-serif }
+  * { box-sizing: border-box; margin: 0 }
+  body { color: var(--black); background: var(--white) }
+  main { max-width: 680px; margin: auto; padding: 24px 20px 64px }
+  section { margin-top: 64px }
+  button { cursor: pointer; color: inherit; background: none; border: 0 }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+  .replay { margin-top: 24px; padding: 16px 0; color: var(--blue) }
+  .courses { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 24px }
+  .courses button { min-height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px }
+  .courses button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--white) }
+  .whatsapp { display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 99px; background: var(--whatsapp); color: var(--black); text-decoration: none }
+</style>
