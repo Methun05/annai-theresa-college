@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Annai Theresa: design foundations v1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;600;700&display=swap">
+<style>
+:root{--navy:#1F2C47;--slate:#51607A;--leaf:#9CCB5A;--pale:#EDF5E1;--line:#D5DBE4;--wa:#25D366}
+*{box-sizing:border-box}body{margin:0;font:400 18px/1.55 "Hind Madurai",sans-serif;color:var(--navy);background:#fff}
+main{max-width:1200px;margin:auto;padding:56px 32px 96px}section{margin-top:72px}
+h1{font-size:44px;line-height:1.1;margin:0 0 12px}h2{font-size:28px;line-height:1.2;margin:0 0 20px}p{margin:0;max-width:62ch}
+.s{font-size:15px;line-height:1.45;color:var(--slate)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.sw{height:112px;border-radius:12px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:190px 1fr 1fr;gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
+.d{font-weight:700;font-size:36px;line-height:1.12}.h{font-weight:700;font-size:26px;line-height:1.2}.t{font-weight:600;font-size:20px;line-height:1.3}.b{font-size:18px;line-height:1.55}
+.ta.d{font-size:31px;line-height:1.35}.ta.h{font-size:24px;line-height:1.4}.ta.t{font-size:19px;line-height:1.5}.ta.b{font-size:17px;line-height:1.75}.ta.s{line-height:1.65}
+.btn{display:inline-flex;align-items:center;height:56px;padding:0 24px;border-radius:12px;font-weight:600;font-size:18px;background:var(--wa);color:var(--navy);margin:0 12px 12px 0}.o{background:#fff;border:2px solid var(--navy)}
+.phones{display:flex;gap:32px;flex-wrap:wrap}.ph{width:360px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pad{padding:24px 20px}.photo{height:220px;background:var(--leaf);display:grid;place-items:center;font-size:15px}
+.n{background:var(--navy);color:#fff}.n b{display:block;font-size:44px;line-height:1.1;color:var(--leaf)}
+.bar{background:var(--navy);display:inline-block;height:20px;border-radius:3px}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px}main{padding:32px 20px}}
+</style><main>
+<h1>Design foundations, v1</h1><p>For a parent or student on a small phone, often outdoors, who may be reading English slowly.</p>
+<section><h2>Colour, from the college signboard</h2><div class="cols">
+<div><div class="sw" style="background:#fff;border:1px solid var(--line)"></div>White #FFFFFF<p class="s">Main background</p></div>
+<div><div class="sw" style="background:var(--navy)"></div>Board navy #1F2C47<p class="s">Text and strong sections. 13.9:1 on white</p></div>
+<div><div class="sw" style="background:var(--leaf)"></div>Leaf green #9CCB5A<p class="s">Behind portraits, numbers on navy. Never text on white</p></div>
+<div><div class="sw" style="background:var(--pale)"></div>Pale leaf #EDF5E1<p class="s">Quiet sections</p></div>
+<div><div class="sw" style="background:var(--slate)"></div>Slate #51607A<p class="s">Small text. 6.4:1 on white</p></div>
+<div><div class="sw" style="background:var(--wa)"></div>WhatsApp #25D366<p class="s">WhatsApp buttons only, navy label 7:1</p></div></div></section>
+<section><h2>Type: Hind Madurai, five sizes on mobile</h2>
+<div class="row"><span class="s">Opening line<br>36/40 bold, Tamil 31/42</span><div class="d">Learn nursing care in a small class</div><div class="d ta" lang="ta">சிறிய வகுப்பில் நர்சிங் படியுங்கள்</div></div>
+<div class="row"><span class="s">Section heading<br>26/31 bold, Tamil 24/34</span><div class="h">Where our students work</div><div class="h ta" lang="ta">எங்கள் மாணவிகள் வேலை செய்யும் இடம்</div></div>
+<div class="row"><span class="s">Item title<br>20/26 semibold, Tamil 19/28</span><div class="t">Class timing and fees</div><div class="t ta" lang="ta">வகுப்பு நேரம், கட்டணம்</div></div>
+<div class="row"><span class="s">Reading text<br>18/28 regular, Tamil 17/30</span><div class="b">Your teachers know every student by name and follow her studies closely.</div><div class="b ta" lang="ta">ஒவ்வொரு மாணவியின் படிப்பையும் ஆசிரியர்கள் நேரடியாக கவனிக்கிறார்கள்.</div></div>
+<div class="row"><span class="s">Small text<br>15/22 regular, Tamil 15/25</span><div class="s">Opposite SBI Bank, Raja Nagar</div><div class="s ta" lang="ta">எஸ்பிஐ வங்கி எதிரில், ராஜா நகர்</div></div></section>
+<section><h2>Spacing and touch</h2><p><span class="bar" style="width:8px"></span> 8 &nbsp; <span class="bar" style="width:16px"></span> 16 &nbsp; <span class="bar" style="width:24px"></span> 24 &nbsp; <span class="bar" style="width:40px"></span> 40 &nbsp; <span class="bar" style="width:64px"></span> 64</p><p class="s" style="margin:12px 0 24px">20 px side margins. 64 px between sections. Buttons 56 px tall. Corners 12 px.</p><span class="btn">Ask on WhatsApp</span><span class="btn o">Call the college</span></section>
+<section><h2>Together at 360 px</h2><p class="s" style="margin-bottom:20px">A test of size and colour, not the homepage design. Text is sample copy.</p><div class="phones">
+<div class="ph"><div class="photo">Real class photo goes here</div><div class="pad"><div class="d">Learn nursing care in a small class</div><p style="margin:12px 0 24px">Your teachers know every student by name.</p><span class="btn">Ask on WhatsApp</span></div></div>
+<div class="ph"><div class="photo">Real class photo goes here</div><div class="pad" lang="ta"><div class="d ta">சிறிய வகுப்பில் நர்சிங் படியுங்கள்</div><p class="b ta" style="margin:12px 0 24px">ஒவ்வொரு மாணவியையும் ஆசிரியர்களுக்கு பெயர் சொல்லித் தெரியும்.</p><span class="btn">வாட்ஸ்அப்பில் கேளுங்கள்</span></div></div>
+<div class="ph"><div class="pad n"><div class="h" style="margin-bottom:24px">Our students so far</div><b>[NEEDED]</b>students graduated<b style="margin-top:20px">[NEEDED]</b>years teaching</div><div class="pad" style="background:var(--pale)"><div class="t">Class timing</div><p>[NEEDED: timing]</p><p class="s">Ask us if you travel from a village.</p></div></div>
+</div></section></main></html>

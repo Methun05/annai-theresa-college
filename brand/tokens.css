@@ -1,0 +1,14 @@
+/* Annai Theresa brand tokens v2. Rules: brand/BRAND.md */
+:root{
+--blue:#1D4DD3;--black:#111111;--white:#FFFFFF;--whatsapp:#25D366;
+--yellow:#FFD166; /* optional accent, only when needed */
+--line:#DDDDDD;
+--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--radius:16px;--font:Inter,Arial,sans-serif}
+.display{font:600 44px/1.06 var(--font);letter-spacing:-.035em}
+.heading{font:600 30px/1.15 var(--font);letter-spacing:-.028em}
+.title{font:600 20px/1.3 var(--font);letter-spacing:-.015em}
+.text{font:400 18px/1.55 var(--font);letter-spacing:-.011em}
+.small{font:400 15px/1.45 var(--font)}
+.button{font:600 17px/1 var(--font);letter-spacing:-.01em}
+.number{font-variant-numeric:tabular-nums}
+@media(min-width:900px){.display{font-size:68px;letter-spacing:-.042em;line-height:1.04}.heading{font-size:44px;letter-spacing:-.035em;line-height:1.1}.text{font-size:20px}}
