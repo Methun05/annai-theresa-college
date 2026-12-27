@@ -1,0 +1,25 @@
+---
+// Review page for the footer variations. Delete before launch.
+import "@fontsource-variable/inter/opsz.css";
+import "../../brand/tokens.css";
+import Footer1 from "../components/footers/Footer1.astro";
+import Footer2 from "../components/footers/Footer2.astro";
+import Footer3 from "../components/footers/Footer3.astro";
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>Footer options</title></head>
+  <body>
+    <h2 class="title">Footer 1: big name, no people</h2>
+    <Footer1 />
+    <h2 class="title">Footer 2: big name, people walking</h2>
+    <Footer2 />
+    <h2 class="title">Footer 3: small name, faint big name behind the people (in use)</h2>
+    <Footer3 />
+  </body>
+</html>
+<style is:global>
+  :root { --font: "Inter Variable", Arial, sans-serif }
+  * { box-sizing: border-box; margin: 0 }
+  body > .title { padding: 40px 20px 16px; max-width: 1200px; margin: auto }
+</style>

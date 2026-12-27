@@ -1,0 +1,165 @@
+---
+// Hospital staff, a teacher and students walk along the bottom of the footer, in two depths.
+// Idea from skiper39 / zadvorsky's crowd; the drawing and code are our own, no libraries.
+---
+<div class="walkers" aria-hidden="true"><canvas></canvas></div>
+<script>
+  type Look = { top: string; shade: string; hem: number; legs: string; legsFar: string; skin: string; hair: "bun" | "short" | "braid" | "tail"; hairColor?: string; steth?: boolean; holds?: "board" | "books"; pushes?: boolean; collar?: string; drape?: string; size?: number };
+  const BLUE = "#2F62F0", DEEP = "#1D4DD3", NAVY = "#3F5496", NAVYFAR = "#2C3C70", HAIR = "#4E3E39", DARK = "#1B2A52", SHOE = "#8E95A6", SHOEFAR = "#676D7C", GROUND = "#111111";
+  const coat = { top: "#FFFFFF", shade: "#C3CEE8", hem: 62 };
+  const looks: Look[] = [
+    { ...coat, legs: NAVY, legsFar: NAVYFAR, skin: "#A9714F", hair: "tail", steth: true, holds: "board", collar: "#8FA9EE" },
+    { top: BLUE, shade: DEEP, hem: 34, legs: BLUE, legsFar: DEEP, skin: "#8F5D42", hair: "bun", pushes: true, size: 0.97 },
+    { ...coat, legs: "#707789", legsFar: "#525867", skin: "#94614A", hair: "short", steth: true, collar: BLUE, size: 1.05 },
+    { top: "#8FA9EE", shade: "#6F8CDB", hem: 66, legs: "#FFFFFF", legsFar: "#C3CEE8", skin: "#B57D5B", hair: "braid", holds: "books", size: 0.92 },
+    { ...coat, legs: BLUE, legsFar: DEEP, skin: "#9C6749", hair: "bun", collar: BLUE, size: 0.95 },
+    { top: BLUE, shade: DEEP, hem: 30, legs: BLUE, legsFar: DEEP, skin: "#855439", hair: "short", steth: true, size: 1.03 },
+    { top: "#E9C46A", shade: "#CDA548", hem: 80, legs: "#CDA548", legsFar: "#B08B38", skin: "#A06A4B", hair: "bun", hairColor: "#6B5B57", drape: DEEP, size: 0.96 },
+    { top: "#8FA9EE", shade: "#6F8CDB", hem: 60, legs: "#FFFFFF", legsFar: "#C3CEE8", skin: "#A36C4C", hair: "tail", size: 0.93 },
+  ];
+  // People further back are drawn darker, mixed towards the footer colour.
+  let fade = 0;
+  const P = (color: string) => {
+    if (!fade) return color;
+    const v = (hex: string, i: number) => parseInt(hex.slice(i, i + 2), 16);
+    return `rgb(${[1, 3, 5].map((i) => Math.round(v(color, i) + (v(GROUND, i) - v(color, i)) * fade)).join()})`;
+  };
+  const THIGH = 45, SHIN = 45, SWING = 0.36;
+  document.querySelectorAll<HTMLCanvasElement>(".walkers canvas").forEach((canvas) => {
+  const c = canvas.getContext("2d")!;
+  const dir = (x: number, y: number, len: number, a: number) => [x + Math.sin(a) * len, y + Math.cos(a) * len];
+  function limb(points: number[][], from: number, to: number, color: string) {
+    c.fillStyle = P(color);
+    for (let i = 1; i < points.length; i++) {
+      const [ax, ay] = points[i - 1], [bx, by] = points[i], n = points.length - 1;
+      const ra = (from + ((to - from) * (i - 1)) / n) / 2, rb = (from + ((to - from) * i) / n) / 2;
+      const a = Math.atan2(by - ay, bx - ax) + Math.PI / 2, nx = Math.cos(a), ny = Math.sin(a);
+      c.beginPath(); c.moveTo(ax + nx * ra, ay + ny * ra); c.lineTo(bx + nx * rb, by + ny * rb); c.lineTo(bx - nx * rb, by - ny * rb); c.lineTo(ax - nx * ra, ay - ny * ra); c.fill();
+      c.beginPath(); c.arc(ax, ay, ra, 0, 7); c.fill();
+      c.beginPath(); c.arc(bx, by, rb, 0, 7); c.fill();
+    }
+  }
+  function legAt(p: number) {
+    const a = SWING * Math.sin(p) + 0.04;
+    const knee = 0.06 + 0.75 * Math.max(0, Math.cos(p)) ** 1.6;
+    const [kx, ky] = dir(0, 0, THIGH, a), shin = a - knee, [fx, fy] = dir(kx, ky, SHIN, shin);
+    return { kx, ky, fx, fy, tilt: Math.min(0.12, shin * 0.75) };
+  }
+  function drawLeg(l: ReturnType<typeof legAt>, hip: number, color: string, shoe: string) {
+    c.save(); c.translate(l.fx, hip + l.fy); c.rotate(-l.tilt); c.fillStyle = P(shoe);
+    c.beginPath(); c.moveTo(-6, -3); c.lineTo(5, -3); c.quadraticCurveTo(17, 2, 18, 7); c.lineTo(-7, 7); c.closePath(); c.fill(); c.restore();
+    limb([[0, hip], [l.kx, hip + l.ky], [l.fx, hip + l.fy - 2]], 19, 11, color);
+  }
+  function arm(x: number, y: number, a: number, bend: number, sleeve: string, skin: string, edge?: string) {
+    const [ex, ey] = dir(x, y, 31, a), [hx, hy] = dir(ex, ey, 27, a + bend);
+    limb([[ex, ey], [hx, hy]], 8, 7, skin);
+    const cuff = [[x, y], [ex, ey], [ex + (hx - ex) * 0.72, ey + (hy - ey) * 0.72]];
+    if (edge) limb(cuff, 15.4, 11.4, edge); // thin outline, so the sleeve reads against the coat
+    limb(cuff, 13, 9, sleeve);
+    c.fillStyle = P(skin); c.beginPath(); c.arc(hx, hy, 4.6, 0, 7); c.fill();
+    return [hx, hy];
+  }
+  function head(x: number, y: number, k: Look, sway: number) {
+    const hair = k.hairColor ?? HAIR;
+    c.fillStyle = P(hair);
+    if (k.hair === "bun") { c.beginPath(); c.arc(x - 14, y + 1, 7, 0, 7); c.fill(); }
+    if (k.hair === "tail") limb([[x - 9, y], [x - 16, y + 14], [x - 15 - sway * 3, y + 34]], 10, 4, hair);
+    if (k.hair === "braid") limb([[x - 9, y + 2], [x - 14, y + 22], [x - 12 - sway * 3, y + 58]], 9, 5, hair);
+    limb([[x - 2, y + 6], [x - 4, y + 22]], 10, 11, k.skin);
+    c.fillStyle = P(k.skin); c.beginPath(); // face in profile
+    c.moveTo(x - 8, y - 12); c.quadraticCurveTo(x + 9, y - 16, x + 10, y - 3); c.lineTo(x + 13, y + 2.5); c.lineTo(x + 10, y + 4); c.quadraticCurveTo(x + 11, y + 13, x + 3, y + 13); c.quadraticCurveTo(x - 6, y + 12, x - 9, y + 4); c.closePath(); c.fill();
+    c.fillStyle = P(hair); c.beginPath(); // hair cap, leaving the face and ear clear
+    c.moveTo(x + 10, y - 6); c.quadraticCurveTo(x + 10, y - 18, x - 3, y - 18); c.quadraticCurveTo(x - 16, y - 17, x - 15, y - 2); c.quadraticCurveTo(x - 14, y + 8, x - 7, y + 9); c.quadraticCurveTo(x - 5, y + 2, x - 1, y - 2); c.quadraticCurveTo(x + 2, y - 8, x + 10, y - 6); c.fill();
+    c.fillStyle = P(k.skin); c.beginPath(); c.ellipse(x - 4, y + 1, 2.4, 3.6, 0, 0, 7); c.fill();
+  }
+  function person(k: Look, p: number) {
+    const near = legAt(p), far = legAt(p + Math.PI);
+    const hip = -7 - Math.max(near.fy + (near.tilt < 0 ? -near.tilt * 5 : 0), far.fy + (far.tilt < 0 ? -far.tilt * 5 : 0));
+    const sh = hip - 56, swing = Math.sin(p);
+    const [fa, fb]: [number, number] = k.pushes ? [0.5, 0.62] : k.holds ? [0.15, 1.5] : [0.3 * swing, 0.25];
+    arm(1, sh + 6, fa, fb, k.shade, k.skin);
+    drawLeg(far, hip, k.legsFar, SHOEFAR);
+    drawLeg(near, hip, k.legs, SHOE);
+    const at = (l: typeof near) => (k.hem < THIGH ? (l.kx * k.hem) / THIGH : l.kx + ((l.fx - l.kx) * (k.hem - THIGH)) / SHIN);
+    const front = Math.max(at(near), at(far)) * 0.8 + 13, back = Math.min(at(near), at(far)) * 0.8 - 13, hem = hip + k.hem;
+    head(4, sh - 26, k, swing);
+    c.fillStyle = P(k.top); c.beginPath(); // body and coat
+    c.moveTo(-3, sh - 6); c.quadraticCurveTo(-14, sh - 2, -14, sh + 14); c.quadraticCurveTo(-11, sh + 34, -12, hip - 8); c.quadraticCurveTo(-13, hip + 8, back, hem); c.quadraticCurveTo((front + back) / 2, hem + 5, front, hem - 1);
+    c.quadraticCurveTo(13, hip + 4, 12, hip - 14); c.quadraticCurveTo(16, sh + 22, 12, sh + 10); c.quadraticCurveTo(9, sh - 2, 4, sh - 6); c.closePath(); c.fill();
+    if (k.drape) { // saree: one end over the shoulder, falling behind
+      c.fillStyle = P(k.drape); c.beginPath(); c.moveTo(-6, sh - 6); c.lineTo(4, sh - 5); c.quadraticCurveTo(14, sh + 16, 12, hip - 12); c.lineTo(-12, hip + 6); c.quadraticCurveTo(-1, sh + 26, -6, sh - 6); c.fill();
+      c.beginPath(); c.moveTo(-7, sh - 5); c.quadraticCurveTo(-17, sh + 24, -16, hip + 6); c.lineTo(-24 - swing * 3, hip + 34); c.lineTo(-12 - swing * 2, hip + 38); c.quadraticCurveTo(-7, hip - 8, -4, sh); c.closePath(); c.fill();
+    }
+    c.lineCap = c.lineJoin = "round";
+    if (k.collar) { // open coat edge and the shirt behind it
+      c.fillStyle = P(k.collar); c.beginPath(); c.moveTo(2, sh - 6); c.lineTo(5, sh - 5); c.quadraticCurveTo(12, sh + 4, 13, sh + 20); c.lineTo(9, sh + 22); c.closePath(); c.fill();
+      c.strokeStyle = P(k.shade); c.lineWidth = 1.4; c.beginPath(); c.moveTo(9, sh + 22); c.quadraticCurveTo(7, hip, front - 9, hem); c.stroke();
+    }
+    if (k.steth) {
+      const tubeColor = k.top === BLUE ? "#FFFFFF" : DARK; c.strokeStyle = P(tubeColor); c.lineWidth = 2.2; c.beginPath(); c.moveTo(-6, sh - 7); c.quadraticCurveTo(4, sh + 2, 8, sh + 24); c.stroke();
+      c.fillStyle = P(tubeColor); c.beginPath(); c.arc(8.5, sh + 27, 3.4, 0, 7); c.fill();
+    }
+    const [na, nb]: [number, number] = k.pushes ? [0.48, 0.64] : k.holds ? [0.1, 1.55] : [-0.3 * swing, 0.25];
+    const held = () => { c.save(); c.translate(20, sh + 30); c.rotate(-0.12); if (k.holds === "board") { c.fillStyle = P(BLUE); c.fillRect(-3, -17, 5, 34); c.fillStyle = P("#FFFFFF"); c.fillRect(2, -15, 1.6, 30); } else { c.fillStyle = P(NAVY); c.fillRect(-5, -15, 6, 30); c.fillStyle = P("#FFD166"); c.fillRect(1.5, -13, 4.5, 28); } c.restore(); };
+    if (k.holds) held();
+    arm(-2, sh + 6, na, nb, k.top, k.skin, k.shade);
+  }
+  function wheelchair(roll: number) {
+    c.lineCap = c.lineJoin = "round";
+    const skin = "#8D5B41";
+    // patient
+    limb([[0, -52], [34, -52], [38, -16]], 17, 11, "#8E94A6");
+    c.fillStyle = P(SHOE); c.beginPath(); c.roundRect(33, -14, 18, 7, 3); c.fill();
+    c.fillStyle = P("#C9CEDB"); c.beginPath(); c.moveTo(-10, -48); c.quadraticCurveTo(-15, -92, -4, -100); c.quadraticCurveTo(12, -100, 13, -80); c.lineTo(12, -46); c.closePath(); c.fill();
+    head(3, -119, { ...looks[0], skin, hair: "bun", hairColor: "#B9BCC6" }, 0);
+    arm(0, -90, 0.25, 1.1, "#DDE1EA", skin);
+    // chair
+    c.strokeStyle = P("#AEB6C9"); c.lineWidth = 3.4; c.beginPath(); c.moveTo(-37, -104); c.lineTo(-21, -104); c.lineTo(-15, -43); c.lineTo(28, -43); c.lineTo(36, -9); c.lineTo(50, -7); c.moveTo(-14, -64); c.lineTo(20, -64); c.lineTo(20, -43); c.stroke();
+    for (const [x, r] of [[-6, 29], [30, 8]]) {
+      c.lineWidth = r > 10 ? 3.6 : 3; c.beginPath(); c.arc(x, -r - 1.5, r, 0, 7); c.stroke();
+      if (r > 10) { c.lineWidth = 0.9; c.beginPath(); for (let i = 0; i < 8; i++) { const a = roll / r + (i * Math.PI) / 4; c.moveTo(x, -r - 1.5); c.lineTo(x + Math.cos(a) * r, -r - 1.5 + Math.sin(a) * r); } c.stroke(); }
+    }
+  }
+
+  let w = 0, h = 0, k = 1, last = 0, frame = 0, seen = false;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  // Two depths, like a corridor. Front: full size, walking right. Back: smaller, darker, walking left.
+  // In each line the number is the gap before that person. A small gap makes a pair.
+  type Lane = { way: 1 | -1; size: number; lift: number; fade: number; pace: number; x: number; line: [number, number][] };
+  const lanes: Lane[] = [
+    { way: -1, size: 0.8, lift: 16, fade: 0.5, pace: 74, x: 90, line: [[4, 190], [5, 58], [3, 260], [6, 230], [7, 170], [2, 210]] },
+    { way: 1, size: 1, lift: 0, fade: 0, pace: 96, x: 0, line: [[0, 230], [2, 62], [1, 270], [6, 340], [3, 240], [7, 56], [5, 260]] },
+  ];
+  function draw() {
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, canvas.width, canvas.height);
+    for (const lane of lanes) {
+      fade = lane.fade;
+      const s = k * lane.size, d = devicePixelRatio * s, loop = lane.line.reduce((sum, [, gap]) => sum + gap, 0);
+      for (let round = 0; round < Math.ceil((w / s + 300) / loop) + 1; round++) {
+        let x = (lane.x % loop) - loop + round * loop;
+        for (const [who, gap] of lane.line) {
+          x += gap;
+          if (x < -170 || x * s > w + 60 * s) continue;
+          const z = d * (looks[who].size ?? 1), left = lane.way > 0 ? x * s : w - x * s;
+          c.setTransform(z * lane.way, 0, 0, z, left * devicePixelRatio, (h - lane.lift * k) * devicePixelRatio);
+          if (looks[who].pushes) { c.save(); c.translate(76, 0); wheelchair(lane.x); c.restore(); }
+          person(looks[who], lane.x / 31 / (looks[who].size ?? 1) + who * 1.7);
+        }
+      }
+    }
+  }
+  function tick(now: number) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    for (const lane of lanes) lane.x += lane.pace * dt;
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+  function run() { cancelAnimationFrame(frame); draw(); if (seen && !still.matches) { last = performance.now(); frame = requestAnimationFrame(tick); } }
+  new ResizeObserver(() => { w = canvas.clientWidth; h = canvas.clientHeight; k = h / 212; canvas.width = w * devicePixelRatio; canvas.height = h * devicePixelRatio; run(); }).observe(canvas);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(canvas);
+  });
+</script>
+<style>
+  canvas { display: block; width: 100%; height: 200px }
+  @media (min-width: 900px) { canvas { height: 270px } }
+</style>

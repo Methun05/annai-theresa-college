@@ -1,0 +1,32 @@
+---
+// Preloader, once per visit (every reload in dev): one sentence on blue, then the
+// screen lifts with a curved edge. Our own code, no React. Any tap, scroll or key skips it.
+const always = import.meta.env.DEV;
+---
+<script is:inline define:vars={{ always }}>
+  try {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || (!always && sessionStorage.intro)) document.documentElement.classList.add("no-intro");
+    sessionStorage.intro = "1";
+  } catch {}
+</script>
+<div class="intro" aria-hidden="true"><p>Learn to care. <span>Start your career.</span></p></div>
+<script is:inline>
+  (() => {
+    const intro = document.querySelector(".intro");
+    const lift = () => intro.classList.add("done");
+    setTimeout(lift, 1200);
+    for (const name of ["pointerdown", "wheel", "touchmove", "keydown"]) addEventListener(name, lift, { once: true, passive: true });
+  })();
+</script>
+<style>
+  .intro { --curve: min(24vh, 26vw); position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: var(--blue); color: var(--white); animation: lift .7s cubic-bezier(.76, 0, .24, 1) 4s forwards } /* 4s: only if JavaScript fails */
+  .intro::after { content: ""; position: absolute; top: calc(100% - 1px); left: -10%; width: 120%; height: var(--curve); background: inherit; border-radius: 0 0 50% 50% / 0 0 100% 100% }
+  .intro.done { animation: lift-now .7s cubic-bezier(.76, 0, .24, 1) forwards }
+  :global(.no-intro) .intro { display: none }
+  p { text-align: center; font: 400 32px/1.2 var(--font); letter-spacing: -.03em; animation: appear .3s backwards }
+  span { display: block }
+  @keyframes appear { from { opacity: 0 } }
+  @keyframes lift { to { transform: translateY(calc(-100% - var(--curve))); visibility: hidden } }
+  @keyframes lift-now { to { transform: translateY(calc(-100% - var(--curve))); visibility: hidden } }
+  @media (min-width: 900px) { p { font-size: 48px } span { display: inline } }
+</style>

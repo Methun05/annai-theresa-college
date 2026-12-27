@@ -81,3 +81,31 @@ cd ~/annai-theresa-college
 python3 -m http.server 5195 --bind 127.0.0.1
 ```
 Then open http://localhost:5195/brand/brand-guide.html
+
+## Update, 27 Dec 2026: opening trial and footer
+- React is now in the project (Astro islands). SmoothUI `short-slide-right` and `drift-pool` were added with its CLI, in `src/components/smoothui/`.
+- `Intro.astro`: preloader on our blue, the whole sentence at once ("Learn to care. Start your career."), then lifts with a curved edge, about 2 s in total. Our own code, no React (skiper8 is paid). Once per visit, any tap skips, every reload in dev. It is NOT the hero.
+- **Methun, same day: the falling stickers made the site feel toyish. "We are creating a college website."** No toys, physics, spinning or sticker piles. Calm and credible; real photos lead. The 3D items (`public/stickers/`, source in `brand/medical-icons/own/`) and `drift-pool` are unused.
+- `/` has a placeholder hero and `Footer.astro` (plain links, white on black). Hero design and all UX writing: later.
+- Footer links to /courses, /about and /admissions, which are not built yet.
+- `WhatsApp.astro`: floating button, bottom right everywhere (Methun's choice). Desktop pill (`WhatsAppPill.tsx`) adapted by hand from uselayouts "get-in-touch", no spinning; phones get a plain round link.
+- `ApparatusSection.astro`: the one playful section. SmoothUI `particle-atlas`, edited (do not overwrite): dots form one apparatus per course from `public/apparatus.bin`, made by `brand/medical-icons/own/cloud.js`.
+- Opinions given, not built: no `prism-beam` (spinning rainbow rim) on phones; `bokeh-flight` for event photos, not reviews.
+- Reviews section: waiting for real reviews from Methun (later). Never make any up.
+- Versions: add a new entry at the TOP of `CHANGELOG.md` for every release (`## Version X, date`, plain words, it is public). The footer shows the latest one on the live build only and links to `/versions`. Launch = Version 1.0.
+- `LifeSection.astro`: "Life at the college" photo stack that opens into a grid (adapted from uselayouts expandable-gallery, tilt reduced). Grey boxes only: needs 6 to 9 real photos with permission BEFORE launch. Reviews stay a separate, simple section.
+- **Buttons (Methun approved): semi-rounded, 10px.** One shared `.btn` (56px) and `.btn-small` (44px) in `brand/tokens.css`. Only the floating WhatsApp button is fully round.
+- `Nav.astro`: name left, Courses / About / Admissions centre, "Apply now" right (opens WhatsApp: "Hi, I want to apply for admission."). Sticky, solid white. Phones show name + Apply now; phone menu not designed yet.
+- Blue stays #1D4DD3 (Methun compared it with the University of Surrey blue). Methun likes Surrey's logo style: one solid one-colour symbol + strong name on two lines. Use that for the logo work.
+- Footer layout (after the ObsidianUI footer Methun sent): small name, copyright and legal links on the left, link columns on the right, link text 14px desktop / 15px phone, big faint "Annai Theresa" behind the walkers.
+- **Footer variations: never overwrite one.** Each lives in `src/components/footers/`: Footer 1 = big name + links, no people; Footer 2 = Footer 1 + walkers; Footer 3 = small name left, small links, faint big name behind the walkers (in use). A new idea becomes Footer 4. `Footer.astro` picks the one in use; `/footers` shows all (delete before launch).
+- **Walkers.** `Walkers.astro` inside the black footer, at the very bottom: our own drawn doctors, nurses, a saree teacher and students, in two depths (front walks right, back is smaller and darker and walks left). Methun rejected the first try: pale strip, slow, all one way.
+- `/privacy` and `/terms` are DRAFTS (`src/content-legal/*.md`, layout `Legal.astro`). The college must confirm every line before launch, then remove the draft note and noindex.
+
+## START HERE next session (after 27 Dec 2026)
+Saved as Version 0.1. Done: opener, desktop nav, dots section, life gallery (grey boxes), WhatsApp button, footer (Footer 3 in use), draft legal pages.
+1. **Logo** (suggested next): Surrey style, one solid one-colour symbol + strong name. Keep every idea as a numbered variation.
+2. **Hero:** needs a real photo from the college and a reference from Methun.
+3. Later: Courses, About and Admissions pages, phone menu, real reviews, Tamil.
+- **Needed from the college:** opening hours, 6 to 9 photos with permission, approval letters, legal text check.
+- **Open questions:** remove the unused SmoothUI helper files? Same underline effect on the nav links?

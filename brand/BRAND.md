@@ -26,7 +26,7 @@ Why this palette: `india-research.html`.
 Inter (free, SIL Open Font License). Display cut for large text.
 | Use | Mobile | Desktop | Weight | Letter spacing | Line height |
 |---|---|---|---|---|---|
-| Headline | 44 | 68 | 600 | -3.5% / -4.2% | 1.06 / 1.04 |
+| Headline | 44 | 68 | 400 | -3.5% / -4.2% | 1.06 / 1.04 |
 | Section heading | 30 | 44 | 600 | -2.8% / -3.5% | 1.15 / 1.1 |
 | Item title | 20 | 20 | 600 | -1.5% | 1.3 |
 | Reading text | 18 | 20 | 400 | -1.1% | 1.55 |
@@ -36,7 +36,7 @@ Inter (free, SIL Open Font License). Display cut for large text.
 Only 400 and 600. No all-caps, no italics. Tamil font: decide later.
 
 ## Space and shape
-Steps: 8, 16, 24, 40, 64. Side margin 20 on mobile. Corners 16. Buttons are 56 tall and fully rounded.
+Steps: 8, 16, 24, 40, 64. Side margin 20 on mobile. Corners 16. Buttons are 56 tall and semi-rounded (10px).
 
 ## Photos
 Real students, teachers and rooms only. Close up, daylight, faces visible, natural expressions. No stock nurses, filters or text over faces. Written permission from everyone shown, and from a parent if she is under 18.

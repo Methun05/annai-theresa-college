@@ -1,0 +1,73 @@
+---
+import Walkers from "../Walkers.astro";
+import { getHeadings } from "../../../CHANGELOG.md";
+// Latest entry in CHANGELOG.md. Shown on the live site only, not in dev.
+const version = import.meta.env.PROD && getHeadings()[0]?.text;
+const { plain = true } = Astro.props; // Footer 2 is this same layout with the people
+const pages = [["Home", "/"], ["Courses", "/courses"], ["About", "/about"], ["Admissions and contact", "/admissions"]];
+const courses = [["Patient care", "patient-care"], ["Lab technician", "lab-technician"], ["Operation theatre", "operation-theatre"], ["General duty", "general-duty"], ["X-ray", "x-ray"]];
+const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Annai Theresa Community College, Raja Nagar, Kallakurichi 606202")}`;
+---
+<footer class:list={{ plain }}>
+  <div class="inner">
+    <p class="heading name">Annai Theresa Community College, Kallakurichi</p>
+    <nav aria-label="Pages"><h2>Pages</h2><ul>{pages.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></nav>
+    <nav aria-label="Courses"><h2>Courses</h2><ul>{courses.map(([t, id]) => <li><a href={`/courses#${id}`}>{t}</a></li>)}</ul></nav>
+    <div class="contact">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="https://wa.me/919787582482">WhatsApp</a></li>
+        <li><a href="tel:+919787582482">97875 82482</a></li>
+        <li><a href="tel:+918098850798">80988 50798</a></li>
+        <li><a href="mailto:kalainisha98@gmail.com">kalainisha98@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="visit">
+      <h2>Visit</h2>
+      <address>73, Sakthi Apartments, opposite SBI, behind Wilson Studio, Raja Nagar, Kallakurichi 606202</address>
+      <a href={map} target="_blank" rel="noopener"><svg viewBox="0 0 256 367" aria-hidden="true"><path fill="#34a853" d="M70.585 271.865a371 371 0 0 1 28.911 42.642c7.374 13.982 10.448 23.463 15.837 40.31c3.305 9.308 6.292 12.086 12.714 12.086c6.998 0 10.173-4.726 12.626-12.035c5.094-15.91 9.091-28.052 15.397-39.525c12.374-22.15 27.75-41.833 42.858-60.75c4.09-5.354 30.534-36.545 42.439-61.156c0 0 14.632-27.035 14.632-64.792c0-35.318-14.43-59.813-14.43-59.813l-41.545 11.126l-25.23 66.451l-6.242 9.163l-1.248 1.66l-1.66 2.078l-2.914 3.319l-4.164 4.163l-22.467 18.304l-56.17 32.432z"/><path fill="#fbbc04" d="M12.612 188.892c13.709 31.313 40.145 58.839 58.031 82.995l95.001-112.534s-13.384 17.504-37.662 17.504c-27.043 0-48.89-21.595-48.89-48.825c0-18.673 11.234-31.501 11.234-31.501l-64.489 17.28z"/><path fill="#4285f4" d="M166.705 5.787c31.552 10.173 58.558 31.53 74.893 63.023l-75.925 90.478s11.234-13.06 11.234-31.617c0-27.864-23.463-48.68-48.81-48.68c-23.969 0-37.735 17.475-37.735 17.475v-57z"/><path fill="#1a73e8" d="M30.015 45.765C48.86 23.218 82.02 0 127.736 0c22.18 0 38.89 5.823 38.89 5.823L90.29 96.516H36.205z"/><path fill="#ea4335" d="M12.612 188.892S0 164.194 0 128.414c0-33.817 13.146-63.377 30.015-82.649l60.318 50.759z"/></svg>Get directions</a>
+    </div>
+    <div class="legal">
+      <a href="/privacy">Privacy policy</a>
+      <a href="/terms">Terms and conditions</a>
+      {version && <a class="version" href="/versions">{version}</a>}
+    </div>
+  </div>
+  {!plain && <Walkers />}
+</footer>
+<style>
+  footer { background: var(--black); color: var(--white); -webkit-font-smoothing: antialiased }
+  .inner { max-width: 1200px; margin: auto; padding: 64px 20px 104px; /* room for the WhatsApp button */ display: grid; grid-template-columns: 1fr 1fr; gap: 40px 20px }
+  .name { grid-column: 1 / -1; max-width: 13em; font-weight: 400; text-wrap: balance }
+  h2 { font: 600 18px/1.45 var(--font); letter-spacing: -.01em; margin-bottom: 8px }
+  ul { list-style: none; padding: 0 }
+  a, address { font: 400 16px/1.5 var(--font); color: #B0B0B0 }
+  a { display: inline-block; padding: 8px 0; text-decoration: none }
+  a:hover { color: var(--white) }
+  /* Underline draws in from the left and leaves to the right (after fancycomponents.dev) */
+  a { background: linear-gradient(currentColor, currentColor) no-repeat right calc(100% + 2px) / 0 1px content-box border-box; transition: background-size .35s cubic-bezier(.3, .7, .2, 1), color .2s }
+  a:hover, a:focus-visible { background-position-x: left; background-size: 100% 1px }
+  /* Already underlined: the line leaves, then draws in again */
+  .visit a { position: relative; padding-left: 24px; background-size: 100% 1px }
+  .visit svg { position: absolute; left: 0; top: 50%; height: 20px; translate: 0 -50% }
+  .visit a:hover, .visit a:focus-visible { animation: redraw .6s cubic-bezier(.3, .7, .2, 1) }
+  @keyframes redraw {
+    0% { background-position-x: right; background-size: 100% 1px }
+    45% { background-position-x: right; background-size: 0 1px }
+    46% { background-position-x: left; background-size: 0 1px }
+    100% { background-position-x: left; background-size: 100% 1px }
+  }
+  @media (prefers-reduced-motion: reduce) { a { transition: none } .visit a:hover, .visit a:focus-visible { animation: none } }
+  a:focus-visible { outline-color: var(--white) }
+  .contact, .visit { grid-column: 1 / -1 }
+  .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 28px }
+  .legal a { font-size: 15px }
+  address { max-width: 19em; padding: 8px 0 }
+  footer:not(.plain) .inner { padding-bottom: 32px }
+  @media (min-width: 900px) {
+    .inner { grid-template-columns: 1fr 1fr 1.4fr 1.6fr; padding-block: 96px 120px; gap: 64px 40px }
+    .contact, .visit { grid-column: auto }
+    a, address { padding-block: 4px }
+    .version { margin-left: auto }
+  }
+</style>

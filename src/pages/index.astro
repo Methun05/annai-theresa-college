@@ -1,0 +1,39 @@
+---
+import "@fontsource-variable/inter/opsz.css";
+import "../../brand/tokens.css";
+import ApparatusSection from "../components/ApparatusSection.astro";
+import Footer from "../components/Footer.astro";
+import Intro from "../components/Intro.astro";
+import LifeSection from "../components/LifeSection.astro";
+import Nav from "../components/Nav.astro";
+import WhatsApp from "../components/WhatsApp.astro";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" /><title>Annai Theresa Community College, Kallakurichi</title>
+  </head>
+  <body>
+    <Intro />
+    <Nav />
+    <main>
+      <!-- Placeholder until the hero is designed -->
+      <section class="hero"><h1 class="display">Annai Theresa Community College, Kallakurichi</h1></section>
+      <ApparatusSection />
+      <LifeSection />
+    </main>
+    <Footer />
+    <WhatsApp />
+  </body>
+</html>
+<style is:global>
+  :root { --font: "Inter Variable", Arial, sans-serif }
+  * { box-sizing: border-box; margin: 0 }
+  body { color: var(--black); background: var(--white) }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+</style>
+<style>
+  .hero { min-height: calc(100svh - 77px); display: grid; align-items: center; padding: 64px 20px; max-width: 1200px; margin: auto }
+  h1 { max-width: 12em; text-wrap: balance }
+</style>
