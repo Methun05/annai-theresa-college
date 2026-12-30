@@ -1,0 +1,14 @@
+{
+  "name": "annai-theresa-college-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 5197",
+    "build": "astro build",
+    "preview": "astro preview --port 5197"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "astro": "^7.5.3"
+  }
+}

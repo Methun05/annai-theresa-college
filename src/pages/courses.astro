@@ -1,0 +1,98 @@
+---
+import Room from "../components/Room.astro";
+import T from "../components/T.astro";
+import VisitSection from "../components/VisitSection.astro";
+import copy from "../copy/courses";
+import Page from "../layouts/Page.astro";
+import type { Room as Name } from "../lib/rooms";
+import { whatsapp } from "../lib/links";
+// ["First aid", "CPR"] becomes "First aid and CPR."
+const sentence = (list: string[]) => {
+  const small = list.map((s, i) => (i && !/^[A-Z]{2}/.test(s) ? s[0].toLowerCase() + s.slice(1) : s));
+  return `${small.slice(0, -1).join(", ")} and ${small.at(-1)}.`;
+};
+---
+<Page title={copy.title} description={copy.description}>
+  <header class="wrap top">
+    <h1 class="display">{copy.heading}</h1>
+    <p class="lead">{copy.lead}</p>
+    <nav aria-label="Courses on this page">
+      <ul>{copy.courses.map((c) => <li><a href={`#${c.slug}`}><strong>{c.name}</strong><span>{c.line}</span></a></li>)}</ul>
+    </nav>
+  </header>
+
+  <section class="facts"><div class="wrap">
+    <h2 class="title">For every course</h2>
+    <dl>{copy.facts.map((f) => <div><dt>{f.label}</dt><dd><T text={f.value} /></dd></div>)}</dl>
+  </div></section>
+
+  {copy.courses.map((c) => (
+    <section id={c.slug} class:list={["course", c.slug]}>
+      <div class="picture"><Room name={c.slug as Name} /></div>
+      <div class="words">
+        <h2 class="display">{c.name}</h2>
+        <p class="text">{c.about}</p>
+        <h3>{c.dayHeading}</h3>
+        <ul class="day">{c.day.map((d) => <li>{d}</li>)}</ul>
+        <h3>What you learn</h3>
+        <p class="text">{sentence(c.learn)}</p>
+        <p class="gap"><T text="[NEEDED: the college to confirm these subjects]" /></p>
+        <dl>
+          <div><dt>Where you work</dt><dd>{c.where}</dd></div>
+          <div><dt>Is it for you?</dt><dd>{c.suits}</dd></div>
+          <div><dt>Know this first</dt><dd><T text={c.know} /></dd></div>
+        </dl>
+        <a class="btn" href={whatsapp(c.message)} target="_blank" rel="noopener">Ask about this course</a>
+      </div>
+    </section>
+  ))}
+
+  <section class="not"><div class="wrap section">
+    <h2 class="heading">{copy.not.heading}</h2>
+    <p class="text"><T text={copy.not.text} /></p>
+  </div></section>
+  <VisitSection />
+</Page>
+<style>
+  .top { padding-block: var(--s4) var(--s5) }
+  h1 { color: var(--blue); max-width: 11em; text-wrap: balance }
+  .top > p { margin-top: var(--s3); max-width: 28em }
+  ul { list-style: none; padding: 0 }
+  .top ul { margin-top: var(--s4); border-bottom: 1px solid var(--black) }
+  .top li a { display: grid; gap: 4px; padding: var(--s2) 0; border-top: 1px solid var(--black); color: inherit; text-decoration: none }
+  .top strong { font: 500 var(--t4)/1.15 var(--font); letter-spacing: -.025em }
+  .top li span { font: 400 var(--t2)/1.45 var(--font); color: var(--grey) }
+  .top li a:hover strong { color: var(--blue) }
+
+  .facts { background: var(--black); color: var(--white); -webkit-font-smoothing: antialiased }
+  .facts .wrap { padding-block: var(--s5) }
+  .facts dl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s3) }
+  .facts dl div:nth-child(-n + 2) { grid-column: 1 / -1 }
+  dt { font: 400 var(--t1)/1.45 var(--font); color: var(--grey) }
+  .facts dt { color: rgb(255 255 255 / .65) }
+  dd { margin: 4px 0 0; font: 400 var(--t2)/1.5 var(--font); letter-spacing: -.011em }
+
+  /* Each course: its room, then the words. On wide screens the room stays while you read. */
+  .picture { position: relative; height: 72vw; max-height: 440px; overflow: hidden }
+  .words { padding: var(--s4) 20px var(--s5) }
+  .words h2 { margin-bottom: var(--s2) }
+  h3 { margin: var(--s4) 0 var(--s1); font: 500 var(--t3)/1.3 var(--font); letter-spacing: -.015em }
+  .day li { padding: 12px 0; border-top: 1px solid var(--line); font: 400 var(--t2)/1.45 var(--font); letter-spacing: -.011em }
+  .day li:last-child { border-bottom: 1px solid var(--line) }
+  .gap { margin-top: var(--s1); font: 400 var(--t1)/1.6 var(--font) }
+  .words dl { display: grid; gap: var(--s3); margin-block: var(--s4) }
+  .not { background: var(--yellow) }
+  .not p { margin-top: var(--s2); max-width: 32em }
+  @media (min-width: 900px) {
+    .top { padding-block: var(--s6) }
+    .top li a { grid-template-columns: 5fr 7fr; column-gap: var(--s3); align-items: baseline; padding: var(--s3) 0 }
+    .top ul { margin-top: var(--s5) }
+    .facts dl { grid-template-columns: repeat(3, 1fr); gap: var(--s4) var(--s3) }
+    .facts dl div:nth-child(-n + 2) { grid-column: auto }
+    .course { display: grid; grid-template-columns: 1fr 1fr }
+    .picture { position: sticky; top: 77px; height: calc(100vh - 77px); max-height: none }
+    .words { max-width: 600px; padding: var(--s6) 20px var(--s6) var(--s5) }
+    .not .wrap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--s3) }
+    .not h2 { grid-column: 1 / 6 } .not p { grid-column: 7 / 13; margin: 0 }
+  }
+</style>

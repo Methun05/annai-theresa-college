@@ -1,0 +1,74 @@
+---
+// "How to join" with a line that draws itself as you scroll, after Skiper UI "Svg follow scroll" (skiper19).
+// 1 = their looping shape (needs a visible Skiper UI credit if published). 2 = our own calm line around the text.
+import copy from "../copy/admissions";
+import loops from "../lib/skiper-line";
+interface Props { n: string }
+const { n } = Astro.props;
+const steps = copy.steps.items.map((s) => ({ ...s, text: s.text.replace(/[^.]*\[NEEDED[^\]]*\]\.?/g, "").trim() }));
+---
+<section class:list={["trail", `v${n}`]} data-line={n}>
+  <svg aria-hidden="true" fill="none"><path pathLength="1" d={n === "1" ? loops : ""} /></svg>
+  <div class="wrap">
+    <header><h1>How to join</h1><p class="lead">Four steps, from message to first class.</p></header>
+    <ol>{steps.map((s, i) => <li><p class="lead num">Step {i + 1}</p><h2>{s.name}</h2><p class="lead">{s.text}</p></li>)}</ol>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-line]").forEach((box) => {
+  const path = box.querySelector("path")!;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const own = box.dataset.line === "2";
+  let stops: number[] = []; // height reached at each 1/400 of the line
+
+  const shape = () => {
+    if (!own) return;
+    // Text blocks alternate sides, so the line swings to the empty side of each one.
+    const w = box.clientWidth, h = box.clientHeight, top = box.getBoundingClientRect().top;
+    const wide = w >= 900;
+    const pts = [[w * (wide ? 0.7 : 0.94), -20], ...[...box.querySelectorAll("li")].map((li, i) => {
+      const r = li.getBoundingClientRect();
+      return [w * (i % 2 ? (wide ? 0.24 : 0.1) : (wide ? 0.76 : 0.9)), r.top - top + r.height / 2];
+    }), [w * 0.5, h + 20]];
+    path.setAttribute("d", pts.slice(1).reduce((d, [x, y], i) => {
+      const [px, py] = pts[i], m = (py + y) / 2;
+      return `${d}C${px} ${m} ${x} ${m} ${x} ${y}`;
+    }, `M${pts[0]}`));
+    const len = path.getTotalLength();
+    stops = Array.from({ length: 401 }, (_, i) => path.getPointAtLength((len * i) / 400).y);
+  };
+
+  const draw = () => {
+    const r = box.getBoundingClientRect();
+    let p: number;
+    if (own) {
+      const i = stops.findIndex((y) => y > innerHeight * 0.7 - r.top); // the tip stays 70% down the screen
+      p = i < 0 ? 1 : i / 400;
+    } else p = 0.5 + 0.5 * Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    path.style.strokeDashoffset = String(still.matches ? 0 : 1 - p);
+  };
+
+  const fit = () => { shape(); draw(); };
+  new ResizeObserver(fit).observe(box);
+  addEventListener("scroll", draw, { passive: true });
+  still.addEventListener("change", draw);
+  fit();
+  });
+</script>
+<style>
+  .trail { position: relative; overflow: clip }
+  svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none }
+  path { stroke: var(--sky); stroke-width: 20; stroke-dasharray: 1; stroke-dashoffset: 1 }
+  .v1 svg { left: 50%; width: 1278px; height: 2319px; translate: -42% 0 }
+  .v2 path { stroke: var(--blue); stroke-width: 10 }
+  .wrap { position: relative; padding-block: var(--s6) }
+  header { max-width: 640px }
+  h1, h2 { font: 400 var(--t6)/1.1 var(--font); letter-spacing: -.025em; text-wrap: balance }
+  h2 { font-size: var(--t5) }
+  header p, h2, h2 + p { margin-top: var(--s2) }
+  ol { list-style: none; padding: 0; margin-top: var(--s7); display: grid; gap: 40vh }
+  li { max-width: 440px; width: 72% }
+  li:nth-child(even) { justify-self: end }
+  .num { color: var(--blue) }
+  @media (min-width: 900px) { .wrap { padding-bottom: var(--s7) } }
+</style>

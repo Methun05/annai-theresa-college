@@ -1,0 +1,18 @@
+---
+import Learn from "../components/Learn.astro";
+import NoteTeaser from "../components/NoteTeaser.astro";
+import Numbers from "../components/Numbers.astro";
+import Story from "../components/Story.astro";
+import Page from "../layouts/Page.astro";
+---
+<Page title="About Annai Theresa Community College, Kallakurichi" description="A college in Kallakurichi, only for girls. Since 2021 we teach five 2-year hospital courses in Tamil and English. Read how we teach and who runs the college.">
+  <header class="top">
+    <p class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h14v17M3 21h18M12 7.500v5M9.500 10h5M10 21v-4.500h4V21" /></svg>About us</p>
+    <h1>A college in Kallakurichi, only for girls</h1>
+    <p>We teach girls the work of a hospital, so they can earn, stand on their own and stay close to their families.</p>
+  </header>
+  <Learn />
+  <Story />
+  <Numbers />
+  <NoteTeaser />
+</Page>

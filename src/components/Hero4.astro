@@ -1,0 +1,36 @@
+---
+// Homepage 4: one large photo of people at work, with the words on a navy panel over its corner, then the four facts.
+import copy from "../copy/home";
+import { tel, whatsapp } from "../lib/links";
+const { hero } = copy;
+const facts = [["Courses", "Five, for hospital work"], ["Length", "2 years"], ["For", "Girls"], ["Where", "Raja Nagar, Kallakurichi"]];
+---
+<section>
+  <div class="photo"><img src="/sample/people/hero.webp" alt="" width="1920" height="1280" fetchpriority="high" /><small>Sample photo</small></div>
+  <div class="wrap"><div class="panel">
+    <h1 class="heading">{hero.heading}</h1>
+    <p class="text">{hero.text}</p>
+    <div class="ways"><a class="btn" href={whatsapp("Hi, I want to know about your courses.")} target="_blank" rel="noopener">{hero.button}</a><a class="btn call" href={tel}>{hero.call}</a></div>
+  </div></div>
+  <dl class="wrap">{facts.map(([t, d]) => <div><dt class="small">{t}</dt><dd class="lead">{d}</dd></div>)}</dl>
+</section>
+<style>
+  section { position: relative }
+  .photo { position: relative; height: 72vw }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% 20% }
+  small { position: absolute; right: 20px; top: var(--s2); padding: 2px 8px; background: var(--white); font: 400 var(--t1)/1.5 var(--font) }
+  .panel { margin-inline: -20px; padding: var(--s4) 20px; background: var(--navy); color: var(--white); -webkit-font-smoothing: antialiased }
+  .panel :focus-visible { outline-color: var(--white) }
+  .panel p { margin: var(--s2) 0 var(--s3); max-width: 32em }
+  .ways { display: flex; flex-wrap: wrap; gap: var(--s1) }
+  .btn { background: var(--white); color: var(--navy) } .btn:hover { background: var(--sky) }
+  .call { background: none; color: var(--white); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5) } .call:hover { background: rgb(255 255 255 / .12) }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); padding-top: var(--s4) }
+  dt { color: var(--grey) } dd { margin: 0 }
+  @media (max-width: 899px) { .ways .btn { flex: 1; padding-inline: 8px } }
+  @media (min-width: 900px) {
+    .photo { height: min(48vw, 680px) }
+    .panel { position: relative; width: 540px; margin: calc(-1 * var(--s7) - var(--s6)) 0 0; padding: var(--s4) }
+    dl { grid-template-columns: repeat(4, auto); justify-content: space-between }
+  }
+</style>

@@ -1,0 +1,43 @@
+/* Sizes and spacing measured from gozy.framer.website on 30 Dec 2026, at Methun's request. Every section uses these.
+   Text: heading 56 (36 phone), card title 32 (24), number 48, lead 20, body 16, small 14. Archivo, never above 500.
+   Space: 176 between sections (144 phone), 56 heading to cards (48 phone), 8 between cards and at the page edge. */
+:root { --blue: #1D4DD3; --black: #111; --white: #fff; --grey: #555; --card: #F3F5F8; --edge: 8px; --in: 24px; --gap: 144px }
+@media (min-width: 900px) { :root { --in: 32px; --gap: 176px } }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-padding-top: 125px }
+body { font: 400 16px/1.32 "Archivo Variable", Arial, sans-serif; letter-spacing: -.01em; font-synthesis-weight: none; color: var(--black); background: var(--white) }
+ul { list-style: none; padding: 0 }
+img, svg { display: block }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+h2, h3 { font-weight: 400; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance }
+h2 { font-size: 36px }
+h3 { font-size: 24px }
+
+.sec { padding: 0 var(--edge) var(--gap) }
+.mid { margin-inline: auto } /* two of the three columns */
+.head { padding-inline: var(--in); margin-bottom: 48px }
+.head h2 { max-width: 460px }
+.head p { max-width: 360px; margin-top: 12px; color: var(--grey); text-wrap: balance }
+.center { text-align: center }
+.center h2, .center p { margin-inline: auto }
+.head .tag { margin: 0 0 16px }
+.tag { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 8px; background: var(--card); font-size: 14px; color: var(--grey) }
+.icon { flex: none; width: 40px; height: 40px; fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+.tag .icon, .small { width: 16px; height: 16px; stroke-width: 1.75 }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 45px; padding: 0 20px; border-radius: 8px; background: var(--blue); color: var(--white); text-decoration: none; white-space: nowrap; transition: background-color .15s }
+.btn:hover { background: #173EAA }
+.btn.quiet { background: #E6E9F0; color: var(--black) }
+.btn.quiet:hover { background: #DADEE8 }
+.btn.light { background: var(--white); color: var(--black) }
+.btn.light:hover { background: #E4E9F7 }
+.on-blue { background: var(--blue); color: var(--white) }
+.on-blue :focus-visible { outline-color: var(--white) }
+
+@media (min-width: 900px) {
+  h2 { font-size: 56px }
+  h3 { font-size: 32px }
+  .head { margin-bottom: 56px }
+  .mid { width: calc((100% - 16px) * 2 / 3 + 8px) }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }

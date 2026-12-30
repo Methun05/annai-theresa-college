@@ -1,39 +1,61 @@
 ---
-import "@fontsource-variable/inter/opsz.css";
-import "../../brand/tokens.css";
+// The homepage, built up one section at a time (30 Dec 2026). Chosen: Nav 2, Hospitals 2. The rest still have versions to pick from.
+// Never overwrite a version: add <div data-v="next">. Before launch, keep only the chosen ones and delete the tabs (Versions.astro).
 import ApparatusSection from "../components/ApparatusSection.astro";
-import Footer from "../components/Footer.astro";
-import Intro from "../components/Intro.astro";
-import LifeSection from "../components/LifeSection.astro";
-import Nav from "../components/Nav.astro";
-import WhatsApp from "../components/WhatsApp.astro";
+import CourseCards from "../components/CourseCards.astro";
+import CoursesGrid from "../components/CoursesGrid.astro";
+import Hero from "../components/Hero.astro";
+import Hero2 from "../components/Hero2.astro";
+import Hero3 from "../components/Hero3.astro";
+import Hero4 from "../components/Hero4.astro";
+import Hero5 from "../components/Hero5.astro";
+import Hero6 from "../components/Hero6.astro";
+import HospitalsSection2 from "../components/HospitalsSection2.astro";
+import Nav2 from "../components/Nav2.astro";
+import StepsLine from "../components/StepsLine.astro";
+import Versions from "../components/Versions.astro";
+import Footer1 from "../components/footers/Footer1.astro";
+import Footer2 from "../components/footers/Footer2.astro";
+import Footer3 from "../components/footers/Footer3.astro";
+import Footer4 from "../components/footers/Footer4.astro";
+import Footer5 from "../components/footers/Footer5.astro";
+import Footer6 from "../components/footers/Footer6.astro";
+import copy from "../copy/home";
+import Page from "../layouts/Page.astro";
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" /><title>Annai Theresa Community College, Kallakurichi</title>
-  </head>
-  <body>
-    <Intro />
-    <Nav />
-    <main>
-      <!-- Placeholder until the hero is designed -->
-      <section class="hero"><h1 class="display">Annai Theresa Community College, Kallakurichi</h1></section>
-      <ApparatusSection />
-      <LifeSection />
-    </main>
-    <Footer />
-    <WhatsApp />
-  </body>
-</html>
-<style is:global>
-  :root { --font: "Inter Variable", Arial, sans-serif }
-  * { box-sizing: border-box; margin: 0 }
-  body { color: var(--black); background: var(--white) }
-  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
-</style>
+<Page title={copy.title} description={copy.description}>
+  <Nav2 slot="nav" tone="photo" />
+  <div class="home">
+    <Versions id="opening" name="Opening" count={6} start="5">
+      <div data-v="1" hidden><Hero /></div>
+      <div data-v="2" hidden><Hero2 /></div>
+      <div data-v="3" hidden><Hero3 /></div>
+      <div data-v="4" hidden><Hero4 /></div>
+      <div data-v="5"><Hero5 /></div>
+      <div data-v="6" hidden><Hero6 /></div>
+    </Versions>
+    <HospitalsSection2 />
+    <Versions id="course-list" name="Courses" count={3} start="2">
+      <div data-v="1" hidden><CoursesGrid /></div>
+      <div data-v="2"><CourseCards /></div>
+      <div data-v="3" hidden><ApparatusSection /></div>
+    </Versions>
+    <Versions id="steps" name="How to join" count={2} start="off">
+      <div data-v="1" hidden><StepsLine n="1" /></div>
+      <div data-v="2" hidden><StepsLine n="2" /></div>
+    </Versions>
+  </div>
+  <Versions slot="footer" id="footer" name="Footer" count={6} start="6">
+    <div data-v="1" hidden><Footer1 /></div>
+    <div data-v="2" hidden><Footer2 /></div>
+    <div data-v="3" hidden><Footer3 /></div>
+    <div data-v="4" hidden><Footer4 /></div>
+    <div data-v="5" hidden><Footer5 /></div>
+    <div data-v="6"><Footer6 /></div>
+  </Versions>
+</Page>
 <style>
-  .hero { min-height: calc(100svh - 77px); display: grid; align-items: center; padding: 64px 20px; max-width: 1200px; margin: auto }
-  h1 { max-width: 12em; text-wrap: balance }
+  /* One look for every version: regular headings, navy where a section asks for it */
+  .home { --navy: #0B1F5A }
+  .home :global(:is(.display, .heading, .title)) { font-weight: 400 }
 </style>

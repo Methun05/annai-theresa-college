@@ -1,0 +1,49 @@
+---
+// One section and all its versions, with its own tabs in its top left corner. Each child is <div data-v="1">; only the chosen one shows.
+// start: the version shown first, or "off" to leave the section out (only its tabs stay). Choices are kept in this browser. Delete before launch.
+interface Props { id: string; name: string; count: number; start: string }
+const { id, name, count, start } = Astro.props;
+const tabs = [...Array.from({ length: count }, (_, i) => String(i + 1)), "off"];
+---
+<div class="versions" data-section={id} data-now={start}>
+  <div class="version-tabs" role="group" aria-label={`${name} versions`}>
+    <span>{name}</span>{tabs.map((v) => <button type="button" data-tab={v} aria-pressed={String(v === start)}>{v === "off" ? "Off" : v}</button>)}
+  </div>
+  <slot />
+</div>
+<script>
+  const key = "atcc-versions-2";
+  let saved: Record<string, string> = {};
+  try { saved = JSON.parse(localStorage.getItem(key) ?? "{}"); } catch {}
+  const bar = document.querySelector("header.photo");
+  document.querySelectorAll<HTMLElement>(".versions").forEach((box) => {
+    const id = box.dataset.section!, tabs = [...box.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+    const show = (v: string) => {
+      box.dataset.now = v;
+      box.querySelectorAll<HTMLElement>(":scope > [data-v]").forEach((d) => { d.hidden = d.dataset.v !== v; });
+      tabs.forEach((t) => { t.ariaPressed = String(t.dataset.tab === v); });
+      if (id === "opening") { bar?.classList.toggle("photo", v === "5"); bar?.classList.toggle("plain", v !== "5"); } // white words only over the photo
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => {
+      const before = t.getBoundingClientRect().top;
+      show(t.dataset.tab!);
+      scrollBy({ top: t.getBoundingClientRect().top - before, behavior: "instant" }); // the tabs stay under the pointer
+      saved[id] = t.dataset.tab!;
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
+    }));
+    if (tabs.some((t) => t.dataset.tab === saved[id])) show(saved[id]);
+  });
+</script>
+<style is:global>
+  .versions { position: relative }
+  .versions > [data-v][hidden] { display: none }
+  .version-tabs { position: absolute; z-index: 4; top: 16px; left: 16px; display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: var(--black); color: var(--white); font: 400 var(--t1)/28px var(--font) }
+  [data-section="opening"] > .version-tabs { top: 104px } /* below the nav bar */
+  [data-now="off"] > .version-tabs { position: relative; top: 0; width: fit-content; margin-block: 16px }
+  [data-section="opening"][data-now="off"] > .version-tabs { margin-top: 104px }
+  .version-tabs span { padding: 0 8px }
+  .version-tabs button { min-width: 28px; height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer }
+  .version-tabs button:hover { background: #333 }
+  .version-tabs button[aria-pressed="true"] { background: var(--white); color: var(--black) }
+  .version-tabs :focus-visible { outline: 2px solid var(--white); outline-offset: 1px }
+</style>

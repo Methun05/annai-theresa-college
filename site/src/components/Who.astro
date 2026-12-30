@@ -1,0 +1,50 @@
+---
+// Who we are, after Gozy's statement section (Methun's reference, 30 Dec 2026). Facts: content/FROM-UNCLE.md.
+// The three small facts are the days, hours and batch that left the page with the How you learn section.
+const facts = [
+  { text: ["Monday", "to Friday"], icon: "M4 6h16v14H4zM4 10.500h16M8 3.500v4M16 3.500v4" },
+  { text: ["9:30 am", "to 3:30 pm"], icon: "M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 7.500V12l3 2" },
+  { text: ["Next batch", "in June"], icon: "M12 4 2.500 9 12 14l9.500-5zM6.500 11.200V16c1.500 1.700 3.300 2.500 5.500 2.500s4-.8 5.500-2.500v-4.800" },
+];
+const ask = `https://wa.me/919787582482?text=${encodeURIComponent("Hi, I want to know about the college.")}`;
+---
+<section id="who" class="sec">
+  <p class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h14v17M3 21h18M12 7.500v5M9.500 10h5M10 21v-4.500h4V21" /></svg>Who we are</p>
+  <h2 id="words">Annai Theresa College trains girls for hospital jobs. You study in Kallakurichi for two years, learn in Tamil and English, and can work close to home.</h2>
+  <div class="ways">
+    <a class="btn" href={ask} target="_blank" rel="noopener">Ask on WhatsApp</a>
+    <a class="btn quiet" href="#courses">See courses</a>
+  </div>
+  <ul data-rise-each>
+    {facts.map((f) => (
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={f.icon} /></svg>{f.text[0]}<br />{f.text[1]}</li>
+    ))}
+  </ul>
+</section>
+<script>
+  // The sentence turns from grey to black, word by word, as you scroll past it
+  const line = document.querySelector<HTMLElement>("#words")!;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    line.innerHTML = line.textContent!.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(" ");
+    const words = [...line.children] as HTMLElement[];
+    const paint = () => {
+      const r = line.getBoundingClientRect(), t = (innerHeight * 0.88 - r.top) / (innerHeight * 0.4);
+      words.forEach((w, i) => w.classList.toggle("dim", i / words.length > t));
+    };
+    addEventListener("scroll", paint, { passive: true });
+    paint();
+  }
+</script>
+<style>
+  .sec { display: flex; flex-direction: column; align-items: center; text-align: center }
+  h2 { max-width: 800px; margin-top: 16px; padding-inline: 16px; font-size: 28px; line-height: 1.12; text-wrap: pretty }
+  h2 :global(span) { transition: color .35s }
+  h2 :global(.dim) { color: #B3B8C2 }
+  .ways { display: flex; gap: 8px; margin-top: 32px }
+  ul { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 490px; margin-top: 64px }
+  li { color: var(--grey) }
+  .icon { margin: 0 auto 16px }
+  .tag .icon { margin: 0 }
+  li .icon { width: 28px; height: 28px }
+  @media (min-width: 900px) { h2 { font-size: 40px; line-height: 1.06; text-wrap: balance } ul { margin-top: 80px } }
+</style>

@@ -1,0 +1,53 @@
+---
+// Why study here: one photo with the promise on it, and three facts with proof. Third version (30 Dec 2026): Methun found
+// six numbers on blue hard and ugly. Pattern after Teach For India (facts beside students) and Masai School (three facts, with proof).
+// 16 = the logos in Hospitals.astro (keep in step). CCTV = college flyer. 2021 = started 27 Aug 2021.
+// SAMPLE PHOTO from Pexels, see content/PHOTOS.md.
+const logos = ["sanjeevi", "raju", "sakthi", "sai"];
+---
+<section id="why" class="sec">
+  <div class="photo">
+    <img src="/practice.webp" alt="Three young women practising a blood pressure check" loading="lazy" />
+    <h2>Study and work close to home</h2>
+  </div>
+  <ul>
+    <li>
+      <div class="logos" aria-hidden="true">{logos.map((l) => <span><img src={`/hospitals/${l}.webp`} alt="" loading="lazy" /></span>)}</div>
+      <h3>At work in 16 places</h3>
+      <p>Our students work in hospitals and scan centres around Kallakurichi.</p>
+    </li>
+    <li>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.500-3 7.800-7.500 9.500-4.500-1.700-7.500-5-7.500-9.500V6zM8.800 12l2.300 2.300 4.300-4.500" /></svg>
+      <h3>Girls only</h3>
+      <p>With CCTV cameras for safety.</p>
+    </li>
+    <li>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.500 9 12 14l9.500-5zM6.500 11.200V16c1.500 1.700 3.300 2.500 5.500 2.500s4-.8 5.500-2.500v-4.800M21.500 9v5" /></svg>
+      <h3>Here since 2021</h3>
+      <p>Teaching in Kallakurichi for more than five years.</p>
+    </li>
+  </ul>
+</section>
+<style>
+  section { display: grid; gap: 8px }
+  .photo { position: relative; overflow: hidden; min-height: 440px; border-radius: 8px; background: #23282F }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50% }
+  .photo::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(8 14 28 / .82)) }
+  h2 { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 32px; max-width: 520px; color: var(--white) }
+  ul { display: grid; gap: 8px }
+  li { display: flex; flex-direction: column; align-items: start; padding: 24px; border-radius: 8px; background: var(--card) }
+  li p { max-width: 320px; margin-top: 12px; color: var(--grey); text-wrap: pretty }
+  h3 { margin-top: 32px }
+  .icon { margin-left: -5px } /* the icon's own side space */
+  .logos { display: flex }
+  .logos span { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -8px; border: 2px solid var(--card); border-radius: 50%; background: var(--white) }
+  .logos img { width: 26px; height: 26px; object-fit: contain }
+  @media (min-width: 900px) {
+    section { grid-template-columns: 2fr 1fr }
+    .photo { min-height: 720px }
+    .photo img { object-position: 50% 30% }
+    h2 { left: 32px; bottom: 40px }
+    li { justify-content: space-between; padding: 32px }
+    h3 { margin-top: auto; padding-top: 32px; font-size: clamp(26px, 2.25vw, 32px) }
+  }
+</style>

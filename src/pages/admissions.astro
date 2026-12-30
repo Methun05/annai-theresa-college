@@ -1,0 +1,72 @@
+---
+import JoinSection from "../components/JoinSection.astro";
+import Questions from "../components/Questions.astro";
+import T from "../components/T.astro";
+import VisitSection from "../components/VisitSection.astro";
+import copy from "../copy/admissions";
+import Page from "../layouts/Page.astro";
+import { tel, whatsapp } from "../lib/links";
+---
+<Page title={copy.title} description={copy.description}>
+  <header class="top"><div class="wrap">
+    <h1 class="display">{copy.heading}</h1>
+    <div>
+      <p class="lead"><T text={copy.lead} /></p>
+      <div class="ways">
+        <a class="btn" href={whatsapp("Hi, I want to apply for admission.")} target="_blank" rel="noopener">Apply on WhatsApp</a>
+        <a class="btn call" href={tel}>Call 97875 82482</a>
+      </div>
+    </div>
+  </div></header>
+  <JoinSection />
+  <section class="steps"><div class="wrap section">
+    <h2 class="heading">{copy.steps.heading}</h2>
+    <ol>{copy.steps.items.map((s, i) => <li><span aria-hidden="true">{i + 1}</span><h3 class="title">{s.name}</h3><p class="text"><T text={s.text} /></p></li>)}</ol>
+  </div></section>
+  <section class="wrap section bring">
+    <div><h2 class="heading">{copy.bring.heading}</h2><p class="text"><T text={copy.bring.text} /></p></div>
+    <div>
+      <ul>{copy.bring.items.map((i) => <li class="text"><T text={i} /></li>)}</ul>
+      <a class="btn" href={whatsapp(copy.bring.message)} target="_blank" rel="noopener">Check this list on WhatsApp</a>
+    </div>
+  </section>
+  <section class="fee"><div class="wrap section">
+    <div><h2 class="heading">{copy.fee.heading}</h2><p class="text"><T text={copy.fee.text} /></p></div>
+    <ul>{copy.fee.included.map((i) => <li class="text"><T text={i} /></li>)}</ul>
+  </div></section>
+  <Questions {...copy.questions} />
+  <VisitSection />
+</Page>
+<style>
+  .top { background: var(--pale) }
+  .top .wrap { padding-block: var(--s5); display: grid; gap: var(--s3) }
+  h1 { color: var(--blue); max-width: 11em; text-wrap: balance }
+  .ways { display: grid; gap: var(--s1); margin-top: var(--s3) }
+  .call { background: var(--white); color: var(--blue) }
+  .call:hover { background: var(--sky) }
+  .steps { background: var(--black); color: var(--white); -webkit-font-smoothing: antialiased }
+  ol, ul { list-style: none; padding: 0 }
+  ol { display: grid; gap: var(--s4); margin-top: var(--s4) }
+  ol span { display: block; font: 500 var(--t6)/1 var(--font); letter-spacing: -.025em; font-variant-numeric: tabular-nums }
+  ol h3 { margin-top: var(--s2) }
+  ol p { margin-top: var(--s1); color: rgb(255 255 255 / .75); font-size: var(--t2) }
+  .bring { display: grid; gap: var(--s4) }
+  .bring p, .fee p { margin-top: var(--s2); max-width: 28em }
+  .bring li { display: flex; gap: var(--s2); padding: var(--s2) 0; border-top: 1px solid var(--line) }
+  .bring li::before { content: ""; flex: none; width: 24px; height: 24px; margin-top: 3px; border: 2px solid var(--blue); border-radius: 6px }
+  .bring .btn { margin-top: var(--s3) }
+  .fee { background: var(--yellow) }
+  .fee .wrap { display: grid; gap: var(--s4) }
+  .fee ul { border-bottom: 1px solid var(--black) }
+  .fee li { padding: var(--s2) 0; border-top: 1px solid var(--black) }
+  @media (min-width: 900px) {
+    .top .wrap { grid-template-columns: repeat(12, 1fr); column-gap: var(--s3); align-items: end; padding-block: var(--s6) }
+    h1 { grid-column: 1 / 8 } .top .wrap > div { grid-column: 8 / 13 }
+    .ways { display: flex }
+    ol { grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--s3); margin-top: var(--s5) }
+    ol span { font-size: var(--t6) }
+    .bring, .fee .wrap { grid-template-columns: repeat(12, 1fr); column-gap: var(--s3) }
+    .bring > div:first-child, .fee .wrap > div { grid-column: 1 / 5 }
+    .bring > div:last-child, .fee ul { grid-column: 6 / 13 }
+  }
+</style>

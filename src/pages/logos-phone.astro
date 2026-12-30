@@ -1,0 +1,58 @@
+---
+// Phone version of /logos, for the college to choose from. This one page is deployed alone: see CONTEXT.md. Delete before launch.
+import "@fontsource-variable/archivo/index.css";
+import "../../brand/tokens.css";
+import Mark from "../components/logos/Mark.astro";
+import { marks } from "../components/logos/marks";
+const groups = ["Mother Teresa", "Symbols"];
+const pick = (n: number) => `https://wa.me/?text=${encodeURIComponent(`I like Logo ${n} for the college.`)}`;
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><meta name="theme-color" content="#FFFFFF" /><title>Logo options, Annai Theresa Community College</title></head>
+  <body>
+    <main>
+      <header id="all"><h1>Choose a logo</h1><p class="text">Tap a logo to see it bigger.</p></header>
+      {groups.map((g) => (
+        <section>
+          <h2 class="lead">{g}</h2>
+          <ul>{marks.filter((m) => m.group === g).map((m) => <li><a href={`#logo-${m.n}`}><Mark svg={m.svg} size={104} /><span>Logo {m.n}</span></a></li>)}</ul>
+        </section>
+      ))}
+      {marks.map((m) => (
+        <article id={`logo-${m.n}`}>
+          <h2>Logo {m.n}</h2><p class="text">{m.name}</p>
+          <div class="blue"><Mark svg={m.svg} size={160} /><p>Annai Theresa<br />Community College</p></div>
+          <div class="top"><Mark svg={m.svg} size={44} /><p>Annai Theresa<br />Community College</p><span>Menu</span></div>
+          <div class="acts"><a class="btn" href={pick(m.n)}>I like Logo {m.n}</a><a class="back" href="#all">See all</a></div>
+        </article>
+      ))}
+      <p class="small credit">Logos 1 to 8 are drawn from a photo in Staatsarchiv Freiburg (W 134 Nr. 111744c), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with changes.</p>
+    </main>
+  </body>
+</html>
+<style is:global>
+  :root { --font: "Archivo Variable", Arial, sans-serif }
+  * { box-sizing: border-box; margin: 0 }
+  html { scroll-behavior: smooth }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+  body { color: var(--black); background: var(--white); -webkit-font-smoothing: antialiased }
+  main { --cut: var(--white); --skin: var(--white); max-width: 480px; margin: auto; padding: var(--s4) 20px }
+  svg { flex: none; color: var(--blue) }
+  h1 { font: 400 var(--t6)/1.1 var(--font); letter-spacing: -.025em }
+  h1 + p { margin-top: var(--s1); color: var(--grey) }
+  section { margin-top: var(--s4) }
+  ul { list-style: none; padding: 0; margin-top: var(--s2); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1) }
+  li a { display: grid; justify-items: center; gap: var(--s2); padding: var(--s3) 0 var(--s2); border: 1px solid var(--line); border-radius: var(--radius); color: inherit; font: 400 var(--t2)/1.2 var(--font); text-decoration: none }
+  article { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line) }
+  article h2 { font: 400 var(--t5)/1.15 var(--font); letter-spacing: -.025em }
+  article h2 + p { margin-top: 4px; color: var(--grey) }
+  .blue { --cut: var(--blue); --ink: var(--blue); display: grid; justify-items: center; gap: var(--s3); margin-top: var(--s3); padding: var(--s4) var(--s2); border-radius: var(--radius); background: var(--blue); color: var(--white); text-align: center; font: 500 26px/1.15 var(--font); letter-spacing: -.025em }
+  .blue svg { color: var(--white) }
+  .top { display: flex; align-items: center; gap: 12px; margin-top: var(--s1); padding: var(--s2); border: 1px solid var(--line); border-radius: var(--radius); font: 500 15px/1.2 var(--font); letter-spacing: -.01em }
+  .top span { margin-left: auto; padding: 12px 14px; border-radius: var(--radius-btn); background: var(--blue); color: var(--white); line-height: 1 }
+  .acts { display: flex; align-items: center; gap: var(--s1); margin-top: var(--s2) }
+  .acts .btn { flex: 1 }
+  .back { padding: 18px 16px; color: var(--blue); font: 400 var(--t2)/1.2 var(--font) }
+  .credit { margin-top: var(--s5); color: var(--grey) } .credit a { color: inherit }
+</style>

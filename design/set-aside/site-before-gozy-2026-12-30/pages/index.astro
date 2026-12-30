@@ -1,0 +1,38 @@
+---
+// The new website, started from an empty page on 30 Dec 2026. Built one approved section at a time.
+import "@fontsource-variable/archivo/index.css";
+import Courses from "../components/Courses.astro";
+import Free from "../components/Free.astro";
+import Highlights from "../components/Highlights.astro";
+import Hospitals from "../components/Hospitals.astro";
+import Nav from "../components/Nav.astro";
+import Teachers from "../components/Teachers.astro";
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Annai Theresa Community College, Kallakurichi</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <Nav tone="plain" />
+    <main>
+      <section class="hero"></section>
+      <Hospitals />
+      <Courses />
+      <Teachers />
+      <Highlights />
+      <Free />
+    </main>
+  </body>
+</html>
+<style is:global>
+  :root { --blue: #1D4DD3; --black: #111; --white: #fff; --line: #ddd; --grey: #555 }
+  * { box-sizing: border-box; margin: 0 }
+  /* Archivo, never heavier than 500 */
+  body { font: 400 16px/1.5 "Archivo Variable", Arial, sans-serif; font-synthesis-weight: none; color: var(--black); background: var(--white) }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+  /* Space kept for the hero: with the 88px nav bar it fills the screen exactly */
+  .hero { height: calc(100svh - 88px) }
+</style>

@@ -1,0 +1,18 @@
+---
+// Opening 6: words on white, then a wide photo, made to sit under Nav 3. A stand-in from the nav trial, not a finished design.
+import copy from "../copy/home";
+const { hero } = copy;
+---
+<section class="wrap">
+  <div class="words">
+    <h1>{hero.heading}</h1>
+    <p class="text">Annai Theresa Community College, Kallakurichi. 2-year hospital courses for girls.</p>
+  </div>
+  <img src="/sample/people/hero.webp" alt="" width="1920" height="1280" />
+</section>
+<style>
+  .words { padding-block: var(--s5) var(--s4) }
+  h1 { font: 400 var(--t6)/1.1 var(--font); letter-spacing: -.025em }
+  p { margin-top: var(--s2) }
+  img { display: block; width: 100%; height: 520px; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius) }
+</style>

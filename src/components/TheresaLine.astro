@@ -1,0 +1,34 @@
+---
+// Annai Theresa drawn by one thick line that runs, rests, runs out and starts again. Idea after the Eduvera footer; the drawing is ours.
+// Based on the Logo 4 portrait, so the photo credit on /terms covers it. No sari stripes, on purpose: trademark.
+// Order matters: this is the order the line is drawn in. [path, delay in seconds, slow or quick]
+const lines: [string, number, string][] = [
+  ["M-30 640C-8 540 66 492 94 402C112 344 118 286 130 222C148 128 194 76 260 76C326 76 374 128 392 222C404 286 410 344 428 402C456 492 530 540 552 640", 0, "long"],
+  ["M196 640C262 596 322 538 350 466C378 396 384 330 370 268C354 206 312 176 261 176C210 176 168 206 152 268C138 330 144 396 172 466C184 496 204 524 230 548", 0.9, "long"],
+  ["M156 262C196 224 326 224 366 262", 1.8, "short"],
+  ["M188 372C200 424 227 452 261 452C295 452 322 424 334 372", 2.2, "short"],
+  ["M188 300C201 315 224 315 238 302", 2.5, "short"],
+  ["M284 302C298 315 321 315 334 300", 2.7, "short"],
+  ["M263 300C261 324 249 336 247 350C251 361 268 363 277 354", 2.9, "short"],
+  ["M233 396C248 405 275 405 290 396", 3.1, "short"],
+];
+---
+<svg class="theresa" viewBox="-40 60 602 580" role="img" aria-label="Line drawing of Annai Theresa">
+  {lines.map(([d, delay, kind]) => <path d={d} pathLength="1" class={kind} style={`animation-delay:${delay}s`} />)}
+</svg>
+<script>
+  // Start from the beginning each time it comes into view
+  const io = new IntersectionObserver((all) => all.forEach((e) => e.target.classList.toggle("run", e.isIntersecting)), { threshold: 0.3 });
+  document.querySelectorAll(".theresa").forEach((s) => io.observe(s));
+</script>
+<style>
+  .theresa { display: block; width: 100%; height: auto; fill: none; stroke: var(--blue); stroke-width: 18; stroke-linecap: round; stroke-linejoin: round }
+  @media (prefers-reduced-motion: no-preference) {
+    path { stroke-dasharray: 1 2; stroke-dashoffset: 1.05 }
+    .run .long { animation: long 14s cubic-bezier(.45, 0, .2, 1) infinite backwards }
+    .run .short { animation: short 14s cubic-bezier(.45, 0, .2, 1) infinite backwards }
+  }
+  /* Draws, rests about 7 seconds, then runs out the far end */
+  @keyframes long { 0% { stroke-dashoffset: 1.05 } 17%, 70% { stroke-dashoffset: 0 } 84%, 100% { stroke-dashoffset: -1.05 } }
+  @keyframes short { 0% { stroke-dashoffset: 1.05 } 6%, 58% { stroke-dashoffset: 0 } 63%, 100% { stroke-dashoffset: -1.05 } }
+</style>

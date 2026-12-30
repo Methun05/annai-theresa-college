@@ -2,7 +2,7 @@
 This file and `tokens.css` are the source of truth. `brand-guide.html` shows them visually.
 
 ## Who we are
-A small nursing-course college for girls in Kallakurichi. The people who run it also teach, and they know every student.
+A small hospital-course college for girls in Kallakurichi. The people who run it also teach, and they know every student.
 **People should feel:** confident, cared for, able to trust us.
 **We are:** clear, warm, honest. **We are not:** flashy, corporate, childish.
 
@@ -23,20 +23,23 @@ Thin dividers are #DDDDDD. No gradients. Berry, teal, apricot and the other blue
 Why this palette: `india-research.html`.
 
 ## Type
-Inter (free, SIL Open Font License). Display cut for large text.
-| Use | Mobile | Desktop | Weight | Letter spacing | Line height |
-|---|---|---|---|---|---|
-| Headline | 44 | 68 | 400 | -3.5% / -4.2% | 1.06 / 1.04 |
-| Section heading | 30 | 44 | 600 | -2.8% / -3.5% | 1.15 / 1.1 |
-| Item title | 20 | 20 | 600 | -1.5% | 1.3 |
-| Reading text | 18 | 20 | 400 | -1.1% | 1.55 |
-| Small | 15 | 15 | 400 | 0 | 1.45 |
-| Button | 17 | 17 | 600 | -1% | 1 |
+Archivo (free, SIL Open Font License), chosen by Methun on 29 Dec 2026. It replaced Inter.
+Six sizes only (28 Dec 2026), in `brand/tokens.css`. Do not add another.
+| Token, class | Phone | Desktop | Weight |
+|---|---|---|---|
+| `--t6` `.display` page headline | 42 | 53 | 500 |
+| `--t5` `.heading` section heading | 33 | 42 | 500 |
+| `--t4` `.title` item title | 20 | 26 | 500 |
+| `--t3` `.lead` intro, questions | 20 | 20 | 400 |
+| `--t2` `.text`, buttons | 16 | 16 | 400; buttons 500 |
+| `--t1` `.small` | 14 | 14 | 400 |
 
-Only 400 and 600. No all-caps, no italics. Tamil font: decide later.
+On Homepage 3 every heading and title is 400 (Methun: bold is too much). Exceptions: footer (14px, weight 500, large faint name) and the opener.
+
+Only 400 and 500. Never heavier than 500 anywhere (Methun, 29 Dec 2026). No all-caps, no italics. Tamil font: decide later.
 
 ## Space and shape
-Steps: 8, 16, 24, 40, 64. Side margin 20 on mobile. Corners 16. Buttons are 56 tall and semi-rounded (10px).
+Steps: 8, 16, 24, 40, 64, 104, 168 (Fibonacci x 8: each step is the sum of the two before it). Use only these for gaps and padding; half a step (4) only inside a text row. Side margin 20 on mobile. Corners 16. Buttons are 56 tall and semi-rounded (10px).
 
 ## Photos
 Real students, teachers and rooms only. Close up, daylight, faces visible, natural expressions. No stock nurses, filters or text over faces. Written permission from everyone shown, and from a parent if she is under 18.

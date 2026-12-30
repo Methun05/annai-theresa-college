@@ -1,0 +1,7 @@
+---
+const { size } = Astro.props;
+// Each copy gets its own clip id, so the same logo can appear twice on a page
+const id = Math.random().toString(36).slice(2, 8);
+const svg = Astro.props.svg.replace(/(id="|url\(#)(m\d+)/g, `$1$2-${id}`);
+---
+<svg viewBox="0 0 100 100" width={size} height={size} fill="currentColor" aria-hidden="true" set:html={svg} />

@@ -1,0 +1,64 @@
+---
+// The five courses as plain photo cards, after the course cards on gozy.framer.website (Methun's reference, 30 Dec 2026).
+// SAMPLE PHOTOS from Pexels: replace with the college's own before launch. Sources are in content/PHOTOS.md.
+const courses = [
+  { id: "patient-care", name: "Patient care", text: "Help patients wash, eat and move safely.", place: "Hospital ward", alt: "A nurse holding a patient's hand beside the bed" },
+  { id: "lab-technician", name: "Lab technician", text: "Test blood and other samples for doctors.", place: "Hospital lab", alt: "Students in white coats learning to use a microscope" },
+  { id: "operation-theatre", name: "Operation theatre", text: "Get the room and tools ready for an operation.", place: "With surgeons", alt: "A nurse arranging tools before an operation" },
+  { id: "general-duty", name: "General duty", text: "Move patients, carry samples and keep the ward ready.", place: "Ward and lab", alt: "A hospital worker bringing a wheelchair" },
+  { id: "x-ray", name: "X-ray", text: "Learn to take clear X-ray pictures for doctors.", place: "X-ray room", alt: "A woman in a white coat checking a chest X-ray" },
+];
+const ask = (name: string) => `https://wa.me/919787582482?text=${encodeURIComponent(`Hi, I want to know about the ${name} course.`)}`;
+---
+<section id="courses">
+  <div class="wrap">
+    <h2>Five hospital courses for girls</h2>
+    <p class="who">Passed or failed 10th or 12th, you can join.</p>
+    <ul>
+      {courses.map((c) => (
+        <li>
+          <div class="words">
+            <h3>{c.name}</h3>
+            <p>{c.text}</p>
+            <p class="facts">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500v4M16 3.500v4" /></svg>2 years</span>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h14v17M3 21h18M12 7.500v5M9.500 10h5M10 21v-4.500h4V21" /></svg>{c.place}</span>
+            </p>
+            <a href={ask(c.name)} target="_blank" rel="noopener" aria-label={`Ask about ${c.name} on WhatsApp`}>Ask on WhatsApp</a>
+          </div>
+          <img class={c.id} src={`/courses/${c.id}.webp`} alt={c.alt} loading="lazy" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  section { background: #F3F5F8; scroll-margin-top: 88px }
+  .wrap { max-width: 1200px; margin: auto; padding: 64px 20px }
+  h2 { font-size: 33px; font-weight: 400; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance }
+  .who { margin-top: 8px; font-size: 18px }
+  ul { list-style: none; padding: 0; margin-top: 40px; display: grid; gap: 16px }
+  li { display: flex; flex-direction: column; padding: 8px; border-radius: 16px; background: var(--white) }
+  .words { flex: 1; display: flex; flex-direction: column; align-items: start; padding: 16px 16px 24px }
+  h3 { font-size: 27px; font-weight: 400; line-height: 1.2; letter-spacing: -.02em }
+  h3 + p { margin-top: 8px; color: var(--grey) }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 24px }
+  .facts span { display: inline-flex; align-items: center; gap: 8px }
+  svg { width: 20px; height: 20px; fill: none; stroke: var(--blue); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+  a { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; margin-top: auto; border-radius: 10px; background: var(--blue); color: var(--white); font-weight: 500; letter-spacing: -.01em; text-decoration: none; transition: background-color .15s }
+  a:hover { background: #173EAA }
+  img { display: block; width: 100%; height: 260px; object-fit: cover; border-radius: 10px }
+  .operation-theatre { object-position: 50% 52% }
+  .x-ray { object-position: 50% 32% }
+  .general-duty { object-position: 50% 0 }
+  @media (min-width: 640px) { ul { grid-template-columns: 1fr 1fr } li:last-child { grid-column: 1 / -1 } }
+  @media (min-width: 900px) {
+    .wrap { padding-block: 104px }
+    h2 { font-size: 42px }
+    ul { grid-template-columns: repeat(6, 1fr) }
+    li { grid-column: span 2 }
+    li:nth-child(n + 4), li:last-child { grid-column: span 3 }
+    img { height: 320px }
+    a { width: auto; height: 44px; padding: 0 20px }
+  }
+</style>

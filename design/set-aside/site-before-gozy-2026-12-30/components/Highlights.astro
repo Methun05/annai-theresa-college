@@ -1,0 +1,43 @@
+---
+// Big facts, after "What Makes Gozy Different" (Methun's reference, 30 Dec 2026). Every number must be provable:
+// 16 = the logos in Hospitals.astro (keep in step); 5 years = since 27 Aug 2021; free items and CCTV = college flyer;
+// girls only, languages, days and hours = content/FROM-UNCLE.md. Never "100% jobs".
+const facts = [
+  { big: "16", text: "Hospitals and scan centres where our students work", icon: "M5 21V4h14v17M3 21h18M12 7.500v5M9.500 10h5M10 21v-4.500h4V21" },
+  { big: "5 years", text: "Teaching in Kallakurichi, since 2021", icon: "M12 4 2.500 9 12 14l9.500-5zM6.500 11.200V16c1.500 1.700 3.300 2.500 5.500 2.500s4-.8 5.500-2.500v-4.800M21.500 9v5" },
+  { big: "₹0", text: "For your uniform, books and ID card", icon: "M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20" },
+  { big: "100%", text: "Girls only, with CCTV for safety", icon: "M12 3l7.500 3v5.500c0 4.500-3 7.800-7.500 9.500-4.500-1.700-7.500-5-7.500-9.500V6zM8.800 12l2.300 2.300 4.300-4.500" },
+  { big: "5 days", text: "Monday to Friday, 9:30 to 3:30", icon: "M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 7.500V12l3 2" },
+  { big: "2", text: "Languages in class, Tamil and English", icon: "M4 5h16v11.500h-8.500L7 20.500v-4H4zM8 9h8M8 12.500h5" },
+];
+---
+<section id="highlights">
+  <div class="wrap">
+    <h2>Why study at Annai Theresa</h2>
+    <ul>
+      {facts.map((f) => (
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={f.icon} /></svg>
+          <h3>{f.big}</h3>
+          <p>{f.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  section { background: var(--blue); color: var(--white); text-align: center; scroll-margin-top: 88px }
+  .wrap { max-width: 1200px; margin: auto; padding: 64px 20px }
+  h2 { font-size: 33px; font-weight: 400; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance }
+  ul { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px }
+  svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+  h3 { margin-top: 8px; font-size: 42px; font-weight: 400; line-height: 1.1; letter-spacing: -.035em; white-space: nowrap }
+  p { max-width: 240px; margin: 8px auto 0; text-wrap: balance }
+  @media (min-width: 900px) {
+    .wrap { padding-block: 104px }
+    h2 { font-size: 42px }
+    ul { grid-template-columns: repeat(3, 1fr); gap: 64px 40px; margin-top: 64px }
+    h3 { margin-top: 16px; font-size: 64px }
+    p { font-size: 18px }
+  }
+</style>

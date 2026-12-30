@@ -1,0 +1,48 @@
+---
+// Nav 2, chosen by Methun on 30 Dec 2026: no strip or line of its own, so it reads as part of the opening. Desktop only so far.
+// tone "photo": white words on top of the photo. tone "plain": dark words on the page's own white.
+// Once you scroll, both become a solid white bar, so the links stay readable over any section.
+import { whatsapp } from "../lib/links";
+import Mark from "./logos/Mark.astro";
+import { marks } from "./logos/marks";
+interface Props { tone: "photo" | "plain" }
+const { tone } = Astro.props;
+const logo = marks.find((m) => m.n === 4)!.svg;
+const links = [["Courses", "/courses"], ["Admissions", "/admissions"], ["About", "/about"], ["Contact", "/#contact"]];
+---
+<div class="nav-top" aria-hidden="true"></div>
+<header class={tone}>
+  <div class="wrap bar">
+    <a class="name" href="/"><Mark svg={logo} size={56} /><span>Annai Theresa<br />Community College</span></a>
+    <nav aria-label="Main">{links.map(([t, h]) => <a href={h}>{t}</a>)}</nav>
+    <a class="btn btn-small ask" href={whatsapp("Hi, I want to know about your courses.")} target="_blank" rel="noopener">WhatsApp us</a>
+  </div>
+</header>
+<script>
+  document.querySelectorAll(".nav-top").forEach((top) => {
+    const header = top.nextElementSibling!;
+    new IntersectionObserver(([e]) => header.classList.toggle("scrolled", !e.isIntersecting)).observe(top);
+  });
+</script>
+<style>
+  .nav-top { position: absolute; top: 0; height: 24px; width: 1px }
+  header { position: sticky; top: 0; z-index: 6; height: 88px; color: var(--black); transition: background-color .25s, color .25s, box-shadow .25s }
+  .photo { margin-bottom: -88px; color: var(--white) }
+  .plain { background: var(--white) }
+  .scrolled { background: var(--white); color: var(--black); box-shadow: 0 1px 0 var(--line) }
+  .bar { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center }
+  .name, nav a { color: inherit; text-decoration: none }
+  .name { --skin: var(--white); justify-self: start; display: flex; align-items: center; gap: 8px; font: 500 var(--t2)/1.25 var(--font); letter-spacing: -.01em }
+  .name :global(svg) { flex: none; margin-left: -6px; color: var(--blue) }
+  nav { display: flex; gap: 8px }
+  nav a { padding: 12px 16px; font: 400 var(--t2)/1.25 var(--font); letter-spacing: -.01em; text-underline-offset: 6px }
+  nav a:hover { text-decoration: underline }
+  .ask { justify-self: end }
+  .photo:not(.scrolled) .ask { background: var(--white); color: var(--black) }
+  .photo:not(.scrolled) :focus-visible { outline-color: var(--white) }
+  @media (max-width: 899px) { nav, .ask { display: none } }
+  @media (prefers-reduced-motion: reduce) { header { transition: none } }
+</style>
+<style is:global>
+  html { scroll-padding-top: 88px } /* links to a section stop below the bar */
+</style>

@@ -1,0 +1,44 @@
+---
+// Courses as photos, three across, after the "Ways to Study" section Methun sent. The sixth tile helps a girl who cannot choose.
+// Photos are SAMPLES (CC0, public/sample/, see SOURCES.md). Replace with the college's own, then remove the label.
+import courses from "../copy/courses";
+import { whatsapp } from "../lib/links";
+interface Props { heading?: string }
+const { heading = "Courses" } = Astro.props;
+const photo: Record<string, string> = { "patient-care": "ward", "lab-technician": "lab", "operation-theatre": "theatre", "general-duty": "wheelchairs", "x-ray": "xray" };
+---
+<section class="wrap section courses" id="courses">
+  <h2 class="heading">{heading}</h2>
+  <ul>
+    {courses.courses.map((c) => (
+      <li><a href={`/courses#${c.slug}`}>
+        <div class="photo"><img src={`/sample/${photo[c.slug]}.webp`} alt="" loading="lazy" width="800" height="800" /><small>Sample photo</small></div>
+        <h3 class="title">{c.name}</h3><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.500 8 6 12.500" /></svg></i>
+        <p class="text">{c.line}</p>
+      </a></li>
+    ))}
+    <li><a href={whatsapp("Hi, I cannot decide which course to join. Can you help me choose?")} target="_blank" rel="noopener">
+      <div class="photo ask"><p class="heading">Not sure which one?</p></div>
+      <h3 class="title">Ask us</h3><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.500 8 6 12.500" /></svg></i>
+      <p class="text">Tell us your marks and what you like. We will help you choose.</p>
+    </a></li>
+  </ul>
+</section>
+<style>
+  ul { list-style: none; padding: 0; margin-top: var(--s4); display: grid; gap: var(--s4) var(--s3) }
+  a { display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s2); align-items: start; color: inherit; text-decoration: none }
+  .photo { grid-column: 1 / -1; position: relative; aspect-ratio: 1; overflow: hidden; margin-bottom: var(--s1); background: var(--pale) }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.16, 1, .3, 1) }
+  small { position: absolute; left: var(--s1); bottom: var(--s1); padding: 2px 8px; border-radius: 4px; background: var(--white); color: var(--black); font: 400 var(--t1)/1.5 var(--font) }
+  .ask { display: flex; align-items: end; padding: var(--s3); background: var(--blue); color: var(--white) }
+  i { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--blue); color: var(--blue); transition: background-color .15s, color .15s }
+  i svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.8 }
+  a > p { grid-column: 1 / -1; color: var(--grey) }
+  a:hover h3 { color: var(--blue) }
+  a:hover i { background: var(--blue); color: var(--white) }
+  a:hover img { scale: 1.03 }
+  @media (max-width: 599px) { .photo { aspect-ratio: 4 / 3 } }
+  @media (min-width: 600px) { ul { grid-template-columns: 1fr 1fr } }
+  @media (min-width: 900px) { ul { grid-template-columns: repeat(3, 1fr); row-gap: var(--s5) } }
+  @media (prefers-reduced-motion: reduce) { img { transition: none } }
+</style>

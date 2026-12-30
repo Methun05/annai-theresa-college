@@ -1,9 +1,9 @@
 ---
 // Layout for the legal pages: section list on the left follows the reader. Idea from skiper60, our own code.
-import "@fontsource-variable/inter/opsz.css";
+import "@fontsource-variable/archivo/index.css";
 import "../../brand/tokens.css";
 import Footer from "../components/Footer.astro";
-import Nav from "../components/Nav.astro";
+import Nav2 from "../components/Nav2.astro";
 interface Props { title: string; headings: { slug: string; text: string }[] }
 const { title, headings } = Astro.props;
 ---
@@ -14,10 +14,9 @@ const { title, headings } = Astro.props;
     <meta name="robots" content="noindex" /><title>{title}, Annai Theresa Community College</title>
   </head>
   <body>
-    <Nav />
+    <Nav2 tone="plain" />
     <main>
       <h1 class="heading">{title}</h1>
-      <p class="draft">Draft. This is placeholder text until the college confirms it.</p>
       <div class="cols">
         <nav aria-label="On this page"><ul>{headings.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
         <article><slot /></article>
@@ -39,7 +38,7 @@ const { title, headings } = Astro.props;
   </body>
 </html>
 <style is:global>
-  :root { --font: "Inter Variable", Arial, sans-serif }
+  :root { --font: "Archivo Variable", Arial, sans-serif }
   html { scroll-behavior: smooth }
   * { box-sizing: border-box; margin: 0 }
   body { color: var(--black); background: var(--white) }
@@ -48,21 +47,22 @@ const { title, headings } = Astro.props;
 </style>
 <style>
   main { max-width: 1200px; margin: auto; padding: 56px 20px 80px }
-  h1 { font-weight: 400 }
-  .draft { margin-top: 16px; padding: 12px 16px; border-radius: 10px; background: #FFF3D1; font: 400 16px/1.5 var(--font); width: fit-content }
   nav { display: none }
   ul { list-style: none; padding: 0 }
-  article { margin-top: 32px; font: 400 17px/1.6 var(--font); color: #333; max-width: 640px }
-  article :global(h2) { margin: 40px 0 10px; scroll-margin-top: 40px; font: 600 20px/1.3 var(--font); letter-spacing: -.015em; color: var(--black) }
-  article :global(h2:first-child) { margin-top: 0 }
-  article :global(p + p) { margin-top: 12px }
+  article { margin-top: 32px; font: 400 var(--t2)/1.6 var(--font); color: #333; max-width: 640px }
+  article :global(h2) { margin: 40px 0 10px; scroll-margin-top: 40px; font: 500 var(--t3)/1.3 var(--font); letter-spacing: -.015em; color: var(--black) }
+  article :global(p:first-child + h2) { margin-top: 0 }
+  article :global(p + p), article :global(p + ul), article :global(ul + p) { margin-top: 12px }
+  article :global(ul) { padding-left: 20px; list-style: disc }
+  article :global(li + li) { margin-top: 8px }
+  article :global(p:first-child) { margin-bottom: 40px; color: #666 }
   article :global(a) { color: var(--blue) }
   @media (min-width: 900px) {
     main { padding-block: 96px 120px }
     .cols { display: grid; grid-template-columns: 280px 1fr; gap: 80px; margin-top: 64px }
     article { margin-top: 0 }
     nav { display: block; position: sticky; top: 116px; align-self: start; border-left: 1px solid var(--line) }
-    nav a { display: block; margin-left: -1px; padding: 8px 0 8px 20px; border-left: 2px solid transparent; font: 400 16px/1.4 var(--font); color: #666; text-decoration: none; transition: color .15s }
+    nav a { display: block; margin-left: -1px; padding: 8px 0 8px 20px; border-left: 2px solid transparent; font: 400 var(--t2)/1.4 var(--font); color: #666; text-decoration: none; transition: color .15s }
     nav a:hover { color: var(--black) }
     nav a[aria-current] { color: var(--black); border-color: var(--blue) }
   }

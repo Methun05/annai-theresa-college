@@ -1,0 +1,32 @@
+---
+// Homepage 2: headline on white, then one wide photo.
+import copy from "../copy/home";
+import { tel, whatsapp } from "../lib/links";
+const { hero } = copy;
+---
+<section>
+  <div class="wrap top">
+    <h1 class="display">{hero.heading}</h1>
+    <div>
+      <p class="lead">{hero.text}</p>
+      <div class="ways"><a class="btn" href={whatsapp("Hi, I want to know about your courses.")} target="_blank" rel="noopener">{hero.button}</a><a class="btn call" href={tel}>{hero.call}</a></div>
+    </div>
+  </div>
+  <div class="photo"><img src="/sample/hero.webp" alt="" width="1600" height="800" /><small>Sample photo: a class at the college goes here</small></div>
+</section>
+<style>
+  .top { display: grid; gap: var(--s3); padding-block: var(--s4) }
+  h1 { max-width: 12em; text-wrap: balance }
+  .ways { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s3) }
+  .call { background: var(--pale); color: var(--blue) }
+  .call:hover { background: var(--sky) }
+  .photo { position: relative; height: 72vw; max-height: 560px }
+  img { display: block; width: 100%; height: 100%; object-fit: cover }
+  small { position: absolute; left: 20px; bottom: var(--s2); padding: 2px 8px; border-radius: 4px; background: var(--white); font: 400 var(--t1)/1.5 var(--font) }
+  @media (max-width: 899px) { .ways .btn { flex: 1; padding-inline: 8px } }
+  @media (min-width: 900px) {
+    .top { grid-template-columns: repeat(12, 1fr); column-gap: var(--s3); align-items: end; padding-block: var(--s5) }
+    h1 { grid-column: 1 / 8 } .top > div { grid-column: 8 / 13 }
+    .photo { height: 40vw }
+  }
+</style>

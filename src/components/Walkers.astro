@@ -7,15 +7,16 @@
   type Look = { top: string; shade: string; hem: number; legs: string; legsFar: string; skin: string; hair: "bun" | "short" | "braid" | "tail"; hairColor?: string; steth?: boolean; holds?: "board" | "books"; pushes?: boolean; collar?: string; drape?: string; size?: number };
   const BLUE = "#2F62F0", DEEP = "#1D4DD3", NAVY = "#3F5496", NAVYFAR = "#2C3C70", HAIR = "#4E3E39", DARK = "#1B2A52", SHOE = "#8E95A6", SHOEFAR = "#676D7C", GROUND = "#111111";
   const coat = { top: "#FFFFFF", shade: "#C3CEE8", hem: 62 };
+  const PINK = { top: "#F4A9C0", shade: "#D9829F" };
   const looks: Look[] = [
-    { ...coat, legs: NAVY, legsFar: NAVYFAR, skin: "#A9714F", hair: "tail", steth: true, holds: "board", collar: "#8FA9EE" },
+    { ...coat, ...PINK, legs: NAVY, legsFar: NAVYFAR, skin: "#A9714F", hair: "tail", steth: true, holds: "board", collar: "#FFFFFF" },
     { top: BLUE, shade: DEEP, hem: 34, legs: BLUE, legsFar: DEEP, skin: "#8F5D42", hair: "bun", pushes: true, size: 0.97 },
     { ...coat, legs: "#707789", legsFar: "#525867", skin: "#94614A", hair: "short", steth: true, collar: BLUE, size: 1.05 },
     { top: "#8FA9EE", shade: "#6F8CDB", hem: 66, legs: "#FFFFFF", legsFar: "#C3CEE8", skin: "#B57D5B", hair: "braid", holds: "books", size: 0.92 },
-    { ...coat, legs: BLUE, legsFar: DEEP, skin: "#9C6749", hair: "bun", collar: BLUE, size: 0.95 },
+    { ...coat, ...PINK, legs: BLUE, legsFar: DEEP, skin: "#9C6749", hair: "bun", collar: BLUE, size: 0.95 },
     { top: BLUE, shade: DEEP, hem: 30, legs: BLUE, legsFar: DEEP, skin: "#855439", hair: "short", steth: true, size: 1.03 },
     { top: "#E9C46A", shade: "#CDA548", hem: 80, legs: "#CDA548", legsFar: "#B08B38", skin: "#A06A4B", hair: "bun", hairColor: "#6B5B57", drape: DEEP, size: 0.96 },
-    { top: "#8FA9EE", shade: "#6F8CDB", hem: 60, legs: "#FFFFFF", legsFar: "#C3CEE8", skin: "#A36C4C", hair: "tail", size: 0.93 },
+    { ...PINK, hem: 60, legs: "#FFFFFF", legsFar: "#C3CEE8", skin: "#A36C4C", hair: "tail", size: 0.93 },
   ];
   // People further back are drawn darker, mixed towards the footer colour.
   let fade = 0;

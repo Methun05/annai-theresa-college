@@ -1,0 +1,36 @@
+---
+// Homepage 3: a solid blue half with the facts a parent asks for first, and a photo beside it.
+import copy from "../copy/home";
+import { tel, whatsapp } from "../lib/links";
+const { hero } = copy;
+const facts = [["Courses", "Five, for hospital work"], ["Length", "2 years"], ["For", "Girls"], ["Where", "Raja Nagar, Kallakurichi"]];
+---
+<section>
+  <div class="words"><div>
+    <h1 class="display">{hero.heading}</h1>
+    <dl>{facts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    <div class="ways"><a class="btn" href={whatsapp("Hi, I want to know about your courses.")} target="_blank" rel="noopener">{hero.button}</a><a class="btn call" href={tel}>{hero.call}</a></div>
+  </div></div>
+  <div class="photo"><img src="/sample/lab2.webp" alt="" width="1000" height="1000" /><small>Sample photo: a student at work goes here</small></div>
+</section>
+<style>
+  .words { display: grid; background: var(--blue); color: var(--white); padding: var(--s4) 20px; -webkit-font-smoothing: antialiased }
+  .words :focus-visible { outline-color: var(--white) }
+  dl { margin: var(--s3) 0 var(--s4); border-bottom: 1px solid rgb(255 255 255 / .3) }
+  dl div { display: grid; grid-template-columns: 1fr 2fr; padding: 12px 0; border-top: 1px solid rgb(255 255 255 / .3); font: 400 var(--t2)/1.5 var(--font) }
+  dt { color: rgb(255 255 255 / .8) } dd { margin: 0; font-weight: 500 }
+  .ways { display: flex; flex-wrap: wrap; gap: var(--s1) }
+  .btn { background: var(--white); color: var(--blue) } .btn:hover { background: var(--sky) }
+  .call { background: none; color: var(--white); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6) } .call:hover { background: #173EAA }
+  .photo { position: relative; height: 72vw }
+  img { display: block; width: 100%; height: 100%; object-fit: cover }
+  small { position: absolute; left: 20px; bottom: var(--s2); padding: 2px 8px; border-radius: 4px; background: var(--white); font: 400 var(--t1)/1.5 var(--font) }
+  @media (max-width: 899px) { .ways .btn { flex: 1; padding-inline: 8px } }
+  @media (min-width: 900px) {
+    section { display: grid; grid-template-columns: 1fr 1fr; min-height: min(calc(100svh - 77px), 720px) }
+    /* Left edge lines up with the nav */
+    .words { align-items: center; justify-items: end; padding: var(--s5) var(--s5) var(--s5) 20px }
+    .words > div { width: 100%; max-width: 516px }
+    .photo { height: auto } img { position: absolute; inset: 0 }
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import Room from "../components/Room.astro";
+import T from "../components/T.astro";
+import VisitSection from "../components/VisitSection.astro";
+import Mark from "../components/logos/Mark.astro";
+import { marks } from "../components/logos/marks";
+import copy from "../copy/about";
+import Page from "../layouts/Page.astro";
+const logo = marks.find((m) => m.n === 4)!.svg;
+---
+<Page title={copy.title} description={copy.description}>
+  <header class="wrap top">
+    <h1 class="display">{copy.heading}</h1>
+    <p class="lead"><T text={copy.lead} /></p>
+  </header>
+  <div class="strip" aria-hidden="true"><div><Room name="lab-technician" /></div><div><Room name="patient-care" /></div></div>
+  <section class="wrap section blocks">
+    {copy.blocks.map((b) => <div><h2 class="heading">{b.heading}</h2><p class="text"><T text={b.text} /></p></div>)}
+  </section>
+  <section class="teachers"><div class="wrap section">
+    <h2 class="display">{copy.teachers.heading}</h2><p class="text"><T text={copy.teachers.text} /></p>
+  </div></section>
+  <section class="wrap section name">
+    <div class="mark"><Mark svg={logo} size={320} /></div>
+    <div><h2 class="heading">{copy.name.heading}</h2><p class="text"><T text={copy.name.text} /></p></div>
+  </section>
+  <section class="honest"><div class="wrap section">
+    <div><h2 class="heading">{copy.honest.heading}</h2><p class="text"><T text={copy.honest.text} /></p></div>
+    <ul>{copy.honest.items.map((i) => <li class="text"><T text={i} /></li>)}</ul>
+  </div></section>
+  <VisitSection />
+</Page>
+<style>
+  .top { padding-block: var(--s4) }
+  h1 { color: var(--blue); max-width: 13em; text-wrap: balance }
+  .top p { margin-top: var(--s3); max-width: 30em }
+  .strip { display: grid; grid-template-columns: 1fr 1fr }
+  .strip div { position: relative; height: 40vw; max-height: 520px; overflow: hidden }
+  .blocks { display: grid; gap: var(--s5) }
+  .blocks p, .teachers p, .name p, .honest p { margin-top: var(--s2); max-width: 32em }
+  .teachers { background: var(--pink) }
+  .teachers h2 { max-width: 12em; text-wrap: balance }
+  .name { display: grid; gap: var(--s4); align-items: center }
+  .mark { --skin: var(--white); color: var(--blue) }
+  .mark :global(svg) { display: block; width: min(100%, 320px); height: auto; margin: auto }
+  .honest { background: var(--yellow) }
+  ul { list-style: none; padding: 0; margin-top: var(--s4); border-bottom: 1px solid var(--black) }
+  li { padding: var(--s2) 0; border-top: 1px solid var(--black) }
+  @media (min-width: 900px) {
+    .top { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--s3); align-items: end; padding-block: var(--s6) var(--s5) }
+    h1 { grid-column: 1 / 8 } .top p { grid-column: 9 / 13; margin: 0 }
+    .strip { grid-template-columns: 5fr 7fr }
+    .blocks > div { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--s3) }
+    .blocks h2 { grid-column: 1 / 6 } .blocks p { grid-column: 7 / 13; margin: 8px 0 0 }
+    .teachers p { margin-top: var(--s4) }
+    .name { grid-template-columns: repeat(12, 1fr); column-gap: var(--s3) }
+    .mark { grid-column: 1 / 6 } .mark :global(svg) { margin: 0 } .name > div:last-child { grid-column: 7 / 13 }
+    .honest .wrap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--s3) }
+    .honest .wrap > div { grid-column: 1 / 6 } ul { grid-column: 7 / 13; margin: 0 }
+  }
+</style>

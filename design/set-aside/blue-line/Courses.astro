@@ -1,0 +1,148 @@
+---
+// The five courses. One thick line comes in from the edge of the screen and draws the work of each course;
+// scrolling melts one picture into the next. Desktop: the screen holds still and the open course changes.
+// Phone: the picture stays on top and the courses pass under it.
+import lines from "../lib/one-line";
+const courses = [
+  { id: "patient-care", name: "Patient care", text: "Help patients wash, eat and move." },
+  { id: "lab-technician", name: "Lab technician", text: "Test blood and other samples for doctors." },
+  { id: "operation-theatre", name: "Operation theatre", text: "Get the room and tools ready for an operation." },
+  { id: "general-duty", name: "General duty", text: "Keep the ward clean, ready and running." },
+  { id: "x-ray", name: "X-ray", text: "Learn to take clear X-ray pictures for doctors." },
+];
+const ask = (name: string) => `https://wa.me/919787582482?text=${encodeURIComponent(`Hi, I want to know about the ${name} course.`)}`;
+---
+<section id="courses">
+  <div class="screen">
+    <div class="words">
+      <h2>Five courses, two years each</h2>
+      <p class="who">Join after 10th or 12th, pass or fail.</p>
+    </div>
+    <div class="picture" aria-hidden="true">
+      <svg viewBox="0 40 600 500"><path d={lines["patient-care"]} pathLength="1" /></svg>
+    </div>
+    <ol>
+      {courses.map((c, i) => (
+        <li class:list={{ on: i === 0 }} data-line={lines[c.id]}>
+          <h3><button type="button">{c.name}</button></h3>
+          <div class="more"><div>
+            <p>{c.text}</p>
+            <a href={ask(c.name)} target="_blank" rel="noopener" aria-label={`Ask about ${c.name} on WhatsApp`}>Ask on WhatsApp</a>
+          </div></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<script>
+  const box = document.querySelector<HTMLElement>("#courses")!;
+  const picture = box.querySelector<HTMLElement>(".picture")!;
+  const path = box.querySelector("path")!;
+  const items = [...box.querySelectorAll("li")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const wide = matchMedia("(min-width: 900px)");
+  const NAV = 88, POINTS = 700, TIME = 800;
+
+  // Each picture as the same number of points, so any one can turn into any other
+  const probe = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  const shapes = items.map((li) => {
+    probe.setAttribute("d", li.dataset.line!);
+    const step = probe.getTotalLength() / (POINTS - 1);
+    return Float32Array.from({ length: POINTS * 2 }, (_, i) => {
+      const p = probe.getPointAtLength((i >> 1) * step);
+      return i % 2 ? p.y : p.x;
+    });
+  });
+
+  let on = 0, frame = 0, now = shapes[0].slice();
+  const melt = (to: number) => {
+    cancelAnimationFrame(frame);
+    if (still.matches) { now = shapes[to].slice(); path.setAttribute("d", items[to].dataset.line!); return; }
+    const from = now.slice(), end = shapes[to], start = performance.now();
+    const tick = (t: number) => {
+      const p = Math.min(1, Math.max(0, (t - start) / TIME));
+      const k = p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2;
+      now = from.map((v, i) => v + (end[i] - v) * k);
+      if (p === 1) return path.setAttribute("d", items[to].dataset.line!); // the exact curve again
+      let d = "M";
+      for (let i = 0; i < now.length; i += 2) d += `${now[i].toFixed(1)} ${now[i + 1].toFixed(1)} `;
+      path.setAttribute("d", d);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  };
+
+  const spare = () => box.offsetHeight - (innerHeight - NAV); // how far the still screen lasts
+  const look = () => {
+    let i: number;
+    if (wide.matches) i = Math.floor(((NAV - box.getBoundingClientRect().top) / spare()) * items.length);
+    else {
+      const edge = picture.getBoundingClientRect().bottom + 120;
+      i = items.filter((li) => li.getBoundingClientRect().top < edge).length - 1;
+    }
+    i = Math.min(items.length - 1, Math.max(0, i));
+    if (i === on) return;
+    items[on].classList.remove("on");
+    items[(on = i)].classList.add("on");
+    melt(i);
+  };
+  addEventListener("scroll", look, { passive: true });
+  addEventListener("resize", look);
+  look();
+
+  items.forEach((li, i) => li.querySelector("button")!.addEventListener("click", () => {
+    const top = wide.matches
+      ? box.getBoundingClientRect().top - NAV + (spare() * (i + 0.5)) / items.length
+      : li.getBoundingClientRect().top - picture.getBoundingClientRect().height - NAV;
+    scrollTo({ top: scrollY + top, behavior: still.matches ? "auto" : "smooth" });
+  }));
+
+  // The first picture draws itself once, when it is first seen
+  if (!still.matches) {
+    picture.classList.add("wait");
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      picture.classList.add("draw");
+      path.addEventListener("animationend", () => picture.classList.remove("wait", "draw"), { once: true });
+    }, { threshold: 0.4 });
+    io.observe(picture);
+  }
+</script>
+<style>
+  section { overflow: clip; scroll-margin-top: 88px }
+  .screen { max-width: 1200px; margin: auto; padding: 64px 20px }
+  h2 { font-size: 33px; font-weight: 400; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance }
+  p { font-size: 18px }
+  .who { margin-top: 8px }
+  svg { display: block; overflow: visible; fill: none; stroke: var(--blue); stroke-width: 18; stroke-linecap: round; stroke-linejoin: round }
+  .wait path { stroke-dasharray: 1; stroke-dashoffset: 1 }
+  .draw path { animation: draw 1.8s cubic-bezier(.45, 0, .2, 1) forwards }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+  ol { list-style: none; padding: 0 }
+  h3 { font-size: 27px; font-weight: 400; line-height: 1.2; letter-spacing: -.02em }
+  button { width: 100%; padding: 8px 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; color: var(--grey); cursor: pointer; transition: color .2s }
+  button:hover { color: var(--black) }
+  .on button { color: var(--blue) }
+  .more a { display: inline-flex; align-items: center; height: 44px; margin-top: 16px; padding: 0 20px; border-radius: 10px; background: var(--blue); color: var(--white); font-weight: 500; letter-spacing: -.01em; text-decoration: none; transition: background-color .15s }
+  .more a:hover { background: #173EAA }
+
+  @media (max-width: 899px) {
+    .picture { position: sticky; top: 88px; z-index: 1; margin: 24px -20px 0; padding: 16px 20px 24px; background: var(--white) }
+    svg { height: 32svh; width: auto; max-width: 100%; margin: auto }
+    li { min-height: 42svh; padding-top: 16px }
+  }
+  @media (min-width: 900px) {
+    section { height: calc(100svh - 88px + 200svh) } /* 40% of a screen of scrolling for each course */
+    .screen { position: sticky; top: 88px; height: calc(100svh - 88px); padding-block: 0; display: grid; grid-template: auto auto / 1fr minmax(0, 580px); column-gap: 64px; row-gap: 40px; align-content: center }
+    .picture { grid-area: 1 / 2 / 3 / 3; align-self: center }
+    svg { width: 100%; max-height: calc(100svh - 88px - 80px) }
+    h2 { font-size: 42px }
+    h3 { font-size: 33px }
+    .more { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .4s cubic-bezier(.22, 1, .36, 1), opacity .2s, visibility .4s }
+    .more > div { overflow: hidden }
+    .more a { margin-bottom: 24px }
+    .on .more { grid-template-rows: 1fr; visibility: visible; opacity: 1 }
+  }
+  @media (prefers-reduced-motion: reduce) { .more, button { transition: none } }
+</style>

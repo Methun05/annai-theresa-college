@@ -1,0 +1,82 @@
+---
+// Local hospitals first, so a girl sees she can work in Kallakurichi itself. Two sets of eight take turns, like the
+// logos on methun.com: all cells dissolve (fade + blur) in a soft wave from left to right, only while on screen.
+// Pointing at the logos pauses them. With reduced motion the first set stays.
+// Methun confirmed on 30 Dec 2026 that students work at every hospital shown.
+type Hospital = [file: string, name: string, width: number, height: number];
+const sets: Hospital[][] = [
+  [
+    ["sanjeevi", "Sri Sanjeevi Hospital", 64, 60],
+    ["raju", "Raju Hospital", 204, 204],
+    ["elite", "Elite Scans", 156, 49],
+    ["kannan", "Kannan Hospital", 480, 133],
+    ["ellammane", "Sri Ellammane Hospital", 206, 58],
+    ["sakthi", "Sakthi Ortho Hospital", 277, 320],
+    ["sai", "Sai Speciality Hospital", 320, 320],
+    ["anbu", "Anbu Hospital", 303, 40],
+  ],
+  [
+    ["agarwal", "Dr Agarwals Eye Hospital", 480, 144],
+    ["apollo-diagnostics", "Apollo Diagnostics", 480, 289],
+    ["mahalakshmi", "Mahalakshmi Hospital", 346, 116],
+    ["noble", "Noble Scans", 106, 124],
+    ["medall", "Medall Diagnostics", 281, 92],
+    ["rhea", "Rhea Women's Hospital", 369, 129],
+    ["dinesh", "Dinesh Ortho Hospital", 385, 28],
+    ["iswarya", "Iswarya Fertility Center", 344, 82],
+  ],
+];
+// Same area for every logo, so a wide one and a round one look equally big. Never wider than 152 or taller than 72.
+const size = (w: number, h: number) => Math.round(Math.min(152, Math.sqrt((5200 * w) / h), (72 * w) / h, w));
+---
+<section>
+  <h2>Our students work in Kallakurichi</h2>
+  <ul class="logos">
+    {sets[0].map((_, i) => (
+      <li style={`--i: ${i}`}>
+        {sets.map((set, n) => {
+          const [file, name, w, h] = set[i];
+          return (
+            <div class:list={["one", { now: n === 0 }]}>
+              <span><img src={`/hospitals/${file}.webp`} alt="" width={size(w, h)} height={Math.round((size(w, h) * h) / w)} /></span>
+              <p>{name}</p>
+            </div>
+          );
+        })}
+      </li>
+    ))}
+  </ul>
+</section>
+<script>
+  const EVERY = 4500; // ms. methun.com uses 3500 for five logos; here there are eight names to read
+  const list = document.querySelector<HTMLElement>(".logos")!;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let seen = false, timer: ReturnType<typeof setInterval> | undefined;
+  const flip = () => {
+    list.classList.add("run");
+    list.querySelectorAll(".one").forEach((d) => d.classList.toggle("now"));
+  };
+  const update = () => {
+    clearInterval(timer);
+    if (seen && !still.matches && !list.matches(":hover")) timer = setInterval(flip, EVERY);
+  };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; update(); }, { threshold: 0.3 }).observe(list);
+  for (const name of ["mouseenter", "mouseleave"]) list.addEventListener(name, update);
+  still.addEventListener("change", update);
+</script>
+<style>
+  section { max-width: 1200px; margin: auto; padding: 64px 20px; text-align: center }
+  h2 { font-size: 33px; font-weight: 400; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance }
+  /* 1px gaps over a grey background draw the lines between the cells */
+  ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 40px; padding: 1px 0; background: var(--line) }
+  li { display: grid; padding: 24px 8px; background: var(--white) }
+  .one { grid-area: 1 / 1; opacity: 0 }
+  .now { opacity: 1 }
+  .run .one { animation: out .6s ease-out calc(var(--i) * 60ms) both }
+  .run .now { animation-name: in }
+  @keyframes in { from { opacity: 0; filter: blur(6px); scale: 1.04 } }
+  @keyframes out { from { opacity: 1 } to { opacity: 0; filter: blur(6px); scale: .96 } }
+  span { display: grid; grid-template-columns: minmax(0, auto); place-content: center; height: 72px; margin-bottom: 16px }
+  img { display: block; max-width: 100%; height: auto }
+  @media (min-width: 900px) { section { padding-block: 104px } h2 { font-size: 42px } ul { grid-template-columns: repeat(4, 1fr) } li { padding-block: 40px } }
+</style>

@@ -12,7 +12,7 @@ const items = [
 const DOTS = 2600;
 type Point = [number, number, number];
 
-export default function Apparatus() {
+export default function Apparatus({ courses }: { courses: { slug: string; line: string }[] }) {
   const [index, setIndex] = useState(0);
   const [shapes, setShapes] = useState<Point[][]>();
   useEffect(() => {
@@ -28,7 +28,10 @@ export default function Apparatus() {
     <div className="apparatus">
       <div className="apparatus-list" role="group" aria-label="Courses">
         {items.map(([course], i) => (
-          <button aria-pressed={i === index} key={course} onClick={() => setIndex(i)} type="button">{course}</button>
+          <div className="apparatus-row" data-on={i === index} key={course}>
+            <button aria-pressed={i === index} onClick={() => setIndex(i)} type="button">{course}</button>
+            <div inert={i !== index}><p>{courses[i].line} <a href={`/courses#${courses[i].slug}`}>See the course</a></p></div>
+          </div>
         ))}
       </div>
       <figure>

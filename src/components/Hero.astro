@@ -1,0 +1,67 @@
+---
+// The opening: what this is in one sentence, then a hospital cut open. Five rooms, one for each course.
+import courses from "../copy/courses";
+import copy from "../copy/home";
+import type { Room as Name } from "../lib/rooms";
+import { tel, whatsapp } from "../lib/links";
+import Room from "./Room.astro";
+const { hero } = copy;
+---
+<section class="hero">
+  <div class="wrap top">
+    <h1 class="display">{hero.heading}</h1>
+    <div class="say">
+      <p class="lead">{hero.text}</p>
+      <div class="ways">
+        <a class="btn" href={whatsapp("Hi, I want to know about your courses.")} target="_blank" rel="noopener">{hero.button}</a>
+        <a class="btn call" href={tel}>{hero.call}</a>
+      </div>
+    </div>
+  </div>
+  <ul class="building">
+    {courses.courses.map((c) => (
+      <li class={c.slug}><a href={`/courses#${c.slug}`}><Room name={c.slug as Name} /><span>{c.name}</span></a></li>
+    ))}
+  </ul>
+</section>
+<style>
+  .top { padding-block: var(--s4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3) }
+  h1 { color: var(--blue); text-wrap: balance }
+  .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1); margin-top: var(--s3) }
+  .ways .btn { padding-inline: 4px; font-size: var(--t2) }
+  .call { background: var(--pale); color: var(--blue) }
+  .call:hover { background: var(--sky) }
+  /* The building: rooms touch, no gaps, edge to edge */
+  .building { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr }
+  li { --label: 28px; position: relative; height: 184px; overflow: hidden; background: var(--floor) }
+  .patient-care { --floor: #D9829F } .lab-technician { --floor: var(--sky) } .operation-theatre { --floor: #163CA8 } .general-duty { --floor: #E5B343 } .x-ray { --floor: #262A35 }
+  li.patient-care { grid-column: 1 / -1; height: 264px }
+  li a { display: block; height: 100%; color: var(--black); text-decoration: none }
+  li a:focus-visible { outline-offset: -6px; outline-color: var(--black) }
+  li :global(svg) { position: absolute; inset: 0 0 var(--label); height: calc(100% - var(--label)) !important; overflow: visible; transition: scale .5s cubic-bezier(.16, 1, .3, 1); transform-origin: 50% 100% }
+  /* Phones: the drawing sits above its label. The floor behind the label is part of the drawing. */
+  span { position: absolute; left: 0; bottom: 0; padding: 0 var(--s2); font: 500 var(--t1)/40px var(--font); letter-spacing: -.01em }
+  .operation-theatre a, .x-ray a { color: var(--white) }
+  .operation-theatre a:focus-visible, .x-ray a:focus-visible { outline-color: var(--white) }
+  @media (hover: hover) { li a:hover :global(svg) { scale: 1.05 } li a:hover span { text-decoration: underline; text-underline-offset: 4px } }
+  @media (min-width: 900px) {
+    .top { grid-template-columns: repeat(12, 1fr); column-gap: var(--s3); align-items: end; padding-block: var(--s5) }
+    h1 { grid-column: 1 / 8 }
+    .say { grid-column: 8 / 13 }
+    .ways { display: flex; flex-wrap: wrap }
+    .ways .btn { padding-inline: 20px }
+    /* Two floors. Widths differ, like real rooms. */
+    .building { grid-template-columns: repeat(12, 1fr) }
+    li, li.patient-care { height: clamp(300px, 25vw, 440px) }
+    .patient-care { grid-column: 1 / 8 !important }
+    .lab-technician { grid-column: 8 / 13 }
+    .operation-theatre { grid-column: 1 / 5 }
+    .general-duty { grid-column: 5 / 9 }
+    .x-ray { grid-column: 9 / 13 }
+    li { --label: 24px }
+    span { padding: 0 var(--s3); font: 500 var(--t2)/56px var(--font) }
+    .ways .btn { font-size: var(--t2) }
+  }
+  @media (min-width: 1200px) { .say { grid-column: 9 / 13 } }
+  @media (prefers-reduced-motion: reduce) { li :global(svg) { transition: none } }
+</style>

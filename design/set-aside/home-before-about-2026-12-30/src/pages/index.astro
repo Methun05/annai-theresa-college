@@ -1,0 +1,36 @@
+---
+// The new website, started from an empty page on 30 Dec 2026. Built one approved section at a time.
+import "@fontsource-variable/archivo/index.css";
+import "../styles/base.css";
+import Courses from "../components/Courses.astro";
+import Free from "../components/Free.astro";
+import Hospitals from "../components/Hospitals.astro";
+import Nav from "../components/Nav.astro";
+import Teachers from "../components/Teachers.astro";
+import Who from "../components/Who.astro";
+import Why from "../components/Why.astro";
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Annai Theresa Community College, Kallakurichi</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <section class="hero"></section>
+      <Hospitals />
+      <Who />
+      <Courses />
+      <Teachers />
+      <Why />
+      <Free />
+    </main>
+  </body>
+</html>
+<style>
+  /* Space kept for the hero: with the nav bar (85px) it fills the screen, then the usual gap */
+  .hero { height: calc(100svh - 85px); margin-bottom: var(--gap) }
+</style>

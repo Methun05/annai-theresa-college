@@ -1,0 +1,49 @@
+---
+// Every page: head, nav, the page's own sections, then the visit section and footer. Movement for the whole site is here too.
+import "@fontsource-variable/archivo/index.css";
+import "../styles/base.css";
+import Ending from "../components/Ending.astro";
+import Nav from "../components/Nav.astro";
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+// Tells Google who and where the college is
+const college = {
+  "@context": "https://schema.org", "@type": "EducationalOrganization", name: "Annai Theresa Community College, Kallakurichi",
+  foundingDate: "2021-08-27", telephone: ["+91 97875 82482", "+91 80988 50798"],
+  address: { "@type": "PostalAddress", streetAddress: "73, Sakthi Apartments, opposite SBI, behind Wilson Studio, Raja Nagar", addressLocality: "Kallakurichi", addressRegion: "Tamil Nadu", postalCode: "606202", addressCountry: "IN" },
+};
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(college)} />
+  </head>
+  <body>
+    <Nav />
+    <main><slot /></main>
+    <Ending />
+  </body>
+</html>
+<script>
+  // Things rise into place once, a little after each other, as they come into view. Nothing is hidden without this script,
+  // and what is already on screen when the page opens never moves.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const ease = "cubic-bezier(.2, .7, .2, 1)";
+    const all = [...document.querySelectorAll<HTMLElement>(".head > *, [data-rise], [data-rise-each] > *")].filter((e) => e.getBoundingClientRect().top > innerHeight);
+    const io = new IntersectionObserver((seen) => {
+      seen.filter((e) => e.isIntersecting).forEach(({ target }, i) => {
+        io.unobserve(target);
+        const el = target as HTMLElement, delay = Math.min(i, 5) * 80;
+        el.style.opacity = "";
+        el.animate([{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }], { duration: 800, delay, easing: ease, fill: "backwards" });
+        el.querySelectorAll("img[data-settle]").forEach((img) => img.animate([{ transform: "scale(1.12)" }, { transform: "none" }], { duration: 1400, delay, easing: ease, fill: "backwards" }));
+      });
+    }, { rootMargin: "99999px 0px -6% 0px" }); // the huge top margin also shows whatever a fast scroll jumped over
+    all.forEach((e) => { e.style.opacity = "0"; io.observe(e); });
+  }
+</script>

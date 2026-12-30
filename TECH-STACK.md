@@ -1,5 +1,5 @@
 # Tech stack, v2 (started 27 Dec 2026)
-Installed: Astro, Inter, Torph. Methun is adding references one at a time.
+Installed: Astro, Archivo, Torph. Methun is adding references one at a time.
 
 ## What decides it
 About 98% of visitors are on phones, many probably on slow data. Four pages, few updates, no login. So: send very little code, and spend the effort on photos, type and words.
@@ -9,7 +9,7 @@ About 98% of visitors are on phones, many probably on slow data. Four pages, few
 |---|---|---|
 | Framework | Astro 7 | Builds plain HTML pages. JavaScript loads only where we add it |
 | Styling | Plain CSS with `brand/tokens.css` | Our own rules, no ready-made look. No Tailwind or shadcn theme |
-| Font | Inter, hosted with the site (`@fontsource-variable/inter`) | No call to Google |
+| Font | Archivo, hosted with the site (`@fontsource-variable/archivo`) | No call to Google |
 | Photos | Astro's built-in image tool | Small, right-sized files for each phone |
 | Content | Text and data files in the repo | No CMS. Fees or reviews change in one place |
 | Motion | CSS first, plus Torph for text that changes | Smooth on cheap phones |

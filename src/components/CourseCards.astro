@@ -1,0 +1,72 @@
+---
+// Courses as tall cards with a person cut out of the background, after the "Programs" row on manipal.edu (Methun's reference).
+// Our own blue, words and photos. The people are SAMPLES: public/sample/SOURCES.md. The row scrolls by itself; the arrows only push it.
+import courses from "../copy/courses";
+const size: Record<string, [number, number]> = {"patient-care":[620,900],"lab-technician":[887,824],"operation-theatre":[1136,900],"general-duty":[886,900],"x-ray":[1164,900]};
+---
+<section class="wrap section cards" id="courses">
+  <div class="top">
+    <h2 class="heading">Courses</h2>
+    <div class="arrows">
+      <button type="button" data-go="-1" aria-label="Earlier courses"><svg viewBox="0 0 16 16"><path d="M10 3.500 5.500 8 10 12.500" /></svg></button>
+      <button type="button" data-go="1" aria-label="More courses"><svg viewBox="0 0 16 16"><path d="M6 3.500 10.500 8 6 12.500" /></svg></button>
+    </div>
+  </div>
+  <ul tabindex="0" aria-label="Five courses">
+    {courses.courses.map((c) => (
+      <li class={c.slug}>
+        <img src={`/sample/people/${c.slug}.webp`} alt="" width={size[c.slug][0]} height={size[c.slug][1]} loading="lazy" />
+        <h3 class="title">{c.name}</h3>
+        <p class="text">{c.line}</p>
+        <a href={`/courses#${c.slug}`} aria-label={`See the course: ${c.name}`}>See the course</a>
+      </li>
+    ))}
+  </ul>
+  <p class="small">Sample photos. These are not our students.</p>
+</section>
+<script>
+  const row = document.querySelector<HTMLElement>(".cards ul")!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".cards [data-go]");
+  const update = () => {
+    buttons[0].disabled = row.scrollLeft < 4;
+    buttons[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    const step = (row.children[1] as HTMLElement).offsetLeft - (row.children[0] as HTMLElement).offsetLeft;
+    row.scrollBy({ left: step * Number(b.dataset.go), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }));
+  row.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe(row);
+</script>
+<style>
+  .top { display: flex; align-items: center; justify-content: space-between }
+  .arrows { display: flex; gap: var(--s1) }
+  button { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: var(--radius-btn); background: none; color: var(--navy); cursor: pointer; transition: background-color .15s }
+  button:hover { background: var(--pale) }
+  button:disabled { color: #B4B8C0; background: none; cursor: default }
+  button svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.6 }
+  /* Bleeds to the screen edge on phones, so the next card shows there is more */
+  ul { list-style: none; display: flex; gap: var(--s2); margin: var(--s3) -20px 0; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none }
+  li { position: relative; flex: 0 0 min(82%, 340px); height: 520px; padding: var(--s3); display: flex; flex-direction: column; overflow: hidden; scroll-snap-align: start; background: var(--card); color: var(--white); -webkit-font-smoothing: antialiased }
+  /* One step deeper from card to card */
+  li:nth-child(1) { --card: #1B47BE } li:nth-child(2) { --card: #173DA5 } li:nth-child(3) { --card: #13338C } li:nth-child(4) { --card: #0F2973 } li:nth-child(5) { --card: #0B1F5A }
+  li > :is(h3, p) { position: relative }
+  li > p { margin-top: var(--s1); max-width: 17em }
+  li a { z-index: 1; align-self: start; margin-top: auto; display: inline-flex; align-items: center; height: 48px; padding: 0 var(--s3); background: var(--white); color: var(--navy); font: 500 var(--t2)/1 var(--font); text-decoration: none; transition: background-color .15s }
+  li a::after { content: ""; position: absolute; inset: 0 } /* the whole card can be tapped */
+  li a:hover { background: var(--sky) }
+  li a:focus-visible { outline-color: var(--white) }
+  img { position: absolute; bottom: 0; right: 0; height: 66%; width: auto; max-width: none; transition: scale .6s cubic-bezier(.16, 1, .3, 1); transform-origin: 70% 100% }
+  li:hover img { scale: 1.03 }
+  .patient-care img { height: 70%; right: 4% }
+  .lab-technician img { height: 62%; right: -12% }
+  .operation-theatre img { height: auto; width: 108%; right: -6% }
+  .general-duty img { height: 64%; right: -8% }
+  .x-ray img { height: auto; width: 104%; right: -3% }
+  .small { margin-top: var(--s2); color: var(--grey) }
+  @media (min-width: 900px) {
+    ul { gap: var(--s3); margin-inline: 0; padding: 0; scroll-padding-inline: 0; margin-top: var(--s4) }
+    li { flex-basis: calc((100% - 2 * var(--s3)) / 3); height: 560px; padding: var(--s4) var(--s3) }
+  }
+  @media (prefers-reduced-motion: reduce) { img { transition: none } }
+</style>

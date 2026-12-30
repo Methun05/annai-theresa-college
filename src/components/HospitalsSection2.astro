@@ -1,0 +1,43 @@
+---
+// Hospitals 2: local hospitals first, so a girl sees she can work in Kallakurichi itself (her uncle's point, 29 Dec 2026).
+// Every logo sits in the same box, with the name in our own text below, so weak or tiny logos still read clearly.
+// DRAFT LIST from Google Maps. The college must confirm that students really work at each one before launch.
+const hospitals: [file: string, name: string, place: string, width: number, height: number][] = [
+  ["sanjeevi", "Sri Sanjeevi Hospital", "Durugam Road", 64, 60],
+  ["raju", "Raju Hospital", "Sundara Vinayagar Koil Street", 204, 204],
+  ["sai", "Sai Speciality Hospital", "Near State Bank of India", 320, 320],
+  ["kannan", "Kannan Hospital", "Sri Rangan Nagar", 480, 133],
+  ["ellammane", "Sri Ellammane Hospital", "Main Road", 206, 58],
+  ["sakthi", "Sakthi Ortho Hospital", "Salem Main Road", 277, 320],
+  ["anbu", "Anbu Hospital", "Gandhi Road", 303, 40],
+  ["agarwal", "Dr Agarwals Eye Hospital", "Chekku Mettu Street", 480, 144],
+];
+// Same area for every logo, so a wide one and a round one look equally big. Never wider than 152 or taller than 72.
+const size = (w: number, h: number) => Math.round(Math.min(152, Math.sqrt((5200 * w) / h), (72 * w) / h, w));
+---
+<section class="wrap section">
+  <h2>Work in Kallakurichi, close to home</h2>
+  <p class="text">Our students work in hospitals you already know.</p>
+  <ul>
+    {hospitals.map(([file, name, place, w, h]) => (
+      <li>
+        <div><img src={`/hospitals/local/${file}.webp`} alt="" width={size(w, h)} height={Math.round((size(w, h) * h) / w)} loading="lazy" /></div>
+        <p class="text">{name}</p><p class="small">{place}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="text more">Some of our students also work at Apollo, SIMS and Kauvery hospitals.</p>
+</section>
+<style>
+  section { text-align: center }
+  h2 { font: 400 var(--t5)/1.15 var(--font); letter-spacing: -.025em; text-wrap: balance }
+  h2 + p { margin-top: var(--s1); color: var(--grey) }
+  /* 1px gaps over a grey background draw the lines between the cells */
+  ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: var(--s4); padding: 1px 0; background: var(--line) }
+  li { padding: var(--s3) var(--s1); background: var(--white) }
+  li div { display: grid; place-items: center; height: 72px; margin-bottom: var(--s2) }
+  img { display: block }
+  .small, .more { color: var(--grey) }
+  .more { margin-top: var(--s3) }
+  @media (min-width: 900px) { ul { grid-template-columns: repeat(4, 1fr) } li { padding-block: var(--s4) } }
+</style>

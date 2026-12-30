@@ -1,0 +1,61 @@
+---
+// The five courses in Gozy's course card layout, three equal cards per row. The sixth card helps a girl who cannot choose.
+// SAMPLE PHOTOS from Pexels: replace with the college's own before launch. Sources are in content/PHOTOS.md.
+// Lab technician is first: about 98% of students join it (Methun, 30 Dec 2026).
+const courses: { id: string; name: string; text: string; place: string; alt: string }[] = [
+  { id: "lab-technician", name: "Lab technician", text: "Test blood and other samples for doctors.", place: "Hospital lab", alt: "Students in white coats learning to use a microscope" },
+  { id: "patient-care", name: "Patient care", text: "Help patients wash, eat and move safely.", place: "Hospital ward", alt: "A nurse holding a patient's hand beside the bed" },
+  { id: "operation-theatre", name: "Operation theatre", text: "Get the room and tools ready for an operation.", place: "With surgeons", alt: "A nurse arranging tools before an operation" },
+  { id: "general-duty", name: "General duty", text: "Move patients, carry samples and keep the ward ready.", place: "Ward and lab", alt: "A hospital worker bringing a wheelchair" },
+  { id: "x-ray", name: "X-ray", text: "Learn to take clear X-ray pictures for doctors.", place: "X-ray room", alt: "A woman in a white coat checking a chest X-ray" },
+];
+const ask = (text: string) => `https://wa.me/919787582482?text=${encodeURIComponent(text)}`;
+---
+<section id="courses" class="sec">
+  <div class="head">
+    <p class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.500 9 12 14l9.500-5zM6.500 11.200V16c1.500 1.700 3.300 2.500 5.500 2.500s4-.8 5.500-2.500v-4.800" /></svg>Courses</p>
+    <h2>Five hospital courses for girls</h2>
+    <p>Passed or failed 10th or 12th, you can join.</p>
+  </div>
+  <ul>
+    {courses.map((c) => (
+      <li>
+        <h3>{c.name}</h3>
+        <p>{c.text}</p>
+        <p class="facts">
+          <span><svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500v4M16 3.500v4" /></svg>2 years</span>
+          <span><svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h14v17M3 21h18M12 7.500v5M9.500 10h5M10 21v-4.500h4V21" /></svg>{c.place}</span>
+        </p>
+        <div class="ways">
+          <a class="btn" href={ask(`Hi, I want to know about the ${c.name} course.`)} target="_blank" rel="noopener" aria-label={`Ask about ${c.name} on WhatsApp`}>Ask on WhatsApp</a>
+          <a class="btn quiet" href="tel:+919787582482" aria-label={`Call about ${c.name}`}>Call us</a>
+        </div>
+        <img class={c.id} src={`/courses/${c.id}.webp`} alt={c.alt} loading="lazy" />
+      </li>
+    ))}
+    <li class="on-blue">
+      <h3>Not sure which course?</h3>
+      <p>Tell us what you studied. We will help you choose.</p>
+      <div class="ways"><a class="btn light" href={ask("Hi, I am not sure which course to choose. I studied up to ")} target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+    </li>
+  </ul>
+</section>
+<style>
+  ul { display: grid; gap: 8px }
+  li { display: flex; flex-direction: column; padding: 32px 24px 24px; border-radius: 8px; background: var(--card) }
+  h3 + p { max-width: 340px; margin-top: 12px; color: var(--grey); text-wrap: pretty }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 32px; font-size: 14px; color: var(--grey) }
+  .facts span { display: inline-flex; align-items: center; gap: 8px }
+  .ways { display: flex; gap: 8px; margin-top: auto; padding-top: 48px }
+  .ways .quiet { flex: 1 }
+  img { width: 100%; aspect-ratio: 4 / 3; margin-top: 32px; object-fit: cover; border-radius: 6px }
+  .operation-theatre { object-position: 50% 38% }
+  .x-ray { object-position: 50% 32% }
+  .general-duty { object-position: 50% 0 }
+  li.on-blue { background: var(--blue) }
+  .on-blue h3 + p { color: inherit }
+  @media (min-width: 640px) { ul { grid-template-columns: 1fr 1fr } h3 + p { min-height: 2.64em } } /* keeps the facts in line across a row */
+  @media (min-width: 900px) { li { padding: 40px 32px 32px } }
+  @media (min-width: 1100px) and (max-width: 1299px) { h3 { font-size: 26px } }
+  @media (min-width: 1100px) { ul { grid-template-columns: repeat(3, 1fr) } }
+</style>

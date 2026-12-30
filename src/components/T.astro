@@ -1,0 +1,9 @@
+---
+// Text that may hold a gap for the college to fill. "[NEEDED: ...]" is shown highlighted so it cannot be missed.
+interface Props { text: string }
+// Phone numbers stay on one line
+const parts = Astro.props.text.replace(/(\d{5}) (\d{5})/g, "$1\u00a0$2").split(/(\[NEEDED[^\]]*\])/);
+---
+{parts.map((p) => p.startsWith("[NEEDED") ? <mark>{p}</mark> : p)}<style>
+  mark { padding: 1px 6px; border-radius: 6px; background: #FFF3D1; color: #5C4400; box-decoration-break: clone }
+</style>
