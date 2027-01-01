@@ -2,12 +2,12 @@
 // Why study here: one photo with the promise on it, and three facts with proof. Third version (30 Dec 2026): Methun found
 // six numbers on blue hard and ugly. Pattern after Teach For India (facts beside students) and Masai School (three facts, with proof).
 // 16 = the logos in Hospitals.astro (keep in step). CCTV = college flyer. 2021 = started 27 Aug 2021.
-// SAMPLE PHOTO from Pexels, see content/PHOTOS.md.
+// A real photo of our students.
 const logos = ["sanjeevi", "raju", "sakthi", "sai"];
 ---
 <section id="why" class="sec">
   <div class="photo" data-rise>
-    <img src="/practice.webp" alt="Three young women practising a blood pressure check" loading="lazy" data-settle />
+    <img src="/practice.webp" alt="Our students in their white and pink uniforms" loading="lazy" data-settle />
     <h2>Study and work close to home</h2>
   </div>
   <ul data-rise-each>
@@ -42,12 +42,20 @@ const logos = ["sanjeevi", "raju", "sakthi", "sai"];
   .logos { display: flex }
   .logos span { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -8px; border: 2px solid var(--card); border-radius: 50%; background: var(--white) }
   .logos img { width: 26px; height: 26px; object-fit: contain }
+  @media (max-width: 899px) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    li { padding: 20px }
+    li:first-child { grid-column: 1 / -1 }
+    h3 { margin-top: 20px }
+    li p { margin-top: 8px }
+  }
+  @media (max-width: 339px) { ul { grid-template-columns: minmax(0, 1fr) } }
   @media (min-width: 900px) {
     section { grid-template-columns: 2fr 1fr }
     .photo { min-height: 720px }
     .photo img { object-position: 50% 30% }
     h2 { left: 32px; bottom: 40px }
     li { justify-content: space-between; padding: 32px }
-    h3 { margin-top: auto; padding-top: 32px; font-size: clamp(26px, 2.25vw, 32px) }
+    h3 { margin-top: auto; padding-top: 32px }
   }
 </style>

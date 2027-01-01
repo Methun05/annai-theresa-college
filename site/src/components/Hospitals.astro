@@ -2,6 +2,7 @@
 // Local hospitals first, so a girl sees she can work in Kallakurichi itself. Two sets of eight take turns, like the
 // logos on methun.com: all cells dissolve (fade + blur) in a soft wave from left to right, only while on screen.
 // With reduced motion the first set stays.
+// No names under the logos: they already say them (Methun, 1 Jan 2027). One slim row of 8 was tried and rejected: keep the big boxes.
 // Methun confirmed on 30 Dec 2026 that students work at every hospital shown.
 type Hospital = [file: string, name: string, width: number, height: number];
 const sets: Hospital[][] = [
@@ -38,8 +39,7 @@ const size = (w: number, h: number) => Math.round(Math.min(152, Math.sqrt((5200 
           const [file, name, w, h] = set[i];
           return (
             <div class:list={["one", { now: n === 0 }]}>
-              <span><img src={`/hospitals/${file}.webp`} alt="" width={size(w, h)} height={Math.round((size(w, h) * h) / w)} /></span>
-              <p>{name}</p>
+              <span><img src={`/hospitals/${file}.webp`} alt={name} width={size(w, h)} height={Math.round((size(w, h) * h) / w)} /></span>
             </div>
           );
         })}
@@ -72,7 +72,7 @@ const size = (w: number, h: number) => Math.round(Math.min(152, Math.sqrt((5200 
   .run .now { animation-name: in }
   @keyframes in { from { opacity: 0; filter: blur(6px); scale: 1.04 } }
   @keyframes out { from { opacity: 1 } to { opacity: 0; filter: blur(6px); scale: .96 } }
-  span { display: grid; grid-template-columns: minmax(0, auto); place-content: center; height: 72px; margin-bottom: 24px }
+  span { display: grid; grid-template-columns: minmax(0, auto); place-content: center; height: 72px }
   img { max-width: 100%; height: auto }
   @media (min-width: 900px) { ul { grid-template-columns: repeat(4, 1fr) } li { padding: 48px 32px } }
 </style>

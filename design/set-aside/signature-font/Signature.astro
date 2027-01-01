@@ -1,0 +1,24 @@
+---
+// K. Mutharasi's name written like a signature, letter by letter, as on Methun's own site footer (idea: Componentry Signature).
+// The shapes are baked in from the same font (La Storia Bold, (c) Abo Daniel 2019: CHECK THE LICENCE before launch).
+// It is NOT her real signature. Swap it for a photo of the real one if she wants.
+import data from "../lib/signature.json";
+---
+<svg class="signature" viewBox={data.vb} role="img" aria-label="Signature of K. Mutharasi">
+  <defs><mask id="ink" maskUnits="userSpaceOnUse" x="-50" y="-250" width="1100" height="450">{data.paths.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} />)}</mask></defs>
+  <g mask="url(#ink)">{data.paths.map((d) => <path d={d} />)}</g>
+</svg>
+<script>
+  const s = document.querySelector(".signature")!;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    s.classList.add("wait");
+    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { s.classList.replace("wait", "write"); io.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" }).observe(s);
+  }
+</script>
+<style>
+  svg { width: min(100%, 340px); height: auto; overflow: visible; fill: var(--blue) }
+  mask path { fill: #fff; stroke: #fff; stroke-width: 14; stroke-linecap: round }
+  .wait mask path, .write mask path { fill: none; stroke-dasharray: 1 2; stroke-dashoffset: 1.02 }
+  .write mask path { animation: write 1.5s ease-in-out calc(var(--i) * .2s) forwards }
+  @keyframes write { to { stroke-dashoffset: 0 } }
+</style>

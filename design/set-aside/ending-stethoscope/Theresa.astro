@@ -1,0 +1,22 @@
+---
+// Annai Theresa drawn with one line. The visit line above (Ending.astro) runs into the first stroke. From Footer 6 of the draft, liked by Methun.
+// Based on the Logo 4 portrait, so its photo credit covers it. No sari stripes, on purpose: trademark. Order = drawing order.
+const lines: [path: string, delay: number, seconds: number][] = [
+  ["M-30 640C-8 540 66 492 94 402C112 344 118 286 130 222C148 128 194 76 260 76C326 76 374 128 392 222C404 286 410 344 428 402C456 492 530 540 552 640", 0, 1.8],
+  ["M196 640C262 596 322 538 350 466C378 396 384 330 370 268C354 206 312 176 261 176C210 176 168 206 152 268C138 330 144 396 172 466C184 496 204 524 230 548", 0.9, 1.7],
+  ["M156 262C196 224 326 224 366 262", 1.8, 0.6],
+  ["M188 372C200 424 227 452 261 452C295 452 322 424 334 372", 2, 0.6],
+  ["M188 300C201 315 224 315 238 302", 2.2, 0.4],
+  ["M284 302C298 315 321 315 334 300", 2.3, 0.4],
+  ["M263 300C261 324 249 336 247 350C251 361 268 363 277 354", 2.4, 0.5],
+  ["M233 396C248 405 275 405 290 396", 2.6, 0.4],
+];
+---
+<svg class="theresa" viewBox="-40 60 602 590" role="img" aria-label="Line drawing of Annai Theresa">
+  {lines.map(([d, delay, time]) => <path d={d} pathLength="1" style={`--d:${delay}s;--t:${time}s`} />)}
+</svg>
+<style is:global>
+  .theresa { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--blue); stroke-width: 18; stroke-linecap: round; stroke-linejoin: round }
+  .live .theresa path { stroke-dasharray: 1 2; stroke-dashoffset: 1.05; transition: stroke-dashoffset .5s }
+  .live.drawn .theresa path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--t) cubic-bezier(.45, 0, .2, 1) var(--d) }
+</style>

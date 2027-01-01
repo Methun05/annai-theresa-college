@@ -1,0 +1,23 @@
+---
+// Mutharasi's real signature, traced from a photo of it and drawn in the order her pen moved.
+// ink = the shape of the ink. strokes = the path of the pen, one per pen lift, which uncovers the ink as it goes (at, for: seconds).
+import data from "../lib/signature.json";
+---
+<svg class="signature" viewBox={data.vb} role="img" aria-label="Signature of K. Mutharasi">
+  <defs><mask id="ink" maskUnits="userSpaceOnUse" x="-20" y="-20" width="1135" height="515">{data.strokes.map((s) => <path d={s.d} pathLength="1" stroke-width={s.w} style={`--at:${s.at}s;--for:${s.for}s`} />)}</mask></defs>
+  <path d={data.ink} fill-rule="evenodd" mask="url(#ink)" />
+</svg>
+<script>
+  const s = document.querySelector(".signature")!;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    s.classList.add("wait");
+    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { s.classList.replace("wait", "write"); io.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" }).observe(s);
+  }
+</script>
+<style>
+  svg { width: min(100%, 340px); height: auto; overflow: visible; fill: var(--blue) }
+  mask path { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round }
+  .wait mask path, .write mask path { stroke-dasharray: 1 2; opacity: 0 }
+  .write mask path { animation: write var(--for) cubic-bezier(.45, .1, .55, .9) calc(.3s + var(--at)) forwards }
+  @keyframes write { from { stroke-dashoffset: 1; opacity: 1 } to { stroke-dashoffset: 0; opacity: 1 } }
+</style>

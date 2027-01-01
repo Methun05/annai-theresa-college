@@ -1,0 +1,178 @@
+---
+// The end of every page: come and see the college, then the footer. A drip stand; as you scroll, the liquid runs down one long tube,
+// past each step and into the footer, where it becomes Annai Theresa, and the bag empties (Methun's idea, 1 Jan 2027).
+// It is blood, so it runs red; inside the black footer it turns white, so that her face is never drawn in blood.
+import "../styles/drawing.css";
+import { liquid, stand, tubeStart } from "../lib/stand";
+import { map, mapEmbed, tel, whatsapp } from "../lib/links";
+import Theresa from "./Theresa.astro";
+const pages = [["Home", "/"], ["Doctors", "/doctors"], ["About", "/about"], ["Our correspondent", "/correspondent"], ["Our principal", "/principal"]];
+const courses = ["Lab technician", "Patient care", "Operation theatre", "General duty", "X-ray"];
+---
+<div class="ending">
+  <svg class="line" aria-hidden="true">
+    <defs>
+      <linearGradient id="blood" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop stop-color="#C8102E" /><stop offset="1" stop-color="#fff" /></linearGradient>
+      <linearGradient id="empty" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop stop-color="#F7DCE0" /><stop offset="1" stop-color="#2E2E2E" /></linearGradient>
+    </defs>
+    <path class="tube" /><path class="main" pathLength="1" />
+  </svg>
+  <section id="visit">
+    <div class="intro">
+      <p class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z" /></svg>Visit us</p>
+      <h2>Come and see the college with your parents</h2>
+    </div>
+    <svg class="stand drawing" viewBox="-100 -226 200 282" role="img" aria-label="A hospital drip stand">
+      <g set:html={stand()} /><g class="liquid" set:html={liquid(1)} /><circle class="drop" cx={tubeStart[0]} cy={tubeStart[1] - 15} r="1.7" /><circle class="from" cx={tubeStart[0]} cy={tubeStart[1]} r=".1" />
+    </svg>
+    <ol>
+      <li>
+        <h3>Tell us you are coming</h3>
+        <p>Send a message or call. We will fix a day.</p>
+        <div class="ways">
+          <a class="btn" href={whatsapp("Hi, I want to visit the college with my parents.")} target="_blank" rel="noopener">Message us</a>
+          <a class="btn quiet" href={tel}>Call us</a>
+        </div>
+      </li>
+      <li>
+        <h3>Come to Raja Nagar, Kallakurichi</h3>
+        <p>We are opposite SBI, behind Wilson Studio.</p>
+        <iframe src={mapEmbed} title="Map: Annai Theresa Community College, Kallakurichi" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="ways"><a class="btn quiet" href={map} target="_blank" rel="noopener">Get directions</a></div>
+      </li>
+      <li>
+        <h3>Meet the teachers</h3>
+        <p>See the classroom and the lab, and ask us anything. The next batch starts in May.</p>
+      </li>
+    </ol>
+  </section>
+  <footer id="contact">
+    <div class="art"><Theresa /></div>
+    <div class="info">
+      <p class="big">Annai<br />Theresa</p>
+      <p>Community College, Kallakurichi</p>
+      <div class="groups">
+        <div><h2>Contact</h2><a href={whatsapp("Hi, I want to know about your courses.")} target="_blank" rel="noopener">WhatsApp</a><a href={tel}>97875 82482</a><a href="tel:+918098850798">80988 50798</a><a href="mailto:kalainisha98@gmail.com">kalainisha98@gmail.com</a></div>
+        <div><h2>Address</h2><address>73, Sakthi Apartments, opposite SBI, behind Wilson Studio, Raja Nagar, Kallakurichi 606202</address></div>
+        <nav aria-label="Pages"><h2>Pages</h2>{pages.map(([t, h]) => <a href={h}>{t}</a>)}</nav>
+        <nav aria-label="Courses"><h2>Courses</h2>{courses.map((t) => <a href="/#courses">{t}</a>)}</nav>
+      </div>
+      <p class="legal">© {new Date().getFullYear()} Annai Theresa Community College</p>
+    </div>
+  </footer>
+</div>
+<script>
+  import { liquid } from "../lib/stand";
+  const box = document.querySelector<HTMLElement>(".ending")!, art = box.querySelector(".theresa")!, from = box.querySelector(".from")!, bag = box.querySelector(".liquid")!;
+  const path = box.querySelector<SVGPathElement>(".main")!, tube = box.querySelector<SVGPathElement>(".tube")!;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const STEPS = 900;
+  let reach: number[] = [], now = 0, frame = 0; // reach = how far down the page the liquid has got
+
+  const shape = () => {
+    const b = box.getBoundingClientRect(), a = art.getBoundingClientRect(), s = from.getBoundingClientRect(), wide = innerWidth >= 900, w = b.width, k = a.width / 602;
+    let px = s.left - b.left, py = s.top - b.top, d = `M${px} ${py}`;
+    // The tube always heads down, in loose curves, on the empty side of each step
+    const go = (x: number, y: number) => { const m = (y - py) * 0.6; d += `C${px} ${py + m} ${x} ${y - m} ${x} ${y}`; px = x; py = y; };
+    const items = [...box.querySelectorAll("li")].map((li) => { const q = li.getBoundingClientRect(); return [q.top - b.top, q.bottom - b.top]; });
+    if (wide) {
+      items.forEach(([top, bottom], i) => go(w * [0.16, 0.86, 0.2][i], (top + bottom) / 2));
+    } else {
+      // No room beside the text on a phone, so the tube runs down the edge and changes side in the gaps
+      items.forEach(([top, bottom], i) => {
+        go(w * (i % 2 ? 0.955 : 0.045), top + 8);
+        d += `V${bottom - 8}`; py = bottom - 8;
+      });
+    }
+    // Then under the left shoulder and up into the drawing's first stroke, which starts at (-30, 640)
+    const x = a.left - b.left + 10 * k, y = a.top - b.top + 580 * k, name = box.querySelector(".big")!.getBoundingClientRect().top - b.top;
+    if (wide) go(x - 24 * k, name - 8);
+    go(x - 84 * k, wide ? y - 120 * k : a.top - b.top + 60 * k);
+    d += `V${y - 60 * k}C${x - 84 * k} ${y + 80 * k} ${x - 18 * k} ${y + 82 * k} ${x} ${y}l${3 * k} ${-14 * k}`; // a little way into her first stroke, so no seam shows
+    for (const p of [tube, path]) { p.setAttribute("d", d); p.style.strokeWidth = `${9 * k}`; }
+    const len = path.getTotalLength(), black = box.querySelector("footer")!.getBoundingClientRect().top - b.top; // where the footer starts
+    for (const [id, from, to] of [["#blood", 24, 150], ["#empty", -1, 1]] as const) { const g = box.querySelector(id)!; g.setAttribute("y1", `${black + from}`); g.setAttribute("y2", `${black + to}`); }
+    // The line can rise a little at the end, so smooth its height into something that only grows: that is what scrolling follows
+    const ys = Array.from({ length: STEPS + 1 }, (_, i) => path.getPointAtLength((len * i) / STEPS).y);
+    const high = ys.slice(), low = ys.slice();
+    for (let i = 1; i <= STEPS; i++) high[i] = Math.max(high[i], high[i - 1]);
+    for (let i = STEPS - 1; i >= 0; i--) low[i] = Math.min(low[i], low[i + 1]);
+    reach = ys.map((_, i) => 0.36 * (high[i] + low[i]) + 0.28 * (ys[0] + ((high[STEPS] - ys[0]) * i) / STEPS));
+  };
+  const goal = () => {
+    const b = box.getBoundingClientRect(), left = b.bottom - innerHeight; // how much is still to scroll
+    const end = Math.min(1, Math.max(0, 1 - left / (innerHeight * 0.7)));
+    const a = art.getBoundingClientRect();
+    if (a.top + a.height * 0.3 < innerHeight) return 1; // the top of her drawing is in view: run to her and begin
+    const i = reach.findIndex((y) => y > innerHeight * (0.7 + 0.25 * end) - b.top); // the tip stays about two thirds down the screen
+    return i < 0 ? 1 : i / STEPS;
+  };
+  const tick = () => {
+    const to = goal();
+    now += (to - now) * 0.1;
+    if (Math.abs(to - now) < 0.0004) now = to;
+    path.style.strokeDashoffset = String(1 - now);
+    path.style.opacity = now > 0.001 ? "1" : "0";
+    bag.innerHTML = liquid(1 - now * 0.8);
+    if (now > 0.985) box.classList.add("drawn"); else if (now < 0.9) box.classList.remove("drawn");
+    frame = now === to ? 0 : requestAnimationFrame(tick);
+  };
+  const go = () => { if (!frame) frame = requestAnimationFrame(tick); };
+  new ResizeObserver(() => { shape(); if (!still) go(); }).observe(box);
+  shape();
+  if (!still) { box.classList.add("live"); addEventListener("scroll", go, { passive: true }); go(); }
+</script>
+<style>
+  .ending { position: relative; overflow: clip }
+  .line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+  .line { z-index: 1; fill: none; stroke: url(#blood); stroke-linecap: round; stroke-linejoin: round }
+  .line .tube { stroke: url(#empty) }
+  .live .main { stroke-dasharray: 1 2; stroke-dashoffset: 1 }
+  .drop { fill: #C8102E }
+  .stand :global(.sample) { fill: #C8102E }
+  .stand :global(.blue-edge) { stroke: #C8102E }
+  .stand .liquid :global(.soft) { stroke: #EE9AA6 }
+  .from { fill: none }
+  .live .drop { animation: drip 1.6s cubic-bezier(.5, 0, .9, .6) infinite }
+  @keyframes drip { from { transform: none; opacity: 0 } 25% { transform: none; opacity: 1 } 80%, to { transform: translateY(10px); opacity: 0 } }
+  section, footer { position: relative }
+  section { z-index: 2; padding-bottom: 120px } /* the stand stands in front of the tube */
+  .intro { padding: 0 var(--in); max-width: 340px }
+  .intro h2 { margin-top: 16px }
+  .stand { width: 264px; margin: 48px auto 0 }
+  ol { display: grid; gap: 184px; margin-top: 88px; padding: 0 }
+  li { list-style: none; width: 78%; margin-left: 16% }
+  li:nth-child(even) { margin-left: var(--in) }
+  li p { max-width: 360px; margin-top: 12px; color: var(--grey); text-wrap: pretty }
+  .ways { display: flex; gap: 8px; margin-top: 24px }
+  iframe { display: block; width: 100%; height: 280px; margin-top: 24px; border: 0; border-radius: 8px; background: var(--card) }
+
+  footer { padding-top: 144px; background: #000; color: var(--white) }
+  footer :focus-visible { outline-color: var(--white) }
+  .art { width: 68%; margin: 0 auto; translate: 6% 0 }
+  .info { padding: 104px var(--in) 32px }
+  .big { font-size: 72px; line-height: .92; letter-spacing: -.045em }
+  .big + p { margin-top: 16px }
+  .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 16px; margin-top: 56px }
+  .groups > div { grid-column: 1 / -1 }
+  .groups h2 { margin-bottom: 8px; font-size: 20px; letter-spacing: -.01em }
+  .groups a { display: block; width: fit-content; padding: 5px 0; color: #A6A6A6; text-decoration: none; overflow-wrap: anywhere }
+  .groups a:hover { color: var(--white) }
+  address { padding-top: 5px; font-style: normal; color: #A6A6A6; text-wrap: pretty }
+  .legal { margin-top: 56px; font-size: 14px; color: #A6A6A6 }
+  @media (min-width: 900px) {
+    section { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; padding-bottom: 176px }
+    .intro { max-width: 620px }
+    .stand { width: min(78%, 440px); margin: 0 auto }
+    ol { grid-column: 1 / -1 }
+    ol { gap: 184px; margin-top: 120px }
+    li { width: 400px; margin-left: calc(50% + 8px) }
+    li:nth-child(even) { width: min(46%, 560px) }
+    footer { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 0 8px; padding: 216px 0 0 }
+    .info { order: -1; padding-bottom: 40px }
+    .art { width: min(74%, 620px); margin: 0 auto; translate: 6% 0; padding-bottom: 88px }
+    .big { font-size: clamp(88px, 9.5vw, 168px) }
+    .groups { gap: 48px 24px; margin-top: 72px }
+    .groups > div { grid-column: auto }
+  }
+</style>

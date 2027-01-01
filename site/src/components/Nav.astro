@@ -2,7 +2,7 @@
 // Nav bar in Gozy's layout (30 Dec 2026): a rounded bar 8px from the edges, links beside the name, call + WhatsApp on the right.
 // It stays on top while scrolling. On phones the links and buttons open from the menu button.
 import Logo from "./Logo.astro";
-const links = [["Courses", "/#courses"], ["Doctors", "/doctors"], ["About", "/about"], ["Contact", "#contact"]];
+const links = [["Courses", "/#courses"], ["Teachers", "/teachers"], ["College life", "/doctors"], ["About", "/about"], ["Contact", "#contact"]];
 const here = Astro.url.pathname.replace(/\/$/, "");
 const whatsapp = `https://wa.me/919787582482?text=${encodeURIComponent("Hi, I want to know about your courses.")}`;
 ---
@@ -12,12 +12,24 @@ const whatsapp = `https://wa.me/919787582482?text=${encodeURIComponent("Hi, I wa
   <div id="menu">
     <nav aria-label="Main">{links.map(([t, h]) => <a href={h} aria-current={h === here ? "page" : undefined}>{t}</a>)}</nav>
     <div class="ways">
+      <p class="batch">Next batch in May</p>
       <a class="btn quiet call" href="tel:+919787582482" aria-label="Call 97875 82482" title="Call 97875 82482"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720c.127.960.361 1.903.700 2.810a2 2 0 0 1-.450 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.450c.907.339 1.850.573 2.810.700A2 2 0 0 1 22 16.920z" /></svg></a>
       <a class="btn" href={whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
     </div>
   </div>
 </header>
+<!-- Phones: call and WhatsApp stay within reach of the thumb. Away where the page has its own buttons, and over "Your two years here" -->
+<div id="quick">
+  <a class="btn quiet call" href="tel:+919787582482"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720c.127.960.361 1.903.700 2.810a2 2 0 0 1-.450 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.450c.907.339 1.850.573 2.810.700A2 2 0 0 1 22 16.920z" /></svg>Call us</a>
+  <a class="btn" href={whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
+</div>
 <script>
+  const quick = document.querySelector("#quick")!, away = [...document.querySelectorAll("#hero, main > .top, #years, #visit, #contact")], over = new Set<Element>();
+  const watch = new IntersectionObserver((seen) => {
+    seen.forEach((e) => e.isIntersecting ? over.add(e.target) : over.delete(e.target));
+    quick.classList.toggle("on", !over.size);
+  }, { rootMargin: "-25% 0px -25% 0px" });
+  away.forEach((e) => watch.observe(e));
   const bar = document.querySelector("header")!, button = bar.querySelector("button")!;
   const set = (open: boolean) => { bar.classList.toggle("open", open); button.setAttribute("aria-expanded", String(open)); };
   button.addEventListener("click", () => set(!bar.classList.contains("open")));
@@ -25,6 +37,12 @@ const whatsapp = `https://wa.me/919787582482?text=${encodeURIComponent("Hi, I wa
   addEventListener("keydown", (e) => { if (e.key === "Escape" && bar.classList.contains("open")) { set(false); button.focus(); } });
 </script>
 <style>
+  #quick { position: fixed; inset: auto 8px 8px; z-index: 5; display: flex; gap: 8px; padding: 8px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 8px var(--white); visibility: hidden; transform: translateY(calc(100% + 16px)); transition: transform .3s cubic-bezier(.2, .7, .2, 1), visibility .3s }
+  #quick.on { visibility: visible; transform: none }
+  .open + #quick { display: none }
+  #quick .btn { flex: 1 1 auto; width: auto; height: 48px; padding: 0 12px; gap: 8px }
+  #quick .btn:last-child { color: var(--white) }
+  @media (min-width: 900px) { #quick { display: none } }
   header { view-transition-name: nav; position: sticky; top: 8px; z-index: 6; margin: 8px 8px 0; min-height: 72px; padding: 0 16px 0 24px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 8px var(--white); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between }
   a { color: inherit; text-decoration: none }
   .name { --skin: var(--card); display: flex; align-items: center; gap: 8px; height: 72px; font-size: 20px; white-space: nowrap }
@@ -35,19 +53,22 @@ const whatsapp = `https://wa.me/919787582482?text=${encodeURIComponent("Hi, I wa
   .open i:last-child { transform: translateY(-3.75px) rotate(-45deg) }
   #menu { display: none; width: 100%; padding: 8px 8px 24px 0 }
   .open #menu { display: block }
-  nav a { display: block; padding: 12px 0; font-size: 20px }
-  nav a:hover, nav a[aria-current] { color: var(--blue) }
-  .ways { display: flex; gap: 8px; margin-top: 16px }
+  nav a { display: block; width: fit-content; padding: 12px 0; font-size: 20px }
+  nav a[aria-current] { color: var(--blue) }
+  .ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px }
+  .batch { width: 100%; margin-bottom: 8px; color: var(--grey); white-space: nowrap }
   .ways .btn:last-child { flex: 1; color: var(--white) }
   .call { width: 46px; padding: 0 }
   .call :global(svg) { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
   @media (max-width: 359px) { .name { font-size: 18px } header { padding-left: 16px } }
-  @media (min-width: 900px) {
+  @media (min-width: 1024px) { /* below this the links do not fit on one row */
     header { height: 77px; padding: 0 32px; flex-wrap: nowrap; gap: 48px }
     button { display: none }
     #menu { display: flex; align-items: center; justify-content: space-between; padding: 0 }
     nav { display: flex; gap: 24px }
     nav a { padding: 12px 0; font-size: 16px }
-    .ways { margin: 0 }
+    .ways { flex-wrap: nowrap; align-items: center; margin: 0 }
+    .batch { width: auto; margin: 0 16px 0 0; font-size: 16px }
   }
+  @media (min-width: 1024px) and (max-width: 1159px) { .batch { display: none } } /* no room */
 </style>

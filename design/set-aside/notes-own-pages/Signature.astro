@@ -1,0 +1,29 @@
+---
+// The real signatures of Mutharasi and Kalaimani, traced from photos and drawn in the order the pen moved.
+// One entry per pen lift. ink + tips = the shape of the line, d = the path of the pen, which uncovers it as it goes (at, for: seconds).
+import kalaimani from "../lib/signature-kalaimani.json";
+import mutharasi from "../lib/signature.json";
+interface Props { of: "mutharasi" | "kalaimani" }
+const { of } = Astro.props;
+const { data, pen } = { mutharasi: { data: mutharasi, pen: 24 }, kalaimani: { data: kalaimani, pen: 12 } }[of]; // pen = wide enough to cover the line, not its neighbours
+---
+<svg class="signature" style={`--pen:${pen}`} viewBox={data.vb} role="img" aria-label={`Signature of ${of === "mutharasi" ? "K. Mutharasi" : "B. Kalaimani"}`}>
+  {data.strokes.map((s, i) => (
+    <mask id={`pen-${i}`} maskUnits="userSpaceOnUse" x="-20" y="-20" width="1135" height="515"><path d={s.d} pathLength="1" style={`--at:${s.at}s;--for:${s.for}s`} /></mask>
+    <g mask={`url(#pen-${i})`}><path d={s.ink} />{s.tips && <path d={s.tips} />}</g>
+  ))}
+</svg>
+<script>
+  const s = document.querySelector(".signature")!;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    s.classList.add("wait");
+    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { s.classList.replace("wait", "write"); io.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" }).observe(s);
+  }
+</script>
+<style>
+  svg { width: min(100%, 340px); height: auto; overflow: visible; fill: var(--blue) }
+  mask path { fill: none; stroke: #fff; stroke-width: var(--pen); stroke-linecap: round; stroke-linejoin: round }
+  .wait mask path, .write mask path { stroke-dasharray: 1 2; opacity: 0 }
+  .write mask path { animation: write var(--for) cubic-bezier(.35, .1, .65, .9) calc(.2s + var(--at)) forwards }
+  @keyframes write { from { stroke-dashoffset: 1; opacity: 1 } to { stroke-dashoffset: 0; opacity: 1 } }
+</style>

@@ -1,0 +1,69 @@
+/* Tamil pages only (<html lang="ta">); nothing here touches the English pages. Archivo still draws Latin letters and numbers,
+   Noto Sans Tamil draws the Tamil. Tamil words are long, with marks above and below, so headings are smaller and lines are further
+   apart. Letters are set tight (Methun, 1 Jan 2027). He rejected a narrow font (Anek Tamil): change the spacing, not the font. */
+html:lang(ta) body { font-family: "Archivo Variable", "Noto Sans Tamil", sans-serif; line-height: 1.55; letter-spacing: -.035em; word-spacing: .09em }
+html:lang(ta) body :is(h1, h2, h3, blockquote, .pull, .big) { letter-spacing: -.075em !important; word-spacing: .09em }
+html:lang(ta) body :is(h1, h2, h3, blockquote, .pull) { line-height: 1.34 !important }
+
+html:lang(ta) h1 { font-size: clamp(26px, 8vw, 32px) }
+html:lang(ta) .top h1 { font-size: 28px }
+html:lang(ta) h2 { font-size: clamp(21px, 6.5vw, 28px) }
+html:lang(ta) h3 { font-size: 21px }
+html:lang(ta) .head h2 { max-width: 560px }
+html:lang(ta) .top h1 + p { font-size: 18px; line-height: 1.55 }
+html:lang(ta) .btn { min-height: 45px; height: auto; padding-block: 9px; line-height: 1.5; text-align: center }
+html:lang(ta) .ways { flex-wrap: wrap }
+html:lang(ta) header .name { font-size: 18px }
+html:lang(ta) #teachers h3 { font-size: 18px }
+html:lang(ta) #learn h2 { font-size: 22px }
+html:lang(ta) #free li h3 { font-size: 18px }
+html:lang(ta) #free .btn, html:lang(ta) .ask .btn { white-space: normal }
+html:lang(ta) :is(.ways, #free) .btn:not(.call) { padding-inline: 14px }
+html:lang(ta) header .call { padding: 0 }
+html:lang(ta) #free .total .btn { padding-inline: 8px }
+html:lang(ta) #courses .ways .btn { flex: 1 } /* side by side when they fit, otherwise both full width */
+html:lang(ta) .top .ways { justify-content: center }
+html:lang(ta) .people h3 { font-size: 18px }
+html:lang(ta) #correspondent blockquote { font-size: 23px }
+html:lang(ta) article .letter { font-size: 17px; line-height: 1.7 }
+html:lang(ta) article .letter .pull { font-size: 24px }
+html:lang(ta) .ending .big { font-size: 60px; line-height: 1.2 }
+html:lang(ta) .ending .groups h2 { font-size: 18px }
+
+@media (min-width: 900px) {
+  html:lang(ta) :is(.ways, #free, #free .total) .btn:not(.call) { padding-inline: 20px }
+  html:lang(ta) #courses .ways .btn:first-child { flex: none }
+
+  html:lang(ta) h1 { font-size: clamp(44px, 4.3vw, 64px) }
+  html:lang(ta) h2 { font-size: 44px }
+  html:lang(ta) h3 { font-size: 26px }
+  html:lang(ta) .top h1 { max-width: 15em; font-size: 44px }
+  html:lang(ta) .top h1 + p { max-width: 560px }
+  html:lang(ta) #teachers h2 { font-size: clamp(32px, 2.8vw, 42px) }
+  html:lang(ta) #teachers h3, html:lang(ta) .people h3 { font-size: 23px }
+  html:lang(ta) #courses h3 { font-size: 24px }
+  html:lang(ta) #learn h2, html:lang(ta) #why h3, html:lang(ta) #free li h3, html:lang(ta) .ask h2 { font-size: clamp(20px, 2.1vw, 25px) }
+  html:lang(ta) #story h2 { font-size: 38px }
+  html:lang(ta) #story li p { font-size: 18px }
+  html:lang(ta) #correspondent blockquote { font-size: clamp(28px, 2.6vw, 42px) }
+  html:lang(ta) article .letter { font-size: 18px }
+  html:lang(ta) article .letter .pull { font-size: 32px }
+  html:lang(ta) .ending .big { font-size: clamp(72px, 7.4vw, 132px) }
+}
+
+/* The Tamil links are too long for one row on small laptops and tablets, so the menu button stays until 1280 */
+html:lang(ta) header nav a { white-space: nowrap }
+@media (min-width: 1280px) { html:lang(ta) body > header { gap: 32px } html:lang(ta) body > header .ways { flex-wrap: nowrap } html:lang(ta) body > header nav { gap: 20px } }
+@media (min-width: 900px) and (max-width: 1279px) {
+  html:lang(ta) body > header { height: auto; flex-wrap: wrap; gap: 0 }
+  html:lang(ta) body > header button { display: grid }
+  html:lang(ta) body > header #menu { display: none; padding: 8px 0 24px }
+  html:lang(ta) body > header.open #menu { display: block }
+  html:lang(ta) body > header nav { display: block }
+  html:lang(ta) body > header .lang { margin: 8px 0 16px }
+  html:lang(ta) body > header .lang :is(span, a[aria-current]) { display: inline }
+}
+html:lang(ta) #courses .facts { flex-direction: column } /* Tamil labels are long: one under the other on every card */
+html:lang(ta) #years li { font-size: clamp(27px, 3.6vw, 56px); line-height: 1.34; letter-spacing: -.075em; word-spacing: .09em }
+html:lang(ta) #years h2 { font-size: 16px; letter-spacing: -.035em !important }
+@media (max-width: 379px) { html:lang(ta) body > header { padding-left: 12px; padding-right: 12px } html:lang(ta) body > header .name { font-size: 16px } } /* keeps the menu button on the first row */

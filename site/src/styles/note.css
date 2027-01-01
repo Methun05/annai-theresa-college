@@ -1,0 +1,9 @@
+/* The two notes on /teachers */
+.note { width: min(100% - 48px, 620px); margin: 0 auto var(--gap) }
+.note figure { position: relative; overflow: hidden; margin: 0 auto 56px; border-radius: 8px; background: #DFE5EF }
+.note img { width: 100%; height: auto }
+.note .letter { display: grid; gap: 24px; font-size: 18px; line-height: 1.5; color: #333; text-wrap: pretty }
+.note .pull { margin-block: 16px; font-size: 28px; line-height: 1.14; letter-spacing: -.02em; color: var(--black); text-wrap: balance }
+.note footer { margin-top: 40px }
+.note footer p { margin-top: 24px; color: var(--grey) }
+@media (min-width: 900px) { .note .letter { font-size: 20px } .note .pull { margin-block: 24px; font-size: 40px; line-height: 1.06 } }

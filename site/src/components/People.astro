@@ -1,13 +1,13 @@
 ---
 // People as cards, the same card as the courses: one padding all round, so the photo, name and text share one left edge.
-interface Person { photo: string; name: string; text: string; more?: string; link?: [label: string, href: string] }
+interface Person { photo?: string; name: string; text: string; more?: string; link?: [label: string, href: string] }
 interface Props { people: Person[]; across: 3 | 4 }
 const { people, across } = Astro.props;
 ---
 <ul class={`people a${across}`} data-rise-each>
   {people.map((p) => (
     <li>
-      <div class="photo"><img src={p.photo} alt="" width="800" height="800" loading="lazy" data-settle /><span>Sample photo</span></div>
+      <div class="photo">{p.photo ? <img src={p.photo} alt="" width="800" height="800" loading="lazy" data-settle /> : <span>Photo coming soon</span>}</div>
       <h3>{p.name}</h3>
       <p>{p.text}{p.more && <><br />{p.more}</>}</p>
       {p.link && <a class="btn quiet" href={p.link[1]}>{p.link[0]}</a>}
@@ -18,7 +18,7 @@ const { people, across } = Astro.props;
 <style is:global>
   .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
   .people li { display: flex; flex-direction: column; align-items: flex-start; padding: 12px 12px 20px; border-radius: 8px; background: var(--card) }
-  .people .photo { position: relative; overflow: hidden; width: 100%; border-radius: 6px; background: #DFE5EF }
+  .people .photo { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1; border-radius: 6px; background: #DFE5EF }
   .people img { width: 100%; height: auto }
   .people span { position: absolute; bottom: 8px; left: 8px; padding: 3px 7px; border-radius: 5px; background: var(--white); font-size: 12px }
   .people h3 { margin-top: 20px; font-size: 19px; line-height: 1.2 }

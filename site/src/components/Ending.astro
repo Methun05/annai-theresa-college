@@ -1,26 +1,30 @@
 ---
-// The end of every page: come and see the college, then the footer. One blue line draws as you scroll: first a stethoscope, then its
-// tube loops down past each step, runs into the footer and becomes Annai Theresa (Methun's idea, 30 Dec 2026, after the loose thick
-// line of "How to join" 1 in the draft; the drawing is our own).
+// The end of every page: come and see the college, then the footer. A drip stand; as you scroll, the liquid runs down one long tube,
+// past each step and into the footer, where it becomes Annai Theresa, and the bag empties (Methun's idea, 1 Jan 2027).
+// It is blood, so it runs red; inside the black footer it turns white, so that her face is never drawn in blood.
+import "../styles/drawing.css";
+import { liquid, stand, tubeStart } from "../lib/stand";
 import { map, mapEmbed, tel, whatsapp } from "../lib/links";
 import Theresa from "./Theresa.astro";
-const pages = [["Home", "/"], ["Doctors", "/doctors"], ["About", "/about"], ["Our correspondent", "/correspondent"]];
+const pages = [["Home", "/"], ["Teachers", "/teachers"], ["College life", "/doctors"], ["About", "/about"]];
 const courses = ["Lab technician", "Patient care", "Operation theatre", "General duty", "X-ray"];
 ---
 <div class="ending">
   <svg class="line" aria-hidden="true">
-    <path class="main" pathLength="1" />
-    <g class="scope">
-      <path class="arm" pathLength="1" d="M158 20C206 48 200 138 108 196" /><path class="rim" pathLength="1" d="M298 190A46 46 0 0 1 252 236" />
-      <circle class="ring" pathLength="1" cx="252" cy="190" r="22" /><circle class="tip" cx="58" cy="20" r="13" /><circle class="tip" cx="158" cy="20" r="13" />
-    </g>
+    <defs>
+      <linearGradient id="blood" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop stop-color="#C8102E" /><stop offset="1" stop-color="#fff" /></linearGradient>
+      <linearGradient id="empty" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop stop-color="#F7DCE0" /><stop offset="1" stop-color="#2E2E2E" /></linearGradient>
+    </defs>
+    <path class="tube" /><path class="main" pathLength="1" />
   </svg>
   <section id="visit">
     <div class="intro">
       <p class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z" /></svg>Visit us</p>
       <h2>Come and see the college with your parents</h2>
     </div>
-    <div class="scope-space"></div>
+    <svg class="stand drawing" viewBox="-100 -226 200 282" role="img" aria-label="A hospital drip stand">
+      <g set:html={stand()} /><g class="liquid" set:html={liquid(1)} /><circle class="drop" cx={tubeStart[0]} cy={tubeStart[1] - 15} r="1.7" /><circle class="from" cx={tubeStart[0]} cy={tubeStart[1]} r=".1" />
+    </svg>
     <ol>
       <li>
         <h3>Tell us you are coming</h3>
@@ -38,7 +42,7 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
       </li>
       <li>
         <h3>Meet the teachers</h3>
-        <p>See the classroom and the lab, and ask us anything. The next batch starts in June.</p>
+        <p>See the classroom and the lab, and ask us anything. The next batch starts in May.</p>
       </li>
     </ol>
   </section>
@@ -58,35 +62,25 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
   </footer>
 </div>
 <script>
-  const box = document.querySelector<HTMLElement>(".ending")!, art = box.querySelector(".theresa")!, space = box.querySelector(".scope-space")!;
-  const path = box.querySelector<SVGPathElement>(".main")!, scope = box.querySelector<SVGGElement>(".scope")!;
+  import { liquid } from "../lib/stand";
+  const box = document.querySelector<HTMLElement>(".ending")!, art = box.querySelector(".theresa")!, from = box.querySelector(".from")!, bag = box.querySelector(".liquid")!;
+  const path = box.querySelector<SVGPathElement>(".main")!, tube = box.querySelector<SVGPathElement>(".tube")!;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const STEPS = 900;
-  let reach: number[] = [], now = 0, frame = 0, made = 1; // reach = how far down the page the line has got; made = share of it that is the stethoscope
+  let reach: number[] = [], now = 0, frame = 0; // reach = how far down the page the liquid has got
 
   const shape = () => {
-    const b = box.getBoundingClientRect(), a = art.getBoundingClientRect(), s = space.getBoundingClientRect(), wide = innerWidth >= 900, w = b.width, k = a.width / 602;
-    const pen = 18 * k;
-    // The stethoscope is drawn on a 320 x 370 sheet: left ear, down to the join, round the bottom, up to the disc, once round it, and away
-    const u = s.width / 320, X = (x: number) => s.left - b.left + x * u, Y = (y: number) => s.top - b.top + y * u, at = (x: number, y: number) => `${X(x)} ${Y(y)}`;
-    scope.setAttribute("transform", `translate(${X(0)} ${Y(0)}) scale(${u})`);
-    scope.style.strokeWidth = `${pen / u}`;
-    const r = 46 * u;
-    const start = `M${at(58, 20)}C${at(10, 48)} ${at(16, 138)} ${at(108, 196)}C${at(112, 230)} ${at(108, 262)} ${at(108, 286)}C${at(108, 372)} ${at(252, 372)} ${at(252, 286)}V${Y(236)}A${r} ${r} 0 0 1 ${at(206, 190)}A${r} ${r} 0 0 1 ${at(298, 190)}`;
-    let d = start, [px, py] = [X(298), Y(190)];
-    // From here the line always heads down. go = a loose curve to the next place; loop = once round on the way
+    const b = box.getBoundingClientRect(), a = art.getBoundingClientRect(), s = from.getBoundingClientRect(), wide = innerWidth >= 900, w = b.width, k = a.width / 602;
+    let px = s.left - b.left, py = s.top - b.top, d = `M${px} ${py}`;
+    // The tube always heads down, in loose curves, on the empty side of each step
     const go = (x: number, y: number) => { const m = (y - py) * 0.6; d += `C${px} ${py + m} ${x} ${y - m} ${x} ${y}`; px = x; py = y; };
-    const loop = (size: number, dir: 1 | -1) => { d += `a${size} ${size * 0.86} 0 1 ${dir < 0 ? 1 : 0} ${dir * 0.1} -0.1`; };
     const items = [...box.querySelectorAll("li")].map((li) => { const q = li.getBoundingClientRect(); return [q.top - b.top, q.bottom - b.top]; });
     if (wide) {
-      // Wide swings on the empty side of each step; the first two curl once, inside the bend
-      const turn = Math.min(130, w * 0.07);
-      items.forEach(([top, bottom], i) => { go(w * [0.13, 0.92, 0.2][i], (top + bottom) / 2 + (i ? 0 : 20)); if (i < 2) loop(turn, i ? -1 : 1); });
+      items.forEach(([top, bottom], i) => go(w * [0.16, 0.86, 0.2][i], (top + bottom) / 2));
     } else {
-      // No room beside the text on a phone, so the line runs down the edge and curls in the gaps between
+      // No room beside the text on a phone, so the tube runs down the edge and changes side in the gaps
       items.forEach(([top, bottom], i) => {
-        const edge = w * (i % 2 ? 0.955 : 0.045), to = i % 2 ? 1 : -1, y = top - 104, m = w / 2;
-        if (i) { d += `C${px} ${py + 50} ${m - to * 100} ${y - 44} ${m - to * 26} ${y}C${m + to * 78} ${y + 62} ${m - to * 78} ${y + 62} ${m + to * 26} ${y}C${m + to * 100} ${y - 44} ${edge} ${y + 6} ${edge} ${top}`; px = edge; py = top; } else go(edge, top + 8);
+        go(w * (i % 2 ? 0.955 : 0.045), top + 8);
         d += `V${bottom - 8}`; py = bottom - 8;
       });
     }
@@ -94,14 +88,11 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
     const x = a.left - b.left + 10 * k, y = a.top - b.top + 580 * k, name = box.querySelector(".big")!.getBoundingClientRect().top - b.top;
     if (wide) go(x - 24 * k, name - 8);
     go(x - 84 * k, wide ? y - 120 * k : a.top - b.top + 60 * k);
-    d += `V${y - 60 * k}C${x - 84 * k} ${y + 80 * k} ${x - 18 * k} ${y + 82 * k} ${x} ${y}`;
-    path.setAttribute("d", start);
-    const first = path.getTotalLength();
-    path.setAttribute("d", d);
-    path.style.strokeWidth = `${pen}`;
-    const len = path.getTotalLength();
-    made = first / len;
-    // The line goes back up inside loops, so smooth its height into something that only grows: that is what scrolling follows
+    d += `V${y - 60 * k}C${x - 84 * k} ${y + 80 * k} ${x - 18 * k} ${y + 82 * k} ${x} ${y}l${3 * k} ${-14 * k}`; // a little way into her first stroke, so no seam shows
+    for (const p of [tube, path]) { p.setAttribute("d", d); p.style.strokeWidth = `${9 * k}`; }
+    const len = path.getTotalLength(), black = box.querySelector("footer")!.getBoundingClientRect().top - b.top; // where the footer starts
+    for (const [id, from, to] of [["#blood", 24, 150], ["#empty", -1, 1]] as const) { const g = box.querySelector(id)!; g.setAttribute("y1", `${black + from}`); g.setAttribute("y2", `${black + to}`); }
+    // The line can rise a little at the end, so smooth its height into something that only grows: that is what scrolling follows
     const ys = Array.from({ length: STEPS + 1 }, (_, i) => path.getPointAtLength((len * i) / STEPS).y);
     const high = ys.slice(), low = ys.slice();
     for (let i = 1; i <= STEPS; i++) high[i] = Math.max(high[i], high[i - 1]);
@@ -111,7 +102,8 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
   const goal = () => {
     const b = box.getBoundingClientRect(), left = b.bottom - innerHeight; // how much is still to scroll
     const end = Math.min(1, Math.max(0, 1 - left / (innerHeight * 0.7)));
-    if (end > 0.75) return 1;
+    const a = art.getBoundingClientRect();
+    if (a.top + a.height * 0.3 < innerHeight) return 1; // the top of her drawing is in view: run to her and begin
     const i = reach.findIndex((y) => y > innerHeight * (0.7 + 0.25 * end) - b.top); // the tip stays about two thirds down the screen
     return i < 0 ? 1 : i / STEPS;
   };
@@ -121,8 +113,7 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
     if (Math.abs(to - now) < 0.0004) now = to;
     path.style.strokeDashoffset = String(1 - now);
     path.style.opacity = now > 0.001 ? "1" : "0";
-    box.classList.toggle("ears", now > made * 0.02);
-    box.classList.toggle("disc", now > made * 0.9);
+    bag.innerHTML = liquid(1 - now * 0.8);
     if (now > 0.985) box.classList.add("drawn"); else if (now < 0.9) box.classList.remove("drawn");
     frame = now === to ? 0 : requestAnimationFrame(tick);
   };
@@ -134,17 +125,21 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
 <style>
   .ending { position: relative; overflow: clip }
   .line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
-  .line { fill: none; stroke: var(--blue); stroke-linecap: round; stroke-linejoin: round }
-  .tip { fill: var(--blue); stroke: none; transform-box: fill-box; transform-origin: center }
+  .line { z-index: 1; fill: none; stroke: url(#blood); stroke-linecap: round; stroke-linejoin: round }
+  .line .tube { stroke: url(#empty) }
   .live .main { stroke-dasharray: 1 2; stroke-dashoffset: 1 }
-  .live :is(.arm, .rim, .ring) { stroke-dasharray: 1 2; stroke-dashoffset: 1.1; transition: stroke-dashoffset .7s cubic-bezier(.45, 0, .2, 1) }
-  .live .tip { transform: scale(0); transition: transform .4s cubic-bezier(.3, 1.4, .5, 1) }
-  .live.ears .arm, .live.disc :is(.rim, .ring) { stroke-dashoffset: 0 }
-  .live.ears .tip { transform: none }
+  .drop { fill: #C8102E }
+  .stand :global(.sample) { fill: #C8102E }
+  .stand :global(.blue-edge) { stroke: #C8102E }
+  .stand .liquid :global(.soft) { stroke: #EE9AA6 }
+  .from { fill: none }
+  .live .drop { animation: drip 1.6s cubic-bezier(.5, 0, .9, .6) infinite }
+  @keyframes drip { from { transform: none; opacity: 0 } 25% { transform: none; opacity: 1 } 80%, to { transform: translateY(10px); opacity: 0 } }
   section, footer { position: relative }
+  section { z-index: 2; padding-bottom: 120px } /* the stand stands in front of the tube */
   .intro { padding: 0 var(--in); max-width: 340px }
   .intro h2 { margin-top: 16px }
-  .scope-space { width: 236px; aspect-ratio: 320 / 370; margin: 48px auto 0 }
+  .stand { width: 264px; margin: 48px auto 0 }
   ol { display: grid; gap: 184px; margin-top: 88px; padding: 0 }
   li { list-style: none; width: 78%; margin-left: 16% }
   li:nth-child(even) { margin-left: var(--in) }
@@ -152,22 +147,23 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
   .ways { display: flex; gap: 8px; margin-top: 24px }
   iframe { display: block; width: 100%; height: 280px; margin-top: 24px; border: 0; border-radius: 8px; background: var(--card) }
 
-  footer { padding-top: 144px }
+  footer { padding-top: 144px; background: #000; color: var(--white) }
+  footer :focus-visible { outline-color: var(--white) }
   .art { width: 68%; margin: 0 auto; translate: 6% 0 }
   .info { padding: 104px var(--in) 32px }
-  .big { font-size: 72px; line-height: .92; letter-spacing: -.045em; color: var(--blue) }
+  .big { font-size: 72px; line-height: .92; letter-spacing: -.045em }
   .big + p { margin-top: 16px }
   .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 16px; margin-top: 56px }
   .groups > div { grid-column: 1 / -1 }
-  .groups h2 { margin-bottom: 8px; font-size: 20px; letter-spacing: -.01em }
-  .groups a { display: block; width: fit-content; padding: 5px 0; color: var(--grey); text-decoration: none; overflow-wrap: anywhere }
-  .groups a:hover { color: var(--blue) }
-  address { padding-top: 5px; font-style: normal; color: var(--grey); text-wrap: pretty }
-  .legal { margin-top: 56px; font-size: 14px; color: var(--grey) }
+  .groups h2 { margin-bottom: 2px; font-size: 20px; letter-spacing: -.01em }
+  .groups a { display: block; width: fit-content; padding: 11px 0; color: #A6A6A6; text-decoration: none; overflow-wrap: anywhere }
+  .groups a:hover { color: var(--white) }
+  address { padding-top: 5px; font-style: normal; color: #A6A6A6; text-wrap: pretty }
+  .legal { margin-top: 56px; font-size: 14px; color: #A6A6A6 }
   @media (min-width: 900px) {
-    section { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px }
+    section { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; padding-bottom: 176px }
     .intro { max-width: 620px }
-    .scope-space { width: min(78%, 420px); margin: 0 auto }
+    .stand { width: min(78%, 440px); margin: 0 auto }
     ol { grid-column: 1 / -1 }
     ol { gap: 184px; margin-top: 120px }
     li { width: 400px; margin-left: calc(50% + 8px) }
@@ -178,5 +174,7 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
     .big { font-size: clamp(88px, 9.5vw, 168px) }
     .groups { gap: 48px 24px; margin-top: 72px }
     .groups > div { grid-column: auto }
+    .groups h2 { margin-bottom: 8px }
+    .groups a { padding: 5px 0 }
   }
 </style>

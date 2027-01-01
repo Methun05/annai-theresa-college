@@ -1,7 +1,7 @@
 /* Sizes and spacing measured from gozy.framer.website on 30 Dec 2026, at Methun's request. Every section uses these.
-   Text: heading 56 (36 phone), card title 32 (24), number 48, lead 20, body 16, small 14. Archivo, never above 500.
-   Space: 176 between sections (144 phone), 56 heading to cards (48 phone), 8 between cards and at the page edge. */
-:root { --blue: #1D4DD3; --black: #111; --white: #fff; --grey: #555; --card: #F3F5F8; --edge: 8px; --in: 24px; --gap: 144px }
+   Text: heading 40 (28 phone), card title 24 (20), smaller than gozy since 1 Jan 2027 so the hero stands out (Methun), number 48, lead 20, body 16, small 14. Archivo, never above 500.
+   Space: 176 between sections (96 phone, 144 until 1 Jan 2027), 56 heading to cards (32 phone), 8 between cards and at the page edge. */
+:root { --blue: #1D4DD3; --black: #111; --white: #fff; --grey: #555; --card: #F3F5F8; --edge: 8px; --in: 24px; --gap: 96px }
 @media (min-width: 900px) { :root { --in: 32px; --gap: 176px } }
 * { box-sizing: border-box; margin: 0 }
 html { scroll-padding-top: 125px }
@@ -11,12 +11,12 @@ img, svg { display: block }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
 h1, h2, h3 { font-weight: 400; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance }
 h1 { font-size: 44px }
-h2 { font-size: 36px }
-h3 { font-size: 24px }
+h2 { font-size: 28px }
+h3 { font-size: 20px }
 
 .sec { padding: 0 var(--edge) var(--gap) }
 .mid { margin-inline: auto } /* two of the three columns */
-.head { padding-inline: var(--in); margin-bottom: 48px }
+.head { padding-inline: var(--in); margin-bottom: 32px }
 .head h2 { max-width: 460px }
 .head p { max-width: 360px; margin-top: 12px; color: var(--grey); text-wrap: balance }
 .center { text-align: center }
@@ -27,9 +27,10 @@ h3 { font-size: 24px }
 .tag .icon, .small { width: 16px; height: 16px; stroke-width: 1.75 }
 
 /* The opening of every page except the homepage */
-.top { display: flex; flex-direction: column; align-items: center; padding: 88px var(--in) 64px; text-align: center }
-.top h1 { max-width: 13em; margin-top: 16px }
-.top h1 + p { max-width: 480px; margin-top: 20px; font-size: 20px; line-height: 1.24; color: var(--grey); text-wrap: balance }
+/* The opening of every page: title, one line, then the page. Same sizes and spaces everywhere (Methun, 1 Jan 2027) */
+.top { display: flex; flex-direction: column; align-items: center; padding: 56px var(--in) 40px; text-align: center }
+.top h1 { max-width: 13em; font-size: 36px }
+.top h1 + p { max-width: 480px; margin-top: 12px; font-size: 20px; line-height: 1.24; color: var(--grey); text-wrap: balance }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; height: 45px; padding: 0 20px; border-radius: 8px; background: var(--blue); color: var(--white); text-decoration: none; white-space: nowrap; transition: background-color .15s }
 .btn:hover { background: #173EAA }
@@ -40,12 +41,18 @@ h3 { font-size: 24px }
 .on-blue { background: var(--blue); color: var(--white) }
 .on-blue :focus-visible { outline-color: var(--white) }
 
+/* Links in the nav and footer: an underline draws in from the left and leaves to the right (from Footer 3 of the draft, after fancycomponents.dev) */
+header nav a, footer .groups a { background: linear-gradient(currentColor, currentColor) no-repeat right calc(100% - 1px) / 0 1px content-box border-box; transition: background-size .35s cubic-bezier(.3, .7, .2, 1), color .2s }
+:is(header nav, footer .groups) a:is(:hover, :focus-visible, [aria-current]) { background-position-x: left; background-size: 100% 1px }
+
 @media (min-width: 900px) {
   h1 { font-size: clamp(64px, 5.6vw, 88px) }
-  h2 { font-size: 56px }
-  h3 { font-size: 32px }
+  h2 { font-size: 40px }
+  h3 { font-size: 24px }
   .head { margin-bottom: 56px }
-  .top { padding: 128px var(--in) 88px }
+  .top { padding: 72px var(--in) 48px }
+  .top h1 { font-size: 56px }
+  .top h1 + p { margin-top: 16px }
   .mid { width: calc((100% - 16px) * 2 / 3 + 8px) }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }

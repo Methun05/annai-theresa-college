@@ -1,0 +1,35 @@
+---
+// The homepage. Built one approved section at a time; every page shares layouts/Page.astro (nav, visit section, footer, movement).
+import Courses from "../components/Courses.astro";
+import Free from "../components/Free.astro";
+import Hospitals from "../components/Hospitals.astro";
+import Teachers from "../components/Teachers.astro";
+import Why from "../components/Why.astro";
+import Years from "../components/Years.astro";
+import Page from "../layouts/Page.astro";
+import { langOf } from "../lib/lang";
+import { whatsapp } from "../lib/links";
+import words from "../text/home";
+import shared from "../text/shared";
+const lang = langOf(Astro.url), t = words[lang];
+---
+<Page title={t.title} description={t.description}>
+  <!-- STAND-IN until the hero is designed (31 Dec 2026): same opening as the other pages, so the page does not start empty -->
+  <header class="top">
+    <h1>{t.top.title}</h1>
+    <p>{t.top.text}</p>
+    <div class="ways">
+      <a class="btn" href={whatsapp(shared[lang].askCourses)} target="_blank" rel="noopener">{t.ask}</a>
+      <a class="btn quiet" href="#courses">{t.see}</a>
+    </div>
+  </header>
+  <Hospitals />
+  <Courses />
+  <Years />
+  <Teachers />
+  <Why />
+  <Free />
+</Page>
+<style>
+  .ways { display: flex; gap: 8px; margin-top: 32px }
+</style>

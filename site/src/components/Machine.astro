@@ -1,0 +1,38 @@
+---
+// One course picture, drawn by lib/machines.ts. It plays all the time, but only while it is on screen.
+import "../styles/drawing.css";
+import { machines } from "../lib/machines";
+interface Props { name: string }
+const { name } = Astro.props;
+const m = machines[name];
+---
+<svg class="machine drawing" viewBox="0 0 400 300" role="img" aria-label={m.label}><g data-machine={name} transform={m.place} set:html={m.draw(m.start)} /></svg>
+<style>
+  .machine { width: 100%; aspect-ratio: 4 / 3; margin-top: 32px; border-radius: 6px; background: #E6E9F0 }
+</style>
+<script>
+  import { machines } from "../lib/machines";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const time = new Map<Element, number>(), playing = new Set<Element>();
+    let last = 0, running = false;
+    const frame = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      playing.forEach((g) => {
+        const m = machines[(g as SVGElement).dataset.machine!], t = time.get(g)! + dt;
+        time.set(g, t);
+        g.innerHTML = m.draw(t);
+      });
+      running = playing.size > 0;
+      if (running) requestAnimationFrame(frame);
+    };
+    const seen = new IntersectionObserver((list) => {
+      list.forEach((e) => { const g = e.target.firstElementChild!; e.isIntersecting ? playing.add(g) : playing.delete(g); });
+      if (playing.size && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    });
+    document.querySelectorAll<SVGElement>("[data-machine]").forEach((g) => {
+      time.set(g, machines[g.dataset.machine!].start);
+      seen.observe(g.parentElement!);
+    });
+  }
+</script>

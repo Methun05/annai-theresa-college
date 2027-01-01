@@ -1,0 +1,89 @@
+---
+// Teachers: the principal and the correspondent on one page, each in a tab with their note and signature (Methun, 1 Jan 2027).
+// BOTH NOTES ARE DRAFTS: hers from what she told Methun on 30 Dec 2026, his by Claude from known college facts. Each must read and approve theirs.
+import Signature from "../components/Signature.astro";
+import Page from "../layouts/Page.astro";
+import "../styles/note.css";
+---
+<Page title="Teachers | Annai Theresa Community College, Kallakurichi" description="Meet B. Kalaimani, principal, and K. Mutharasi, correspondent, of Annai Theresa Community College in Kallakurichi, and read their notes to students and parents.">
+  <header class="top">
+    <h1>Meet your teachers</h1>
+    <p>A note to you and your parents.</p>
+  </header>
+  <div class="tabs" role="tablist" aria-label="Teachers">
+    <button type="button" role="tab" id="tab-principal" data-who="principal" aria-controls="note-principal" aria-selected="true"><img src="/teachers/kalaimani.webp" alt="" width="56" height="56" /><span>B. Kalaimani<small>Principal</small></span></button>
+    <button type="button" role="tab" id="tab-correspondent" data-who="correspondent" aria-controls="note-correspondent" aria-selected="false" tabindex="-1"><img src="/teachers/mutharasi.webp" alt="" width="56" height="56" /><span>K. Mutharasi<small>Correspondent</small></span></button>
+  </div>
+  <article class="note" id="note-principal" role="tabpanel" aria-labelledby="tab-principal">
+    <h2>Learn the work by doing the work</h2>
+    <figure><img src="/teachers/kalaimani.webp" alt="" width="800" height="800" data-settle /></figure>
+    <div class="letter" data-rise-each>
+      <p>Dear parents and students,</p>
+      <p>A hospital does not run on doctors alone. It also needs people who test the blood, take the X-ray, get the operation theatre ready and look after the patient. This is the work we teach at our college, only for girls.</p>
+      <p>Your daughter can join after 10th or 12th, pass or fail. I do not look only at her marks. I want to see that she is ready to learn.</p>
+      <p class="pull">Study in Kallakurichi. Work in Kallakurichi.</p>
+      <p>Nobody learns hospital work only from a book. For two years our students learn in class, practise in the lab and train in hospitals around Kallakurichi. Doctors from nearby hospitals also come and give guest lectures.</p>
+      <p>Our students already work in hospitals around Kallakurichi, hospitals that most parents here know. A girl can do this work, earn her own money and still live close to her family.</p>
+      <p>I ask every student for three things. Come to class every day. Ask when you do not understand. Care for each patient as you would care for your own family.</p>
+      <p>Classes are from Monday to Friday, 9:30 to 3:30, and the next batch starts in May. Please come with your daughter, see the classroom and the lab, and ask me anything.</p>
+      <p>With best wishes,</p>
+    </div>
+    <footer>
+      <Signature of="kalaimani" />
+      <p>B. Kalaimani, MSc, MEd<br />Principal, Annai Theresa Community College, Kallakurichi</p>
+    </footer>
+  </article>
+  <article class="note" id="note-correspondent" role="tabpanel" aria-labelledby="tab-correspondent" hidden>
+    <h2>No girl should think she is not capable</h2>
+    <figure><img src="/teachers/mutharasi.webp" alt="" width="800" height="800" data-settle /></figure>
+    <div class="letter" data-rise-each>
+      <p>Dear students and parents,</p>
+      <p>Many girls come to us believing they cannot do it. Some did not pass their 10th or 12th. Some are afraid to speak in front of others. I tell each of them the same thing: one examination does not decide your life.</p>
+      <p>At our college in Kallakurichi, I speak to every girl individually. We talk about her lessons, and we also talk about her life, her family and her worries. When she has a problem, we take it one step at a time, whether it is a difficult subject or something that troubles her mind.</p>
+      <p class="pull">She learns in Tamil first, so that she truly understands.</p>
+      <p>Many of our students come from poor families, and language should not hold them back. Once a girl understands the lesson in Tamil, she learns the English words used in a hospital. With both, she can work here in Kallakurichi, and she can also live and work in a big city.</p>
+      <p>Education alone is not enough. I also guide our girls in good habits: to be honest, to respect others, to look after their health and to stand by their families.</p>
+      <p>When an examination is near, I encourage the girls who are afraid to write it, and I coach them one by one. We prepare for job interviews in the same way. What I want for every girl is a real job that helps her and her family.</p>
+      <p>If your daughter is not sure of herself, please bring her to meet me. We will sit down together and talk.</p>
+      <p>With my prayers and best wishes,</p>
+    </div>
+    <footer>
+      <Signature of="mutharasi" />
+      <p>K. Mutharasi, MA, MEd<br />Correspondent, Annai Theresa Community College, Kallakurichi</p>
+    </footer>
+  </article>
+</Page>
+<script>
+  // The address remembers the tab: /teachers#correspondent opens hers
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+  const show = (id: string) => tabs.forEach((t) => {
+    const on = t.dataset.who === id;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")!)!.hidden = !on;
+  });
+  const fromAddress = () => { const id = location.hash.slice(1); if (tabs.some((t) => t.dataset.who === id)) show(id); };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(t.dataset.who!); history.replaceState(null, "", `#${t.dataset.who}`); });
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const next = tabs[(i + 1) % tabs.length];
+      next.focus(); next.click();
+    });
+  });
+  addEventListener("hashchange", fromAddress);
+  fromAddress();
+</script>
+<style>
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(100% - 16px, 620px); margin: 0 auto 56px; padding: 8px; border-radius: 8px; background: var(--card) }
+  .tabs button { display: flex; align-items: center; gap: 12px; padding: 8px; border: 0; border-radius: 6px; background: none; color: var(--black); font: inherit; letter-spacing: inherit; line-height: 1.24; text-align: left; cursor: pointer; transition: background-color .2s }
+  .tabs button:hover { background: #E6E9F0 }
+  .tabs [aria-selected="true"], .tabs [aria-selected="true"]:hover { background: var(--white) }
+  .tabs img { flex: none; width: 56px; height: 56px; border-radius: 6px; object-fit: cover; background: #E3E8F0 }
+  .tabs span { min-width: 0; white-space: nowrap }
+  .tabs small { display: block; white-space: normal; margin-top: 2px; font-size: 14px; color: var(--grey) }
+  .note h2 { margin-bottom: 32px; text-align: center }
+  @media (max-width: 479px) { .tabs { margin-bottom: 40px } .tabs button { gap: 8px } .tabs img { width: 40px; height: 40px } .note figure { margin-bottom: 40px } }
+  @media (max-width: 379px) { .tabs button { flex-direction: column; align-items: start } }
+  @media (min-width: 900px) { .tabs { margin-bottom: 72px } .note h2 { margin-bottom: 40px } }
+</style>

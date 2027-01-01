@@ -1,0 +1,79 @@
+---
+// Your two years here: one photo fills the screen and stays while you scroll; four short sentences, numbers and photos change.
+// After a section of dentoraclinic.framer.website that Methun liked (1 Jan 2027, a trial). Each step gets the same share of the scroll.
+// Facts: content/FROM-UNCLE.md and the college flyer. Real photos of our students. The hospital one is at PIMS, Puducherry (sign above the door): the college has none from Kallakurichi yet, so the words do not name a town. The last one is a walk through Kallakurichi.
+const title = "Your two years here";
+const steps = [
+  { id: "class", text: "Learn in class, in Tamil and English." },
+  { id: "lab", text: "Practise with real equipment yourself." },
+  { id: "hospital", text: "Train in real hospitals." },
+  { id: "work", text: "Then you can work close to home." },
+];
+---
+<section id="years" class="sec" style={`--steps: ${steps.length}`}>
+  <div class="pin">
+    <div class="photos" aria-hidden="true">{steps.map((s, i) => <img class:list={[s.id, { on: !i }]} src={`/years/${s.id}-1200.webp`} srcset={`/years/${s.id}-1200.webp 1200w, /years/${s.id}-2200.webp 2200w`} sizes="max(100vw, 150vh)" alt="" loading="lazy" />)}</div>
+    <h2>{title}</h2>
+    <ol>{steps.map((s, i) => <li class:list={{ on: !i }}>{s.text}</li>)}</ol>
+    <div class="count" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" /><circle class="done" cx="32" cy="32" r="31" pathLength="1" /></svg><span>1</span></div>
+  </div>
+</section>
+<script>
+  const section = document.querySelector<HTMLElement>("#years");
+  if (section && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const pin = section.querySelector<HTMLElement>(".pin")!, number = section.querySelector(".count span")!;
+    const lines = [...section.querySelectorAll("li")], photos = [...section.querySelectorAll("img")];
+    section.classList.add("live");
+    let step = 0, frame = 0;
+    const draw = () => {
+      frame = 0;
+      const top = parseFloat(getComputedStyle(pin).top), room = section.clientHeight - parseFloat(getComputedStyle(section).paddingBottom) - pin.offsetHeight;
+      const p = Math.min(1, Math.max(0, (top - section.getBoundingClientRect().top) / room)); // 0 when the photo stops, 1 when it leaves
+      section.style.setProperty("--p", p.toFixed(4));
+      const now = Math.min(lines.length - 1, Math.floor(p * lines.length));
+      if (now === step) return;
+      step = now;
+      [lines, photos].forEach((list) => list.forEach((e, i) => e.classList.toggle("on", i === step)));
+      number.textContent = String(step + 1);
+    };
+    const ask = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", ask);
+    draw();
+  }
+</script>
+<style>
+  /* Without movement: one photo with the four steps as a plain list */
+  section { --p: 0; --bar: 88px }
+  .pin { position: relative; display: grid; justify-items: center; align-content: center; gap: 40px; min-height: 640px; padding: 32px 24px; overflow: hidden; border-radius: 8px; background: #11151C; color: var(--white); text-align: center }
+  .photos { position: absolute; inset: 0 }
+  .photos::after { content: ""; position: absolute; inset: 0; background: rgb(8 12 20 / .6) }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0 }
+  img.on { opacity: 1 }
+  .class { object-position: 60% 40% }
+  .lab { object-position: 50% 42% }
+  .hospital { object-position: 46% 60% }
+  .work { object-position: 60% 60% }
+  h2, ol, .count { position: relative }
+  h2 { font-size: 16px; line-height: 1.32; letter-spacing: -.01em }
+  ol { display: grid; gap: 24px; padding: 0; list-style: none }
+  li { max-width: 15em; font-size: 36px; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance }
+  .count { display: none }
+
+  .live { height: calc((100svh - var(--bar) - 8px) + var(--steps) * 62svh + var(--gap)) }
+  .live .pin { position: sticky; top: var(--bar); height: calc(100svh - var(--bar) - 8px); min-height: 0; grid-template-rows: auto 1fr auto; align-content: stretch; align-items: center }
+  .live .photos { scale: calc(1.22 - .22 * var(--p)) }
+  .live img { transition: opacity .7s ease }
+  .live ol { gap: 0 }
+  .live li { grid-area: 1 / 1; margin-inline: auto; opacity: 0; filter: blur(6px); translate: 0 14px; transition: opacity .2s, filter .2s, translate 0s .2s }
+  .live li.on { opacity: 1; filter: none; translate: 0 0; transition: opacity .6s .18s, filter .6s .18s, translate .7s .18s cubic-bezier(.2, .7, .2, 1) }
+  .live .count { display: grid; place-items: center; width: 64px; height: 64px; font-size: 20px }
+  .count > * { grid-area: 1 / 1 }
+  svg { width: 100%; height: 100%; overflow: visible; rotate: -90deg; fill: none; stroke: rgb(255 255 255 / .35); stroke-width: 1.5 }
+  .done { stroke: var(--white); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p)) }
+  @media (min-width: 900px) {
+    section { --bar: 93px }
+    .pin { padding: 40px 32px }
+    li { font-size: clamp(56px, 5vw, 80px); line-height: 1.04 }
+  }
+</style>

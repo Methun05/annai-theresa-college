@@ -1,0 +1,15 @@
+/* Lines and fills for every technical drawing made with lib/solid.ts */
+.drawing path { fill: none; stroke: none; stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke }
+.drawing .white { fill: var(--white) }
+.drawing .pale, .drawing .sample { fill: #C9D6F7 }
+.drawing .blue { fill: var(--blue) }
+.drawing .beam { fill: var(--blue); fill-opacity: .14 }
+.drawing .edge { stroke: #4B5468 }
+.drawing .blue-edge { stroke: var(--blue) }
+.drawing .soft { stroke: #B4BCCB; stroke-width: 1 }
+.drawing .shine { stroke: #8EA9EE; stroke-width: 1 }
+.drawing .glass { fill: var(--card); stroke: #8D97AA; stroke-width: 1 }
+.drawing .floor { stroke: #A3ACBD; stroke-width: 1; stroke-dasharray: 2 4 }
+.drawing .tyre { stroke: var(--white); stroke-width: 4 }
+.drawing .grip { stroke: var(--blue); stroke-width: 5 }
+.drawing .bone { stroke: var(--white); stroke-width: 1.75 }

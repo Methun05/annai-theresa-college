@@ -26,3 +26,5 @@ Hospitals: he says most parents know the hospitals around Kallakurichi, so show 
 - From Methun, 30 Dec: Naan Mudhalvan pays eligible students ₹3,000 a MONTH. The free items total ₹3,299. Still to confirm: who is eligible, and how ₹3,299 adds up.
 - From the uncle, 30 Dec: remove E. Periyanayakam from the teachers. Nearby doctors come now and then to give guest lectures; parents and students trust doctors, so show them.
 - From K. Mutharasi, 30 Dec (through Methun): she speaks to students individually, about studies and life; guides them in good habits; encourages those who feel not capable; coaches for exams and interviews; helps poor students learn in Tamil so they can also manage in big cities; wants a real job for each girl and her family.
+- Visiting doctors, 1 Jan 2027 (through Methun): Dr. P. Kumaresan MS (Ortho), Sri Sanjeevi Hospital; Dr. G.S. Kumar, G.S. Hospital; Dr. P.V. Ramesh, Vijay Polyclinic. All need to give permission.
+- Next batch: Methun said MAY on 1 Jan 2027; the uncle had said June on 29 Dec. Site now says May everywhere. CONFIRM with the uncle.

@@ -1,0 +1,31 @@
+---
+// The homepage. Built one approved section at a time; every page shares layouts/Page.astro (nav, visit section, footer, movement).
+import Courses from "../components/Courses.astro";
+import Free from "../components/Free.astro";
+import Hospitals from "../components/Hospitals.astro";
+import Teachers from "../components/Teachers.astro";
+import Why from "../components/Why.astro";
+import Years from "../components/Years.astro";
+import Page from "../layouts/Page.astro";
+import { whatsapp } from "../lib/links";
+---
+<Page title="Annai Theresa Community College, Kallakurichi | Hospital courses for girls" description="Five 2-year hospital courses for girls in Kallakurichi. Passed or failed 10th or 12th, you can join. Ask us on WhatsApp: 97875 82482.">
+  <!-- STAND-IN until the hero is designed (31 Dec 2026): same opening as the other pages, so the page does not start empty -->
+  <header class="top">
+    <h1>Hospital courses for girls in Kallakurichi</h1>
+    <p>Study for two years. Passed or failed 10th or 12th, you can join.</p>
+    <div class="ways">
+      <a class="btn" href={whatsapp("Hi, I want to know about your courses.")} target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <a class="btn quiet" href="#courses">See courses</a>
+    </div>
+  </header>
+  <Hospitals />
+  <Courses />
+  <Years />
+  <Teachers />
+  <Why />
+  <Free />
+</Page>
+<style>
+  .ways { display: flex; gap: 8px; margin-top: 32px }
+</style>
