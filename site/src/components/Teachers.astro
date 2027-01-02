@@ -5,15 +5,15 @@
 const people: { photo: string; name: string; text: string; more?: string; link?: [string, string] }[] = [
   { photo: "/teachers/kalaimani.webp", name: "B. Kalaimani", text: "Principal", more: "MSc, MEd", link: ["Read his note", "/teachers#principal"] },
   { photo: "/teachers/mutharasi.webp", name: "K. Mutharasi", text: "Correspondent", more: "MA, MEd", link: ["Read her note", "/teachers#correspondent"] },
-  { photo: "/teachers/nishanthini.webp", name: "K. Nishanthini", text: "Teacher", more: "BSc" },
-  { photo: "/doctors/kumaresan.webp", name: "Dr. P. Kumaresan", text: "Visiting doctor", more: "MS (Ortho)", link: ["Meet the doctors", "/doctors"] },
+  { photo: "/teachers/nishanthini.webp", name: "K. Nishanthini", text: "Teacher", more: "BSc, MSc" },
+  { photo: "/doctors/kumaresan.webp", name: "Dr. P. Kumaresan", text: "Visiting doctor", more: "MS (Ortho)", link: ["Guest lectures", "/doctors#doctors"] },
 ];
 ---
 <section id="teachers" class="sec">
   <div class="head">
     <p class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20.500c.8-3.500 3.700-5.500 7.500-5.500s6.700 2 7.500 5.500" /></svg>Teachers</p>
     <h2>Meet your teachers</h2>
-    <p>Doctors from Kallakurichi hospitals also teach here.</p>
+    <p>Doctors also give guest lectures.</p>
   </div>
   <ul data-rise-each>
     {people.map((p) => (

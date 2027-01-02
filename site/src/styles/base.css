@@ -42,8 +42,8 @@ h3 { font-size: 20px }
 .on-blue :focus-visible { outline-color: var(--white) }
 
 /* Links in the nav and footer: an underline draws in from the left and leaves to the right (from Footer 3 of the draft, after fancycomponents.dev) */
-header nav a, footer .groups a { background: linear-gradient(currentColor, currentColor) no-repeat right calc(100% - 1px) / 0 1px content-box border-box; transition: background-size .35s cubic-bezier(.3, .7, .2, 1), color .2s }
-:is(header nav, footer .groups) a:is(:hover, :focus-visible, [aria-current]) { background-position-x: left; background-size: 100% 1px }
+header nav a, footer .groups a span { background: linear-gradient(currentColor, currentColor) no-repeat right calc(100% - 1px) / 0 1px content-box border-box; transition: background-size .35s cubic-bezier(.3, .7, .2, 1), color .2s }
+header nav a:is(:hover, :focus-visible, [aria-current]), footer .groups a:is(:hover, :focus-visible, [aria-current]) span { background-position-x: left; background-size: 100% 1px }
 
 @media (min-width: 900px) {
   h1 { font-size: clamp(64px, 5.6vw, 88px) }

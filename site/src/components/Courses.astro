@@ -1,30 +1,23 @@
 ---
 import Machine from "./Machine.astro";
+import { places } from "../lib/icons"; // one icon for each place
 // The five courses in Gozy's course card layout, three equal cards per row. The sixth card helps a girl who cannot choose.
 // The pictures are our own moving drawings (lib/machines.ts). The photo version is in design/set-aside/courses-photos/.
 // Lab technician is first: about 98% of students join it (Methun, 30 Dec 2026).
 const courses: { id: string; name: string; text: string; place: string }[] = [
-  { id: "lab-technician", name: "Lab technician", text: "Test blood and other samples for doctors.", place: "Hospital lab" },
-  { id: "patient-care", name: "Patient care", text: "Help patients wash, eat and move safely.", place: "Hospital ward" },
-  { id: "operation-theatre", name: "Operation theatre", text: "Get the room and tools ready for an operation.", place: "Surgery room" },
-  { id: "general-duty", name: "General duty", text: "Move patients, carry samples and keep the ward ready.", place: "Ward and lab" },
-  { id: "x-ray", name: "X-ray", text: "Learn to take clear X-ray pictures for doctors.", place: "X-ray room" },
+  { id: "lab-technician", name: "Lab technician", text: "Test blood for doctors.", place: "Hospital lab" },
+  { id: "patient-care", name: "Patient care", text: "Help patients wash, eat and move.", place: "Hospital ward" },
+  { id: "operation-theatre", name: "Operation theatre", text: "Get the room ready for surgery.", place: "Surgery room" },
+  { id: "general-duty", name: "General duty", text: "Move patients and carry samples.", place: "Ward and lab" },
+  { id: "x-ray", name: "X-ray", text: "Take X-ray pictures for doctors.", place: "X-ray room" },
 ];
-// One icon for each place: test tube, bed, surgery lamp, hospital, X-ray film
-const places: Record<string, string> = {
-  "lab-technician": "M8 3h8M9 3v14a3 3 0 0 0 6 0V3M9 12h6",
-  "patient-care": "M3 6v13M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-8v6M6.500 13a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z",
-  "operation-theatre": "M12 3v4M5 14a7 7 0 0 1 14 0zM8.500 17.500l-1 3M15.500 17.500l1 3M12 17.500v3",
-  "general-duty": "M5 21V4h14v17M3 21h18M12 7.500v5M9.500 10h5M10 21v-4.500h4V21",
-  "x-ray": "M5 3h14v18H5zM12 7v10M9 9.500c2-.8 4-.8 6 0M8.500 12.500c2.200-.8 4.800-.8 7 0M9 15.500c2-.8 4-.8 6 0",
-};
 const ask = (text: string) => `https://wa.me/919787582482?text=${encodeURIComponent(text)}`;
 ---
 <section id="courses" class="sec">
   <div class="head">
     <p class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.500 9 12 14l9.500-5zM6.500 11.200V16c1.500 1.700 3.300 2.500 5.500 2.500s4-.8 5.500-2.500v-4.800" /></svg>Courses</p>
     <h2>Choose your course</h2>
-    <p>Passed or failed 10th or 12th, you can join.</p>
+    <p>Monday to Friday, 9:30 to 3:30.</p>
   </div>
   <ul data-rise-each>
     {courses.map((c) => (
@@ -44,7 +37,7 @@ const ask = (text: string) => `https://wa.me/919787582482?text=${encodeURICompon
     ))}
     <li class="on-blue">
       <h3>Not sure which course?</h3>
-      <p>Tell us what you studied. We will help you choose.</p>
+      <p>We will help you choose.</p>
       <div class="ways"><a class="btn light" href={ask("Hi, I am not sure which course to choose. I studied up to ")} target="_blank" rel="noopener">Ask on WhatsApp</a></div>
     </li>
   </ul>

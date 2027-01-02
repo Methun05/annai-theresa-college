@@ -1,0 +1,83 @@
+---
+// The college's story beside a picture made of dots that changes shape as you scroll (Course version 3 from the draft, Methun's idea).
+// Shapes: our own 3D models in public/dots.bin, 5 x 2600 points. Dot movement after SmoothUI particle-atlas (MIT, Eduardo Calvo).
+// Facts: content/FROM-UNCLE.md; yearly medical camps: college flyer.
+const steps = [
+  { shape: 0, name: "We started in 2021", text: "The college opened in Kallakurichi on 27 August 2021. It is only for girls." },
+  { shape: 1, name: "Most girls choose the lab", text: "Almost all our students join the Lab technician course. They learn to test blood and other samples." },
+  { shape: 3, name: "We go to medical camps", text: "Every year our students go to medical camps and see how patients are cared for." },
+  { shape: 4, name: "They work close to home", text: "Our students work in 16 hospitals and scan centres around Kallakurichi." },
+];
+---
+<section id="story" class="sec">
+  <div class="art"><canvas width="1000" height="1000" aria-hidden="true"></canvas></div>
+  <ol>{steps.map((s) => <li data-shape={s.shape}><h2>{s.name}</h2><p>{s.text}</p></li>)}</ol>
+</section>
+<script>
+  const box = document.querySelector<HTMLElement>("#story")!, canvas = box.querySelector("canvas")!, ctx = canvas.getContext("2d")!;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const items = [...box.querySelectorAll<HTMLElement>("li")];
+  const N = 2600, R = canvas.width / 2;
+  const bytes = new Int8Array(await (await fetch("/dots.bin")).arrayBuffer());
+  const ink = getComputedStyle(canvas).color;
+  const count = canvas.clientWidth < 420 ? 1700 : N;
+  // Each dot starts in a loose ball, then flies to its place in the shape
+  const dots = Array.from({ length: count }, (_, i) => {
+    const y = 1 - (2 * i) / count, r = Math.sqrt(1 - y * y), a = i * 2.4;
+    return { p: [r * Math.cos(a), y, r * Math.sin(a)], wait: ((i * 0.618034) % 1) * 0.24, seed: (i * 0.56984) % 1 };
+  });
+  let shape = -1, clock = 0, last = 0, running = false, visible = false;
+
+  const draw = (now: number) => {
+    if (!visible) { running = false; return; }
+    const dt = Math.min(0.04, (now - last) / 1000);
+    last = now; clock += dt;
+    const turn = still ? 0 : Math.sin(now / 2600) * 0.35, c = Math.cos(turn), s = Math.sin(turn);
+    ctx.clearRect(0, 0, 2 * R, 2 * R);
+    ctx.fillStyle = ink;
+    dots.forEach((d, i) => {
+      const at = (shape * N + i) * 3, pull = still ? 1 : 1 - Math.exp(-7 * Math.max(0, Math.min(dt, clock - d.wait)));
+      for (let j = 0; j < 3; j++) d.p[j] += (bytes[at + j] / 127 - d.p[j]) * pull;
+      const [x, y, z] = d.p, k = 1 / (1 - (z * c - x * s) * 0.26);
+      ctx.globalAlpha = Math.min(0.95, (0.5 + 0.45 * d.seed) * k);
+      ctx.beginPath();
+      ctx.arc(R + (x * c + z * s) * k * 0.88 * R, R + y * k * 0.88 * R, (0.004 + d.seed * 0.0034) * k * R, 0, 7);
+      ctx.fill();
+    });
+    if (still) running = false; else requestAnimationFrame(draw);
+  };
+  const wake = () => { if (!running && visible) { running = true; last = performance.now(); requestAnimationFrame(draw); } };
+  // The step nearest the middle of the screen (lower on phones, where the picture is on top) picks the shape
+  const pick = () => {
+    const line = innerHeight * (innerWidth < 900 ? 0.72 : 0.5);
+    const near = items.map((li) => { const r = li.firstElementChild!.getBoundingClientRect(); return Math.abs(r.top - line); });
+    const i = near.indexOf(Math.min(...near));
+    items.forEach((li, n) => li.classList.toggle("on", n === i));
+    const next = Number(items[i].dataset.shape);
+    if (next !== shape) { shape = next; clock = 0; wake(); }
+  };
+  box.classList.add("live");
+  addEventListener("scroll", pick, { passive: true });
+  pick();
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(canvas);
+</script>
+<style>
+  .art { position: sticky; top: 88px; z-index: 1; display: grid; place-items: center; height: 44svh; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 8px var(--white) }
+  canvas { width: min(88%, 40svh); height: auto; aspect-ratio: 1; color: var(--blue) }
+  ol { list-style: none; padding: 0 var(--in) }
+  li { padding: 56px 0 72px }
+  li:last-child { padding-bottom: 24px }
+  li p { max-width: 400px; margin-top: 12px; color: var(--grey); text-wrap: pretty }
+  .live li { transition: opacity .4s }
+  @media (min-width: 900px) {
+    section { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+    .art { order: 1; align-self: start; top: 101px; height: calc(100svh - 109px); max-height: 860px }
+    canvas { width: min(84%, 70svh) }
+    li { display: flex; flex-direction: column; justify-content: center; min-height: 72svh; padding: 0 }
+    li:first-child, li:last-child { min-height: calc(100svh - 109px); padding: 0 }
+    h2 { max-width: 480px }
+    li p { font-size: 20px }
+    .live li { opacity: .35 }
+    .live li.on { opacity: 1 }
+  }
+</style>

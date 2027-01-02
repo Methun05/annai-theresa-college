@@ -10,21 +10,25 @@ const people = [
   { photo: "/doctors/kumaresan.webp", name: "Dr. P. Kumaresan", text: "Orthopaedic surgeon, MS (Ortho)", more: "Sri Sanjeevi Hospital" },
 ];
 ---
-<Page title="Doctors who teach at Annai Theresa Community College, Kallakurichi" description="Doctors from hospitals near Kallakurichi come to our college to give guest lectures to the girls who study here.">
+<Page title="College life | Annai Theresa Community College, Kallakurichi" description="Classes, camps and celebrations at our college for girls in Kallakurichi, and the doctors who come to give guest lectures.">
   <header class="top">
-    <h1>Learn from the doctors of Kallakurichi</h1>
-    <p>Doctors from nearby hospitals come to our college to give guest lectures.</p>
+    <h1>Life at our college</h1>
+    <p>Classes, camps and celebrations.</p>
   </header>
-  <section class="sec doctors">
+  <Camps />
+  <section id="doctors" class="sec doctors">
+    <div class="head">
+      <h2>Guest lectures</h2>
+      <p>By doctors from nearby hospitals.</p>
+    </div>
     <People people={people} across={4}>
       <li class="on-blue ask">
         <h2>Are you a doctor?</h2>
-        <p>Come and speak to our students. One lecture from you can give a girl courage.</p>
-        <a class="btn light" href={whatsapp("Hi, I am a doctor. I would like to give a guest lecture.")} target="_blank" rel="noopener">Message us</a>
+        <p>Give a guest lecture to our students.</p>
+        <a class="btn light" href={whatsapp("Hi, I am a doctor. I would like to give a guest lecture.")} target="_blank" rel="noopener">WhatsApp us</a>
       </li>
     </People>
   </section>
-  <Camps />
 </Page>
 <style>
   li.ask.ask.ask { padding: 24px 16px; background: var(--blue) }

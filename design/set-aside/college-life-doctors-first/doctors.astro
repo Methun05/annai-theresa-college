@@ -1,0 +1,42 @@
+---
+// Doctors who came as guest lecturers (the uncle's idea, 30 Dec 2026: parents and students trust doctors).
+// Names and hospitals from the college, 1 Jan 2027. Dr. Kumaresan's photo and speciality are from his hospital's own site (srisanjeevihospital.com):
+// ASK EACH DOCTOR BEFORE LAUNCH for permission to show the name and photo. Dr. G.S. Kumar and Dr. P.V. Ramesh come later (Methun, 1 Jan 2027): no photo online, never use a look-alike.
+import Camps from "../components/Camps.astro";
+import People from "../components/People.astro";
+import Page from "../layouts/Page.astro";
+import { whatsapp } from "../lib/links";
+const people = [
+  { photo: "/doctors/kumaresan.webp", name: "Dr. P. Kumaresan", text: "Orthopaedic surgeon, MS (Ortho)", more: "Sri Sanjeevi Hospital" },
+];
+---
+<Page title="Doctors who teach at Annai Theresa Community College, Kallakurichi" description="Doctors from hospitals near Kallakurichi come to our college to give guest lectures to the girls who study here.">
+  <header class="top">
+    <h1>Learn from the doctors of Kallakurichi</h1>
+    <p>They come to our college to give guest lectures.</p>
+  </header>
+  <section class="sec doctors">
+    <People people={people} across={4}>
+      <li class="on-blue ask">
+        <h2>Are you a doctor?</h2>
+        <p>One lecture from you can give a girl courage.</p>
+        <a class="btn light" href={whatsapp("Hi, I am a doctor. I would like to give a guest lecture.")} target="_blank" rel="noopener">WhatsApp us</a>
+      </li>
+    </People>
+  </section>
+  <Camps />
+</Page>
+<style>
+  li.ask.ask.ask { padding: 24px 16px; background: var(--blue) }
+  .ask h2 { font-size: 20px }
+  .ask p { max-width: 320px; margin: 12px 0 24px; text-wrap: pretty }
+  @media (min-width: 900px) { li.ask.ask.ask { padding: 32px } .ask h2 { font-size: 24px } }
+  /* One doctor for now: a wide card, photo beside the name. Go back to plain .a4 when there are three. */
+  @media (min-width: 900px) {
+    .doctors :global(.people) { grid-template-columns: 2fr 1fr }
+    .doctors :global(.people li:first-child) { display: grid; grid-template-columns: minmax(0, 420px) 1fr; grid-template-rows: 1fr auto; gap: 0 32px; padding: 20px }
+    .doctors :global(.people li:first-child .photo) { grid-row: span 2 }
+    .doctors :global(.people li:first-child h3) { align-self: end; font-size: 24px }
+    .doctors :global(.people li:first-child p) { margin-bottom: 12px }
+  }
+</style>

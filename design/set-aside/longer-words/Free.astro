@@ -1,0 +1,74 @@
+---
+// Free items, after Gozy's "Step-by-Step" cards (Methun's reference, 30 Dec 2026). The five items are from the college flyer.
+// The sixth card adds them up: Rs 3,299 crossed out, then zero (Methun's idea and number; these five only, never the course fee).
+// Rs 3,000 a month: Methun. 3 months: content/FROM-UNCLE.md.
+const items = [
+  { name: "Uniform", text: "Your college uniform, at no cost.", icon: "M8.500 4 3 7l1.800 4.200L7 10.300V20h10v-9.700l2.200.9L21 7l-5.500-3c-.5 1.700-1.800 2.500-3.500 2.500S9 5.700 8.500 4z" },
+  { name: "Books", text: "The books for your course.", icon: "M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20" },
+  { name: "Computer training", text: "Learn to use a computer along with your course.", icon: "M3.500 5h17v11h-17zM9 20h6M12 16v4" },
+  { name: "Spoken English", text: "Classes to help you speak with confidence.", icon: "M4 5h16v11.500h-8.500L7 20.500v-4H4zM8 9h8M8 12.500h5" },
+  { name: "ID card", text: "Your own college ID card.", icon: "M3.500 6h17v13h-17zM10 3.500h4V6h-4zM9 14.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM14 11h3.500M14 14.500h3.500" },
+];
+const wa = (text: string) => `https://wa.me/919787582482?text=${encodeURIComponent(text)}`;
+---
+<section id="free" class="sec">
+  <div class="head center">
+    <p class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v4H4zM5.500 13v7.500h13V13M12 9v11.500M12 9C9 9 7 7.800 7 6s3.500-2.500 5 3c1.500-5.500 5-4.800 5-3s-2 3-5 3z" /></svg>Free</p>
+    <h2>Free for every student</h2>
+  </div>
+  <ul class="mid" data-rise-each>
+    {items.map((f) => (
+      <li>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={f.icon} /></svg>
+        <h3>{f.name}</h3>
+        <p>{f.text}</p>
+      </li>
+    ))}
+    <li class="on-blue total">
+      <p>All five together</p>
+      <p class="price"><del>₹3,299<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 29C25 24 58 16 98 10" /></svg></del> <strong>₹0</strong></p>
+      <a class="btn light" href={wa("Hi, I want to know the course fee.")} target="_blank" rel="noopener">Ask course fee</a>
+    </li>
+    <li class="stipend">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500h18v11H3zM9.500 9.500h5M9.500 11.500h5M9.500 9.500c4 0 4 3.500 0 3.500l3 2.500" /></svg>
+      <h3>₹3,000 a month for eligible students</h3>
+      <p>For 3 months, under Tamil Nadu’s Naan Mudhalvan scheme.</p>
+      <a class="btn" href={wa("Hi, can I get the Naan Mudhalvan ₹3,000 a month?")} target="_blank" rel="noopener">Ask if you are eligible</a>
+    </li>
+  </ul>
+</section>
+<script>
+  // Cross out the total once, when it comes into view. Without this script the finished price simply shows.
+  const total = document.querySelector(".total")!;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    total.classList.add("wait");
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      total.classList.remove("wait");
+      io.disconnect();
+    }, { threshold: 0.8 }).observe(total);
+  }
+</script>
+<style>
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+  li { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 8px; border-radius: 8px; background: var(--card); text-align: center }
+  li .icon { margin-bottom: 24px }
+  li p { max-width: 280px; margin-top: 12px; color: var(--grey); text-wrap: balance }
+  li h3 { font-size: 20px; line-height: 1.24 }
+  li.on-blue { background: var(--blue) }
+  li.on-blue p { color: inherit }
+  .btn { margin-top: 24px }
+  .stipend { grid-column: 1 / -1 }
+  .total .price { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: none; line-height: 1; letter-spacing: -.04em; white-space: nowrap }
+  del { position: relative; font-size: 32px; color: #B9C9F6; text-decoration: none }
+  del svg { position: absolute; inset: 0 -6%; width: 112%; height: 100%; fill: none; stroke: var(--white); stroke-width: 3; stroke-linecap: round; clip-path: inset(0); transition: clip-path .45s .4s cubic-bezier(.65, 0, .35, 1) }
+  del path { vector-effect: non-scaling-stroke }
+  strong { font-size: 64px; font-weight: 400; transition: opacity .3s .8s, transform .5s .8s cubic-bezier(.2, .8, .2, 1) }
+  .wait del svg { clip-path: inset(0 100% 0 0) }
+  .wait strong { opacity: 0; transform: scale(.7) }
+  .wait * { transition: none !important }
+  @media (max-width: 379px) { .btn { padding: 0 12px } }
+  @media (max-width: 339px) { .btn { padding: 0 6px; font-size: 14px } }
+  @media (min-width: 900px) { li { min-height: 256px; padding: 48px 32px } li .icon { margin-bottom: 32px } li h3 { font-size: 24px } }
+  @media (min-width: 1100px) { .total .price { flex-direction: row; align-items: baseline; gap: 24px } del { font-size: 48px } del svg { stroke-width: 4 } strong { font-size: 88px } }
+</style>

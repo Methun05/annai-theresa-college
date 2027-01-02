@@ -8,7 +8,7 @@ Passed on by Methun. This replaces older guesses in the other content files.
 | 3 | Training hospitals | "Hospitals around Kallakurichi". No names or months yet |
 | 4 | Classes | Monday to Friday, 9:30 to 3:30. Next batch: June. Seats: no limit |
 | 5 | Hostel, language, girls | No hostel. Tamil and English. Girls only |
-| 6 | Teachers | B. Kalaimani MSc, MEd; K. Mutharasi MA, MEd; E. Periyanayakam BSc Nursing; K. Nishanthini BSc; doctors from Kallakurichi hospitals. No subjects given |
+| 6 | Teachers | B. Kalaimani MSc, MEd; K. Mutharasi MA, MEd; E. Periyanayakam BSc Nursing; K. Nishanthini BSc, MSc (MSc added by Methun, 2 Jan 2027); doctors from Kallakurichi hospitals. No subjects given |
 | 7 | Started | 27 August 2021. Why it started, and why the name: not answered |
 | 8 | Five working students | Not answered |
 | 9 | X-ray course and AERB | Not answered |
@@ -27,4 +27,5 @@ Hospitals: he says most parents know the hospitals around Kallakurichi, so show 
 - From the uncle, 30 Dec: remove E. Periyanayakam from the teachers. Nearby doctors come now and then to give guest lectures; parents and students trust doctors, so show them.
 - From K. Mutharasi, 30 Dec (through Methun): she speaks to students individually, about studies and life; guides them in good habits; encourages those who feel not capable; coaches for exams and interviews; helps poor students learn in Tamil so they can also manage in big cities; wants a real job for each girl and her family.
 - Visiting doctors, 1 Jan 2027 (through Methun): Dr. P. Kumaresan MS (Ortho), Sri Sanjeevi Hospital; Dr. G.S. Kumar, G.S. Hospital; Dr. P.V. Ramesh, Vijay Polyclinic. All need to give permission.
-- Next batch: Methun said MAY on 1 Jan 2027; the uncle had said June on 29 Dec. Site now says May everywhere. CONFIRM with the uncle.
+- Next batch: JUNE (Methun, 2 Jan 2027; the same as the uncle said on 29 Dec). Site says June everywhere.
+- From Methun, 2 Jan 2027: the course fee must NOT be on the website. The girls in the 16 places have finished their training and work full time. Patient care compared with General duty: let people call and ask.

@@ -4,10 +4,12 @@
 // It is blood, so it runs red; inside the black footer it turns white, so that her face is never drawn in blood.
 import "../styles/drawing.css";
 import { liquid, stand, tubeStart } from "../lib/stand";
+import { icons } from "../lib/icons";
 import { map, mapEmbed, tel, whatsapp } from "../lib/links";
 import Theresa from "./Theresa.astro";
 const pages = [["Home", "/"], ["Teachers", "/teachers"], ["College life", "/doctors"], ["About", "/about"]];
 const courses = ["Lab technician", "Patient care", "Operation theatre", "General duty", "X-ray"];
+const icon = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 ---
 <div class="ending">
   <svg class="line" aria-hidden="true">
@@ -20,7 +22,7 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
   <section id="visit">
     <div class="intro">
       <p class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z" /></svg>Visit us</p>
-      <h2>Come and see the college with your parents</h2>
+      <h2>Come and see us with your parents</h2>
     </div>
     <svg class="stand drawing" viewBox="-100 -226 200 282" role="img" aria-label="A hospital drip stand">
       <g set:html={stand()} /><g class="liquid" set:html={liquid(1)} /><circle class="drop" cx={tubeStart[0]} cy={tubeStart[1] - 15} r="1.7" /><circle class="from" cx={tubeStart[0]} cy={tubeStart[1]} r=".1" />
@@ -28,21 +30,21 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
     <ol>
       <li>
         <h3>Tell us you are coming</h3>
-        <p>Send a message or call. We will fix a day.</p>
+        <p>We will fix a day.</p>
         <div class="ways">
-          <a class="btn" href={whatsapp("Hi, I want to visit the college with my parents.")} target="_blank" rel="noopener">Message us</a>
+          <a class="btn" href={whatsapp("Hi, I want to visit the college with my parents.")} target="_blank" rel="noopener">WhatsApp us</a>
           <a class="btn quiet" href={tel}>Call us</a>
         </div>
       </li>
       <li>
         <h3>Come to Raja Nagar, Kallakurichi</h3>
-        <p>We are opposite SBI, behind Wilson Studio.</p>
+        <p>Opposite SBI, behind Wilson Studio.</p>
         <iframe src={mapEmbed} title="Map: Annai Theresa Community College, Kallakurichi" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <div class="ways"><a class="btn quiet" href={map} target="_blank" rel="noopener">Get directions</a></div>
       </li>
       <li>
         <h3>Meet the teachers</h3>
-        <p>See the classroom and the lab, and ask us anything. The next batch starts in May.</p>
+        <p>See the classroom and the lab.</p>
       </li>
     </ol>
   </section>
@@ -52,10 +54,10 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
       <p class="big">Annai<br />Theresa</p>
       <p>Community College, Kallakurichi</p>
       <div class="groups">
-        <div><h2>Contact</h2><a href={whatsapp("Hi, I want to know about your courses.")} target="_blank" rel="noopener">WhatsApp</a><a href={tel}>97875 82482</a><a href="tel:+918098850798">80988 50798</a><a href="mailto:kalainisha98@gmail.com">kalainisha98@gmail.com</a></div>
-        <div><h2>Address</h2><address>73, Sakthi Apartments, opposite SBI, behind Wilson Studio, Raja Nagar, Kallakurichi 606202</address></div>
-        <nav aria-label="Pages"><h2>Pages</h2>{pages.map(([t, h]) => <a href={h}>{t}</a>)}</nav>
-        <nav aria-label="Courses"><h2>Courses</h2>{courses.map((t) => <a href="/#courses">{t}</a>)}</nav>
+        <div><h2>Contact</h2><a href={whatsapp("Hi, I want to know about your courses.")} target="_blank" rel="noopener"><Fragment set:html={icon(icons.WhatsApp)} /><span>WhatsApp</span></a><a href={tel}><Fragment set:html={icon(icons.Phone)} /><span>97875 82482</span></a><a href="tel:+918098850798"><Fragment set:html={icon(icons.Phone)} /><span>80988 50798</span></a><a href="mailto:kalainisha98@gmail.com"><Fragment set:html={icon(icons.Email)} /><span>kalainisha98@gmail.com</span></a></div>
+        <div><h2>Address</h2><address><Fragment set:html={icon(icons.Address)} /><span>73, Sakthi Apartments, opposite SBI, behind Wilson Studio, Raja Nagar, Kallakurichi 606202</span></address></div>
+        <nav aria-label="Pages"><h2>Pages</h2>{pages.map(([t, h]) => <a href={h}><Fragment set:html={icon(icons[t])} /><span>{t}</span></a>)}</nav>
+        <nav aria-label="Courses"><h2>Courses</h2>{courses.map((t) => <a href="/#courses"><Fragment set:html={icon(icons[t])} /><span>{t}</span></a>)}</nav>
       </div>
       <p class="legal">© {new Date().getFullYear()} Annai Theresa Community College</p>
     </div>
@@ -153,10 +155,12 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
   .info { padding: 104px var(--in) 32px }
   .big { font-size: 72px; line-height: .92; letter-spacing: -.045em }
   .big + p { margin-top: 16px }
-  .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 16px; margin-top: 56px }
+  .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 8px; margin-top: 56px }
   .groups > div { grid-column: 1 / -1 }
   .groups h2 { margin-bottom: 2px; font-size: 20px; letter-spacing: -.01em }
-  .groups a { display: block; width: fit-content; padding: 11px 0; color: #A6A6A6; text-decoration: none; overflow-wrap: anywhere }
+  .groups a, address { display: flex; gap: 8px }
+  .groups :global(svg) { flex: none; width: 20px; height: 20px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+  .groups a { width: fit-content; padding: 11px 0; color: #A6A6A6; text-decoration: none; overflow-wrap: anywhere }
   .groups a:hover { color: var(--white) }
   address { padding-top: 5px; font-style: normal; color: #A6A6A6; text-wrap: pretty }
   .legal { margin-top: 56px; font-size: 14px; color: #A6A6A6 }
@@ -175,6 +179,7 @@ const courses = ["Lab technician", "Patient care", "Operation theatre", "General
     .groups { gap: 48px 24px; margin-top: 72px }
     .groups > div { grid-column: auto }
     .groups h2 { margin-bottom: 8px }
+    .groups a, address { gap: 12px }
     .groups a { padding: 5px 0 }
   }
 </style>

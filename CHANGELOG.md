@@ -1,3 +1,9 @@
+## Version 0.4, 2 January 2027
+- A blue bar on every page: the next batch starts in June.
+- Shorter words on every page, and class hours on the home page.
+- Four photos take turns on the home page; College life opens with its photos, with guest lectures below.
+- Icons in the footer. A real photo in place of the last sample on the About page.
+
 ## Version 0.3, 1 January 2027
 - The home page opens with a real photo of our students. Nearly all sample photos are replaced with real ones.
 - New "Your two years here" section, moving course drawings, and the blood line that runs into the footer.

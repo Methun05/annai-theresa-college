@@ -1,0 +1,28 @@
+---
+// How you learn: three real stages. Taken off the homepage by Methun on 30 Dec 2026, used on the About page.
+// Facts: projector and lab equipment (college flyer); languages and hospitals (content/FROM-UNCLE.md). Real photos, but THE LAB ONE IS STILL A SAMPLE (content/PHOTOS.md).
+const stages = [
+  { id: "class", name: "In the classroom", text: "Lessons in Tamil and English, with a projector.", alt: "Students listening in class" },
+  { id: "lab", name: "In the lab", text: "Practise with lab equipment yourself.", alt: "A student looking through a microscope" },
+  { id: "hospital", name: "In the hospital", text: "Train in hospitals around Kallakurichi.", alt: "Students and staff in front of a hospital" },
+];
+---
+<section id="learn" class="sec">
+  <ul data-rise-each>
+    {stages.map((s) => (
+      <li>
+        <div class="photo"><img src={`/learn/${s.id}.webp`} alt={s.alt} data-settle /></div>
+        <h2>{s.name}</h2>
+        <p>{s.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  ul { display: grid; gap: 40px 8px }
+  .photo { overflow: hidden; border-radius: 8px }
+  img { width: 100%; aspect-ratio: 1; object-fit: cover }
+  h2 { margin: 24px var(--in) 0; font-size: 20px }
+  p { margin: 12px var(--in) 0; color: var(--grey) }
+  @media (min-width: 900px) { ul { grid-template-columns: repeat(3, minmax(0, 1fr)) } img { aspect-ratio: 4 / 5 } h2 { font-size: 24px } }
+</style>

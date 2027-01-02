@@ -9,7 +9,7 @@ import { whatsapp } from "../lib/links";
     <div class="words">
       <h1>Hospital courses for girls in Kallakurichi</h1>
       <div class="side">
-        <p>Study for two years. Passed or failed 10th or 12th, you can join.</p>
+        <p>Study two years, work near home.<br />10th or 12th, pass or fail.</p>
         <div class="ways">
           <a class="btn" href={whatsapp("Hi, I want to know about your courses.")} target="_blank" rel="noopener">Ask on WhatsApp</a>
           <a class="btn light" href="#courses">See courses</a>
@@ -20,7 +20,7 @@ import { whatsapp } from "../lib/links";
 </section>
 <style>
   section { padding-top: 8px }
-  .stage { position: relative; display: flex; align-items: flex-end; height: calc(100svh - 104px); min-height: 560px; max-height: 1000px; overflow: hidden; border-radius: 8px; background: #0B1220; color: var(--white) }
+  .stage { position: relative; display: flex; align-items: flex-end; height: calc(100svh - 160px); min-height: 560px; max-height: 1000px; overflow: hidden; border-radius: 8px; background: #0B1220; color: var(--white) }
   img { position: absolute; inset: 0; width: 100%; height: 62%; object-fit: cover; object-position: 73% 50% }
   .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, #0B1220 62%) } /* phone: the photo ends where the words begin */
   .words { position: relative; z-index: 1; width: 100%; padding: var(--in) }
@@ -44,7 +44,7 @@ import { whatsapp } from "../lib/links";
     section .stage::after { background: linear-gradient(transparent 50%, #0B1220 78%) !important }
   }
   @media (min-width: 900px) {
-    .stage { height: calc(100svh - 109px) }
+    .stage { height: calc(100svh - 165px) }
     img { height: 100%; object-position: 62% 40% }
     .stage::after { background: linear-gradient(transparent 48%, #0B1220B3 74%, #0B1220EB) }
     .words { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px }
