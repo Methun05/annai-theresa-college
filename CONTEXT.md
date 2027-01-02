@@ -297,3 +297,9 @@ Methun asked to try Skiper UI skiper19 (a line that draws as you scroll). Trial 
 - **PUBLISHED 1 Jan 2027, 8 pm** (Methun asked): English site to https://annai-theresa.vercel.app, still `noindex`, code not committed. Tamil is NOT published. Previous version for a rollback: annai-theresa-logos-3ggaynadm-methun05s-projects.vercel.app.
 - Phone course cards: the small drawing beside the title was REJECTED by Methun (1 Jan 2027). Big drawing under the buttons is back; do not shrink the drawings.
 - **ENGLISH ONLY for now** (Methun, 1 Jan 2027, 8 pm): share and publish only the English site. Tamil stays on the local branch `design/tamil`, uncommitted, not pushed. Sharing first with the uncle and aunt for checking.
+- **LAUNCH CEREMONY** (Methun, 1 Jan 2027): `/launch`, localhost only. Blue screen + red ribbon + "Launch website" button, ribbon falls, "Launched!", confetti, halves open onto the homepage (`<slot />` in `index.astro`). Nothing links to it. Awaiting reaction, not published.
+- Launch ribbon: flat gradient bar REJECTED as not realistic; now satin cloth in WebGL (`lib/ribbon.ts`, hangs, is cut, falls). Flat version in `design/set-aside/launch-flat-ribbon/`.
+- `/launch` PUBLISHED 1 Jan 2027, 8:25 pm (Methun asked), with the satin ribbon. Code not committed yet.
+- **LAUNCHED by the family.** `/launch` removed from the live site on 2 Jan 2027 (Methun asked); files kept in `design/set-aside/launch-ceremony/`.
+- Gallery on phones (2 Jan 2027): the small mosaic was REJECTED as cramped and the swipe rows were REJECTED too ("no swipe"). Now two columns with 1x1, 2x1 and 2x2 photos (`phone` list in `Camps.astro`: order, size, what stays in view). Desktop mosaic unchanged. Old versions in `design/set-aside/gallery-phone-mosaic/` and `gallery-phone-swipe/`.
+  Methun liked the grid; PUBLISHED to annai-theresa.vercel.app 2 Jan 2027.

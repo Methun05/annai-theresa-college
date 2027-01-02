@@ -2,7 +2,7 @@
 // Nav bar in Gozy's layout (30 Dec 2026): a rounded bar 8px from the edges, links beside the name, call + WhatsApp on the right.
 // It stays on top while scrolling. On phones the links and buttons open from the menu button.
 import Logo from "./Logo.astro";
-const links = [["Courses", "/#courses"], ["Teachers", "/teachers"], ["College life", "/doctors"], ["About", "/about"], ["Contact", "#contact"]];
+const links = [["Courses", "/#courses"], ["Teachers", "/teachers"], ["College life", "/doctors"], ["About", "/about"]];
 const here = Astro.url.pathname.replace(/\/$/, "");
 const whatsapp = `https://wa.me/919787582482?text=${encodeURIComponent("Hi, I want to know about your courses.")}`;
 ---

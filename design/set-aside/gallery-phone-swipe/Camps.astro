@@ -1,0 +1,93 @@
+---
+// Real photos of the students, all from the college (Methun, 1 Jan 2027, Downloads/clg). No captions, on purpose (Methun).
+// Faces are kept as in the original photos; only the rest was sharpened. The students must agree to be shown before launch.
+const t = {
+  title: "Life at our college",
+  text: "Classes, camps and celebrations.",
+  photos: [
+    "A student checks blood pressure while others watch",
+    "Students in uniform listening to a lecture",
+    "A large group of students in blue and white uniforms",
+    "Students walking in a line through the town",
+    "The principal teaching a full classroom",
+    "A speaker talking to students in a lecture hall",
+    "Students and staff in front of a hospital",
+    "Students in white coats standing outside",
+    "A lesson with a projector",
+    "A class with their teachers",
+    "Students around a cake",
+    "Students in sarees under bright flags",
+    "Students speaking in front of the class",
+    "Students sitting around a lit brass lamp",
+    "Students and guests at a college function",
+    "Another group at the college function",
+    "Students dressed in sarees in the classroom",
+    "The fifth anniversary function",
+    "A guest receives a gift on stage",
+    "Guests honoured at the fourth anniversary",
+    "Teachers thanking the hosts of a visit",
+    "An award being handed over",
+  ],
+};
+// Name, width, height. In a row each photo's width follows its shape, so all are equally tall and nothing more is cut. The first four are bigger.
+const photos: [string, number, number][] = [
+  ["blood-pressure", 2400, 2400],
+  ["lecture", 2400, 1360],
+  ["students", 2400, 1080],
+  ["walk", 2400, 1872],
+  ["class", 3876, 2509],
+  ["lecture-hall", 2400, 1278],
+  ["hospital", 2160, 972],
+  ["campus", 2136, 1300],
+  ["projector", 2400, 1080],
+  ["classmates", 3060, 2019],
+  ["cake", 2160, 938],
+  ["festival", 2400, 1015],
+  ["stage", 2400, 1350],
+  ["lamp", 2400, 999],
+  ["group-1", 2400, 1185],
+  ["group-2", 2400, 1161],
+  ["sarees", 2400, 1414],
+  ["anniversary", 1968, 1894],
+  ["gift", 2144, 1827],
+  ["guests", 2160, 1408],
+  ["visit", 2400, 1080],
+  ["award", 2160, 1872],
+];
+// Phones: three rows to swipe, so every photo is large. Wider screens: one mosaic in the order of the list above.
+const rows = [
+  ["blood-pressure", "lecture", "class", "lecture-hall", "stage", "projector"],
+  ["students", "walk", "campus", "hospital", "visit", "award"],
+  ["group-1", "cake", "classmates", "festival", "lamp", "sarees", "gift", "group-2", "anniversary", "guests"],
+].map((names) => names.map((name) => photos.findIndex((p) => p[0] === name)));
+---
+<section id="camps" class="sec">
+  <div class="head"><h2>{t.title}</h2><p>{t.text}</p></div>
+  <div class="photos">
+    {rows.map((row) => (
+      <ul>
+        {row.map((i) => {
+          const [name, w, h] = photos[i];
+          return <li class:list={{ big: i < 4 }} style={`--part:${(w / h).toFixed(3)};order:${i}`}><img src={`/camps/${name}-800.webp`} srcset={`/camps/${name}-800.webp 800w, /camps/${name}-1600.webp 1600w`} sizes={`(min-width: 700px) ${i < 4 ? "70vw" : "45vw"}, ${Math.round((w / h) * 250)}px`} alt={t.photos[i]} width={w} height={h} loading="lazy" /></li>;
+        })}
+      </ul>
+    ))}
+  </div>
+</section>
+<style>
+  img { display: block; border-radius: 8px; background: #E3E8F0 }
+  @media (max-width: 699px) {
+    .photos { display: grid; gap: 8px; margin-inline: calc(var(--edge) * -1) }
+    ul { display: flex; gap: 8px; padding-inline: var(--edge); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
+    ul::-webkit-scrollbar { display: none }
+    li { flex: none; order: 0 !important }
+    img { width: auto; max-width: none; height: 250px }
+  }
+  @media (min-width: 700px) {
+    .photos { --tall: 17vw; display: flex; flex-wrap: wrap; gap: 8px }
+    ul { display: contents }
+    li { flex: var(--part) 1 calc(var(--part) * var(--tall)) }
+    .big { flex-basis: calc(var(--part) * 24%) }
+    img { width: 100%; height: auto }
+  }
+</style>
